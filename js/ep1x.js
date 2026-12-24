@@ -102,13 +102,13 @@
   function up3() { return G.has('c_kako') && G.hasPaper('p_card'); }
   spot({ id: 'e1kako', area: 'butsuma', x: 436, y: 110, h: 24, w: 18, label: '仏壇の引き出し', when: inCh('n1s'), use: async function () {
     if (G.has('c_kako')) { await m('（鍵のあった所が、四角く、ほこりが、とれている。……だれかが、持っていったんだ）'); return; }
-    await m('（鏡の間の鍵は、ここにあるはずだった。……ない。ほこりの上に、鍵の形だけが、残っている）'); if (F('jingle')) await m('（ミナのポケットで鳴った、あの音。……鍵だったんだ）'); await m('（その下に、古い帳面。この宿で亡くなった人の、名前の控え……過去帳だ）'); await n('明治三十五年　山崩れ　十一人\n子ひとり、帰る\n\n昭和九年　山崩れ　三人\n子ひとり、帰る', { label: '過去帳' });
+    await m(F('tk_n1ssoichia') ? '（鏡の間の鍵は、ここにあるはずだった。……ない。ほこりの上に、鍵の形だけが、残っている）' : '（引き出しの中に、「鏡の間」と書いた札がある。……鍵は、ない。ほこりの上に、鍵の形だけが、残っている）'); if (F('jingle')) await m('（ミナのポケットで鳴った、あの音。……鍵だったんだ）'); await m('（その下に、古い帳面。この宿で亡くなった人の、名前の控え……過去帳だ）'); await n('明治三十五年　山崩れ　十一人\n子ひとり、帰る\n\n昭和九年　山崩れ　三人\n子ひとり、帰る', { label: '過去帳' });
     await m('（山が崩れるたびに、宿は埋まって。それでも、建て直されてきた）'); await m('（……「子ひとり、帰る」。助かった、と書かずに、「帰る」と書いてある。どちらの頁も、同じ字で）'); G.clue('c_kako');
   } });
   spot({ id: 'e1frames', art: 'frames', area: 'butsuma', x: 396, y: 92, h: 16, w: 22, label: '額の写真', when: inCh('n1s'), use: async function () { await m('（黒いふちの写真が、四枚。代々の、女将さんだ。……四人とも、同じ笑い方をしている）'); await m('（口は、笑っている。目だけが、だれかを、さがしている）'); } });
-  spot({ id: 'e1card', art: 'memo', area: 'monooki', x: 188, y: 129, h: 6, w: 12, label: 'カメラと、はがき', when: inCh('n1s'), use: async function () {
+  spot({ id: 'e1card', art: 'camera', area: 'monooki', x: 188, y: 129, h: 6, w: 12, label: 'カメラと、はがき', when: inCh('n1s'), use: async function () {
     if (G.hasPaper('p_card')) { await m('（カメラは、まだ一枚も、うつしていない。枚数の数字が、はじめのままだ。……うつす前に、何かが、あったんだ）'); return; }
-    await m('（床に、小さなカメラが落ちている。宿の物じゃない。そばに、書きかけの、絵はがき）'); await G.readPaper('p_card'); await m('（元気な字だ。……いま下にいるミナと、同じ人が書いたとは、思えない）'); await m('（「あとで、のぞいてみようと思います」。夕食の前に、ミナは、鏡の間へ行ったんだ）'); await m('（それと、最後の行。……だれが、元気だって？　名前のところだけ、まっ白だ）');
+    await m('（床に、小さなカメラが落ちている。宿の物じゃない。そばに、書きかけの、絵はがき）'); await G.readPaper('p_card'); await m('（元気な字だ。……夕食の席にいたミナと、同じ人が書いたとは、思えない）'); await m('（「あとで、のぞいてみようと思います」。夕食の前に、ミナは、鏡の間へ行ったんだ）'); await m('（それと、最後の行。……だれが、元気だって？　名前のところだけ、まっ白だ）');
   } });
   spot({ id: 'e1chest1', area: 'monooki', x: 169, y: 128, h: 14, w: 20, label: '古い長持ち', when: inCh('n1s'), use: async function () { await m('（大きな長持ち。ふとんを、しまう箱だ。……ふたのすきまから、ちりん、と鳴った気がして、手を止めた）'); await m('（耳をつけてみる。……何も、聞こえない）'); } });
   spot({ id: 'e1kdoor', area: 'c2', x: 318, y: 132, h: 20, w: 12, label: '戸に、耳をつける', when: inCh('n1s'), use: async function () {
@@ -116,7 +116,7 @@
     if (!up3()) { await say('soichi', '……待て。あわてるな。あの娘が、この階で何をしてたのか、先に見とけ。物置と、仏間だ。'); return; }
     await say('soichi', '……いるな。ふたり、いるみたいに聞こえるぞ。'); await m('（ひとり出れば、ひとり残る。……トメさんの声が、耳の奥で鳴った）'); var c = await G.choose(['戸を、開ける', 'まだ調べる']); if (c === 0) { SND.play('slide'); G.endExplore('n1h'); }
   } });
-  CH.n1s = { label: '三階', setup: function () { S.clear(2); W.place('hero', 'c2', 488, -1); G.showTrust(true); S.lag('1分', 60); ROOM.kagami.lockMsg = '戸のそばで、よく様子を見よう'; S.npc('soichi', 'c2', 470, 1, S.talk('soichi', [
+  CH.n1s = { label: '三階', setup: function () { S.clear(2); W.place('hero', 'c2', 488, -1); G.showTrust(true); S.lag('1分', 60); ROOM.kagami.lockMsg = '戸のそばで、よく様子を見よう'; S.npc('okami', 'chouba', 196, -1, async function () { await say('okami', '……三階の鏡は、どうか、のぞきこまないでくださいまし。宗一から、はなれませんように。'); }); S.npc('soichi', 'c2', 470, 1, S.talk('soichi', [
     { id: 'a', first: 1, f: async function () { await say('soichi', '三階か。……ガキのころから、好きになれねえ。'); await say('soichi', '鏡の間の鍵は、仏間の、仏壇の引き出しだ。物置には、がらくたしかねえが……戸が、開いてるな。'); } },
     { id: 'b', q: '鏡の間には、何が', f: async function () { await say('soichi', '鏡だ。いちばんでかいやつは、明治の宿の、焼け残り……いや、埋まり残りか。'); await say('soichi', 'ばあさんは、毎年、あの前に飯を置いてた。だれの飯だと聞いたら、「さあ、だれだろうねえ」だとよ。'); } }
   ], async function () { await say('soichi', '……音がしたら、すぐ下がれ。'); }), true); }, run: async function () { return S.walkabout('三階を調べる。物置と、仏間', '真夜中'); } };

@@ -559,6 +559,7 @@
 
   // small things that are only there on some nights: the spots that carry an `art` name
   var ART = {
+    camera: function (x, y) { R(x - 8, y - 5, 9, 6, GR[2]); R(x - 7, y - 4, 7, 4, GR[7]); R(x - 5, y - 6, 3, 1, GR[8]); R(x - 5, y - 4, 3, 3, GR[1]); R(x - 4, y - 3, 1, 1, GR[11]); R(x + 3, y - 1, 7, 2, GR[11]); R(x + 4, y - 1, 3, 1, GR[7]); },
     bag: function (x, y) { R(x - 7, y - 7, 14, 9, GR[2]); R(x - 6, y - 6, 12, 7, GR[6]); R(x - 6, y - 6, 12, 1, GR[8]); R(x - 6, y - 3, 12, 1, GR[4]); R(x - 1, y - 4, 2, 3, GR[10]); R(x - 3, y - 10, 1, 3, GR[7]); R(x + 2, y - 10, 1, 3, GR[7]); R(x - 3, y - 10, 6, 1, GR[7]); },
     plate: function (x, y) { R(x - 7, y - 1, 14, 2, GR[10]); R(x - 5, y + 1, 10, 1, GR[6]); R(x - 5, y - 2, 10, 1, GR[8]); },
     onetray: function (x, y) { R(x - 11, y - 4, 22, 2, GR[7]); R(x - 9, y - 2, 2, 4, GR[4]); R(x + 7, y - 2, 2, 4, GR[4]); R(x - 6, y - 8, 6, 4, GR[10]); R(x - 5, y - 10, 4, 2, GR[11]); R(x + 3, y - 7, 5, 3, GR[5]); for (var i = 0; i < 3; i++) R(x - 5 + i * 2, y - 13 - Math.floor((W.t * 5 + i * 3) % 6), 1, 1, 'rgba(232,232,234,0.4)'); },
