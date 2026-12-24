@@ -161,7 +161,9 @@
     var best = null, bd = 1e9;
     G.targets().forEach(function (t) {
       if (t.area !== p.area) return;
-      var d = Math.abs(t.x - p.x); if (d <= (t.reach || 22) && d < bd) { bd = d; best = t; }
+      var d = Math.abs(t.x - p.x); if (d > (t.reach || 22)) return;
+      d -= (t.fresh ? 8 : 0) + (t.kind === 'npc' ? 4 : 0); // someone to talk to, or something new, before what is already seen
+      if (d < bd) { bd = d; best = t; }
     });
     return best;
   }
@@ -236,6 +238,13 @@
   function clearOf(area, x) {
     var ar = W.AREAS[area]; Object.keys(W.actors).forEach(function (id) { var a = W.actors[id]; if (id === 'hero' || !a.visible || a.area !== area || Math.abs(a.x - x) >= 17) return; var l = a.x - 19, r = a.x + 19; x = l >= ar.x0 + 4 ? l : r; });
     return Math.round(x);
+  }
+  // where a tap on the map stops: beside the person in that room, else in the middle
+  function mapStop(area) {
+    var ar = W.AREAS[area], x = Math.round((ar.x0 + ar.x1) / 2), who = Object.keys(W.actors).map(function (id) { return W.actors[id]; }).filter(function (a) { return a !== W.actors.hero && a.visible && a.area === area; });
+    who.sort(function (a, b) { return (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0); });
+    if (who[0]) x = who[0].x - 19 >= ar.x0 + 4 ? who[0].x - 19 : who[0].x + 19;
+    return clearOf(area, x);
   }
   function blockedMsg(area) { return (W.hooks.blocked && W.hooks.blocked(area)) || 'そこへは行けない'; }
   G.blockedMsg = blockedMsg;
@@ -512,7 +521,7 @@
               var fn = opts.mode === 'pick' ? null : function () {
                 closeModal(null);
                 if (r.locked) { G.goTo('c' + r.f, r.doors[0], { then: function () { G.toast(r.lockMsg || '鍵がかかっている'); } }); return; }
-                var ar = W.AREAS[r.id]; if (!G.goTo(r.id, clearOf(r.id, Math.round((ar.x0 + ar.x1) / 2)))) G.toast(blockedMsg(r.id));
+                if (!G.goTo(r.id, mapStop(r.id))) G.toast(blockedMsg(r.id));
               };
               mk(r.name, r.fx0, r.fx1, (r.locked ? 'locked ' : '') + (here ? 'here' : '') + (r.lit ? '' : ' dark'), fn, who);
             });
