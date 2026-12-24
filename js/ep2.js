@@ -44,7 +44,7 @@
     if (chap() === 'n2c' && F('planned') && F('rear') && !F('tall')) { await tallScene(); return; }
     await m(chap() === 'n2c' && F('washed') ? '（姿見に、机に向かう先生の背中が映っている。……まだ、「そのとき」じゃない）' : '（姿見には、だれも映っていない。僕も、映っていない）');
   } });
-  spot({ id: 'e2wash', area: 'senmen', x: 163, y: 190, h: 22, w: 14, stand: 12, label: '鏡', use: async function () { if (chap() === 'n2c' && !F('washed')) { await washScene(); return; } await m('（鏡には、だれもいない洗面所が映っている。……僕がいるのに）'); } });
+  spot({ id: 'e2wash', area: 'senmen', x: 159, y: 190, h: 22, w: 14, stand: 12, label: '鏡', use: async function () { if (chap() === 'n2c' && !F('washed')) { await washScene(); return; } await m('（鏡には、だれもいない洗面所が映っている。……僕がいるのに）'); } });
   spot({ id: 'e2dresser', area: 'kikyo', x: 267, y: 193, h: 14, w: 12, stand: 12, label: '鏡台', use: async function () { await m('（布をかけ直した鏡台。……今夜は、見る気になれない）'); } });
   spot({ id: 'e2bath', area: 'furo', x: 382, y: 266, h: 20, w: 20, stand: 12, label: '鏡', use: async function () { await m('（曇った鏡。……今夜は、何も書いていない）'); } });
   spot({ id: 'e2car', area: 'out', x: 28, w: 30, h: 16, label: '車', use: async function () { if (chap() === 'n2c' && F('planned') && !F('rear')) { await rearScene(); return; } await m('（つぶれた車。雨が、屋根をたたいている）'); } });

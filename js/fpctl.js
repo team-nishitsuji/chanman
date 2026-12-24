@@ -42,7 +42,7 @@
   };
 
   // ------------------------------------------------------------------ hands on the wheel
-  var steer = 0, held = {};
+  var steer = 0, held = {}, press = null;
   function setSteer(d, on) { held[d] = on; steer = (held.r ? 1 : 0) - (held.l ? 1 : 0); $('st-l').classList.toggle('on', !!held.l); $('st-r').classList.toggle('on', !!held.r); }
   [['st-l', 'l'], ['st-r', 'r']].forEach(function (b) {
     var e = $(b[0]); e.addEventListener('pointerdown', function (ev) { ev.preventDefault(); SND.init(); setSteer(b[1], true); });
@@ -53,10 +53,27 @@
   cv.addEventListener('pointerdown', function (e) {
     SND.init(); SND.ambient(true);
     if (G.driving) { setSteer(point(e).x < FPX.W / 2 ? 'l' : 'r', true); return; }
-    if (FP.looking) { FP.looking(point(e), true); return; }
+    if (FP.looking) { press = { x: e.clientX, y: e.clientY, far: false }; FP.looking(point(e), false); return; } // a finger that slides only moves the light; one that lifts where it landed is a tap
     G.advance();
   });
-  cv.addEventListener('pointermove', function (e) { if (FP.looking) FP.looking(point(e), false); });
+  cv.addEventListener('pointermove', function (e) { if (!FP.looking) return; if (press && Math.abs(e.clientX - press.x) + Math.abs(e.clientY - press.y) > 14) press.far = true; FP.looking(point(e), false); });
+  cv.addEventListener('pointerup', function (e) { var q = press; press = null; if (FP.looking && q && !q.far) FP.looking(point(e), true); });
+  cv.addEventListener('pointercancel', function () { press = null; });
+  // the same with the arrow keys: a small frame moves over the picture, and Space or Enter picks what is under it
+  var ARROW = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, down = {};
+  function open() { return FP.looking && $('modal').classList.contains('hidden'); }
+  document.addEventListener('keydown', function (e) {
+    if (!open()) return; if (ARROW[e.key]) { e.preventDefault(); e.stopPropagation(); down[e.key] = true; aim(3); return; }
+    if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON' && !FP.cursor)) { e.preventDefault(); e.stopPropagation(); if (e.repeat) return; if (!FP.cursor) aim(0); else FP.looking({ x: FP.cursor.x, y: FP.cursor.y }, true); }
+  }, true);
+  document.addEventListener('keyup', function (e) { delete down[e.key]; });
+  function aim(d) {
+    var c = FP.cursor || (FP.cursor = { x: FP.p.torch ? FP.p.torch[0] : FPX.W / 2, y: FP.p.torch ? FP.p.torch[1] : FPX.H / 2 });
+    Object.keys(down).forEach(function (k) { if (ARROW[k]) { c.x = Math.max(4, Math.min(FPX.W - 4, c.x + ARROW[k][0] * d)); c.y = Math.max(4, Math.min(FPX.H - 4, c.y + ARROW[k][1] * d)); } });
+    var i = $('fpcur'); if (!i) { i = document.createElement('i'); i.id = 'fpcur'; $('stage').appendChild(i); }
+    i.style.left = (c.x / FPX.W * 100) + '%'; i.style.top = (c.y / FPX.H * 100) + '%'; FP.looking(c, false);
+  }
+  setInterval(function () { if (open() && Object.keys(down).length) aim(2.4); }, 33);
   function letAll() { held = {}; setSteer('l', false); }
   window.addEventListener('pointerup', letAll); window.addEventListener('pointercancel', letAll); document.addEventListener('visibilitychange', letAll);
   document.addEventListener('keydown', function (e) { if (!G.driving) return; if (e.key === 'ArrowLeft' || e.key === 'a') { e.preventDefault(); setSteer('l', true); } if (e.key === 'ArrowRight' || e.key === 'd') { e.preventDefault(); setSteer('r', true); } });
@@ -134,7 +151,7 @@
     for (;;) {
       var pick = await new Promise(function (r) {
         var t0 = performance.now(), over = false;
-        function fin(v) { if (over) return; over = true; FP.looking = null; clearInterval(iv); pad.innerHTML = ''; r(v); }
+        function fin(v) { if (over) return; over = true; FP.looking = null; clearInterval(iv); pad.innerHTML = ''; if ($('fpcur')) $('fpcur').remove(); FP.cursor = null; press = null; r(v); }
         FP.looking = function (q, tap) {
           if (spec.torch) FP.p.torch = [q.x, q.y]; if (!tap) return;
           var best = null, bd = 1e9; spec.spots.forEach(function (s) { if (s.when && !s.when()) return; if (q.x >= s.x - 5 && q.x <= s.x + s.w + 5 && q.y >= s.y - 5 && q.y <= s.y + s.h + 5) { var d = Math.abs(q.x - s.x - s.w / 2) + Math.abs(q.y - s.y - s.h / 2); if (d < bd) { bd = d; best = s; } } });
@@ -150,7 +167,7 @@
       if (spec.torch) FP.p.torch = [pick.x + pick.w / 2, pick.y + pick.h / 2];
       SND.play('pick'); await pick.use(!!seen[pick.id], FP.p); seen[pick.id] = 1; res = seen;
     }
-    FP.lookPick = null; pad.remove(); return res;
+    FP.lookPick = null; FP.cursor = null; if ($('fpcur')) $('fpcur').remove(); pad.remove(); return res;
   };
 
   // ------------------------------------------------------------------ running: the corridor in first person.

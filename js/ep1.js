@@ -73,7 +73,7 @@
     await m('（手ぬぐいの入った戸棚。棚には、新聞紙が敷いてある）'); await m('（……ん？　ここに、「相沢」と書いてある）'); await G.readPaper('p1025'); SND.play('heart');
     await m('（10月25日。……きょうは23日だ。二日も先の、新聞？）'); await m('（それに、「姿はなかった」って。……僕は、ここにいるのに）'); found();
   } });
-  spot({ id: 'e1wash', area: 'senmen', x: 163, y: 190, h: 22, w: 14, stand: 12, label: '鏡', use: async function () { await m(ST.lag > 5 ? '（鏡の中の洗面所には、だれもいない。……しばらく待つと、入ってくる僕が、映った）' : '（鏡の僕が、少し遅れて、首をかしげた）', { sfx: 'mirror' }); } });
+  spot({ id: 'e1wash', area: 'senmen', x: 159, y: 190, h: 22, w: 14, stand: 12, label: '鏡', use: async function () { await m(ST.lag > 5 ? '（鏡の中の洗面所には、だれもいない。……しばらく待つと、入ってくる僕が、映った）' : '（鏡の僕が、少し遅れて、首をかしげた）', { sfx: 'mirror' }); } });
   // ------------------------------------------------------------------ rooms
   spot({ id: 'e1dresser', area: 'kikyo', x: 267, y: 193, h: 14, w: 12, stand: 12, label: '鏡台', use: async function () { if (chap() === 'n1b' && !F('mirror1')) { await mirrorScene(); return; } await m('（布をかけた鏡台。……見ないでおこう）'); } });
   spot({ id: 'e1yukata', area: 'kikyo', x: 206, y: 206, h: 10, w: 16, label: 'ふとんと浴衣', use: async function () { await m('（ふとんの上に、宿の浴衣。えりの札に「ききょう」。部屋の名前だ）'); } });
@@ -179,7 +179,7 @@
   async function carLook() {
     await m('（懐中電灯をつけて、車の中へ体を入れた）'); $('objective').classList.add('hidden'); FP.o = { hue: 1, lids: 0, mosaic: 0, white: 0, dark: 1 }; G.place = '車の中'; var o = { glove: 0 }, p = { torch: [96, 60], open: o }; FP.show('car', p); FP.to('dark', 0, 500); SND.level('wreck');
     if (G.has('c_card')) o.floorTaken = 1; if (G.has('c_receipt')) o.trayTaken = 1; if (G.has('c_aunt')) o.visorTaken = 1; if (G.has('c_map')) { o.glove = 1; o.gloveTaken = 1; }
-    await G.look({ shot: 'car', p: p, torch: true, q: '指を動かすと、明かりが動きます。気になるところを【タップ】。', need: ['floor', 'tray', 'seat'].filter(function (k) { return !G.has({ floor: 'c_card', tray: 'c_receipt', seat: 'c_flowers' }[k]); }), leave: '外へ出る', enough: '外へ出る', notyet: '（まだ、何かありそうだ。もう少し、よく見てみよう）', spots: [
+    await G.look({ shot: 'car', p: p, torch: true, q: '指をすべらせると、明かりが動きます。気になるところを【タップ】。', need: ['floor', 'tray', 'seat'].filter(function (k) { return !G.has({ floor: 'c_card', tray: 'c_receipt', seat: 'c_flowers' }[k]); }), leave: '外へ出る', enough: '外へ出る', notyet: '（まだ、何かありそうだ。もう少し、よく見てみよう）', spots: [
       { id: 'seat', x: 24, y: 68, w: 46, h: 26, use: async function () { if (G.has('c_flowers')) { await m('（白い菊が、5本）'); return; } await m('（白い紙の包み。……花束だ。白い菊が、1、2、3……5本）'); await m('（だれかに、あげるつもりだったのか。……だれに？）'); SND.play('heart'); G.clue('c_flowers'); } },
       { id: 'glove', x: 18, y: 40, w: 58, h: 18, use: async function () { if (o.gloveTaken) { await m('（物入れは、もう空っぽだ）'); return; } o.glove = 1; SND.play('door'); await m('（物入れを開ける。折りたたんだ地図が入っていた）'); await m('（「きりおい峠」に、えんぴつで小さな丸。……はじめから、ここへ来るつもりだったんだ）'); o.gloveTaken = 1; G.clue('c_map'); } },
       { id: 'clock', x: 92, y: 41, w: 30, h: 12, use: async function () { await m('（車の時計。21:10のまま、動いていない。ぶつかったときに、止まったんだ）'); G.clue('c_carclock'); } },

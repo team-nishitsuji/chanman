@@ -42,7 +42,7 @@
   var PORTALS = [];
   ROOMS.forEach(function (r) { r.doors.forEach(function (d, i) { PORTALS.push({ id: r.id + ':d' + i, kind: 'door', room: r.id, a: 'c' + r.f, ax: d, b: r.id, bx: r.inDoors[i], pts: [] }); }); });
   // the front door opens from the yard straight into the entrance hall
-  PORTALS.push({ id: 'exit', kind: 'exit', a: 'out', ax: 70, b: 'chouba', bx: mapX(ROOM.chouba, 140), pts: [{ x: 82, y: 299 }] });
+  PORTALS.push({ id: 'exit', kind: 'exit', a: 'out', ax: 70, b: 'chouba', bx: mapX(ROOM.chouba, 140), pts: [] });
   PORTALS.push({ id: 'inner:furo', kind: 'inner', a: 'chubo', ax: mapX(ROOM.chubo, 444), b: 'furo', bx: mapX(ROOM.furo, 428), pts: [] });
   for (f = 0; f < 2; f++) {
     PORTALS.push({ id: 'W' + f, kind: 'stairs', stair: 'W', f: f, a: 'c' + f, ax: 128, b: 'c' + (f + 1), bx: 128, pts: [{ x: 92, y: base(f) - 41 }] });
