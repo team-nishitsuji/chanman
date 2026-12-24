@@ -43,7 +43,7 @@
     var dt = Math.min(0.06, (now - last) / 1000); last = now;
     keyMove();
     W.update(dt);
-    W.markers = G.busy ? [] : markerList();
+    W.markers = G.busy ? [] : markerList(); W.props = G.props();
     W.arrows = (G.busy || !G.exploring) ? [] : G.targets().filter(function (t) { return t.kind === 'stair'; });
     W.render();
     var pa = W.actors.hero.area;
@@ -106,6 +106,7 @@
   mini.addEventListener('click', function () { if (!G.busy && G.exploring) G.runAction(function () { return G.mapModal(); }); });
 
   // ------------------------------------------------------------------ targets (things you can tap)
+  G.props = function () { return (G.spots || []).filter(function (s) { return s.art && (!s.when || s.when()); }).map(function (s) { return { art: s.art, area: s.area, x: W.roomX(s.area, s.x), y: s.y }; }); };
   G.targets = function () {
     var out = [];
     (G.spots || []).forEach(function (s) {
@@ -245,6 +246,7 @@
     $('actbar').classList.toggle('hidden', talking);
     $('app').classList.toggle('talking', talking);
     $('dialog').classList.toggle('hidden', !talking);
+    if (!talking) G.hush();
     $('nav-deduce').classList.toggle('hidden', !(G.exploring && G.deduceReady && G.deduceReady()));
     $('note-new').classList.toggle('hidden', !Object.keys(G.st ? G.st.newClues : {}).length);
   }
@@ -500,7 +502,7 @@
             mk('裏階段', 516, 572, 'stairs', stairPick('E'));
             W.ROOMS.forEach(function (r) {
               if (r.f !== f) return;
-              var who = Object.keys(W.actors).filter(function (id) { var a = W.actors[id]; return a.visible && a.area === r.id && id !== 'hero' && !a.spec.lying; }).map(function (id) { return T(G.CHARS[id].short || G.CHARS[id].name); }).join('・');
+              var who = Object.keys(W.actors).filter(function (id) { var a = W.actors[id]; return a.visible && a.area === r.id && id !== 'hero' && !a.spec.lying && (G.st.people[id] || !/^n1[ab]$/.test(G.st.chapter)); }).map(function (id) { return T(G.CHARS[id].short || G.CHARS[id].name); }).join('・');
               var here = p.area === r.id;
               var fn = opts.mode === 'pick' ? null : function () {
                 closeModal(null);

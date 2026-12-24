@@ -50,7 +50,7 @@
 
   // ------------------------------------------------------------------ entrance
   spot({ id: 'e1bolt', area: 'chouba', x: 141, h: 20, w: 9, label: '玄関の戸', when: inCh('n1f'), use: async function () { await m('（玄関の戸。内側から、太いかんぬきがかかっている）'); await m('（ここから出た人がいれば、かんぬきは外れているはずだ。かかったまま、ということは……）'); G.clue('c_bolt'); } });
-  spot({ id: 'e1coat', area: 'chouba', x: 168, y: 262, h: 16, w: 10, label: '上着', when: inCh('n1d'), use: async function () {
+  spot({ id: 'e1coat', art: 'coat', area: 'chouba', x: 162, y: 262, h: 16, w: 10, label: '上着', when: inCh('n1d'), use: async function () {
     if (G.has('c_license')) { await m('（僕の上着。だいぶ乾いてきた）'); return; }
     await m('（柱のところに、僕の上着がほしてある。女将さんが、かけてくれたらしい）'); await m('（内ポケットに、かたいものが入っている。……運転免許証だ）'); await n('氏名　相沢ユウ\n昭和46年　生まれ', { label: '運転免許証' }); await m('（{相沢|あいざわ}ユウ。……それが、僕の名前。27歳）'); G.clue('c_license'); found();
   } });
@@ -63,7 +63,7 @@
   spot({ id: 'e1phone', area: 'chouba', x: 206, y: 270, h: 5, w: 6, label: '電話', use: async function () { SND.play('dial'); await S.dots(700); await m('（黒い電話。受話器の向こうは、しんとしている。雨で、線が切れたのかもしれない）'); } });
   // ------------------------------------------------------------------ hall, kitchen, bath, washroom
   spot({ id: 'e1magazine', area: 'hiroma', x: 262, y: 289, h: 6, w: 10, label: 'ざぶとん', when: inCh('n1d'), use: async function () { if (G.has('c_magazine')) { await m('（先生の雑誌は、もとの所にもどした）'); return; } await m('（ざぶとんの下に、旅の雑誌。温泉のページに、たくさん線が引いてある）'); await m('（……表紙のすみに「古川」。先生の忘れものか）'); G.clue('c_magazine'); } });
-  spot({ id: 'e1scroll', area: 'hiroma', x: 300, y: 276, h: 22, w: 10, label: '掛け軸', use: async function () {
+  spot({ id: 'e1scroll', area: 'hiroma', x: 286, y: 276, h: 22, w: 10, label: '掛け軸', use: async function () {
     if (chap() !== 'n1d' || G.hasPaper('p_meiji')) { await m('（輪がひとつ、かいてあるだけの掛け軸。……鏡みたいだ）'); return; }
     await m('（輪がひとつ、かいてあるだけの掛け軸。すその裏から、茶色い紙がのぞいている）'); await m('（掛け軸の裏を、古い新聞で直してある。……ずいぶん昔のものだ）'); await G.readPaper('p_meiji'); await m('（「ちゃん、まん」。……先生が話していた、チャンマンのことだろうか）');
   } });
@@ -142,7 +142,7 @@
     F('mirror1', true); A.hero.facing = -1; await m('（女将さんとの約束だ。鏡台に、布をかけておこう）'); await m('（鏡に背を向けて、布を手に取った。……うしろで、何か動いた気がした）'); await m('（ぱっと、振り向く）'); A.hero.facing = 1; await G.wait(250); SND.play('mirror');
     await S.cu('turn', { view: 'back', hair: 'short', shirt: 9 }, 700); await m('（鏡の中の僕は、まだ……うしろを向いていた）');
     await S.cu('turn', { view: 'side', hair: 'short', shirt: 9 }, 420); SND.play('heart'); await S.cu('turn', { view: 'front', hair: 'short', shirt: 9 }, 300); await m('（一拍遅れて、鏡の中の僕が、ゆっくりこっちを向いた）');
-    var c = await G.choose(['手を上げてみる', '急いで、布をかける']); if (c === 0) { await S.dots(900); SND.play('mirror'); await m('（右手を上げる。……ひと呼吸おいて、鏡の僕も、手を上げた）'); }
+    var c = await G.choose(['手を上げてみる', '急いで、布をかける']); if (c === 0) { await S.dots(900); SND.play('mirror'); G.cu('turn', { view: 'front', hair: 'short', shirt: 9, hand: 1 }); await m('（右手を上げる。……ひと呼吸おいて、鏡の僕も、手を上げた）'); }
     G.cuHide(); MIR.kikyo.covered = true; SND.play('slide'); await m('（布をかけた。心臓が、うるさい。……頭を打ったせいだ。きっと）'); G.clue('m_mirror'); S.lag('1拍', 0.9);
     SND.play('bell'); await say('okami', 'ユウさま。お食事の用意が、できましたよ。', { label: '女将さんの声' }); G.objective('一階の広間で、夕食をとる');
   }
@@ -253,6 +253,7 @@
   E.hooks.enter = function (area) {
     var c = chap();
     if (c === 'n1a' && area === 'chouba') { S.stop(); G.endExplore('n1b'); }
+    if (c === 'n1b' && area === 'kikyo' && !F('mirror1')) G.objective('夜は、鏡に布を。……鏡台を見てみる');
     if (c === 'n1b' && area === 'hiroma') { if (F('mirror1')) { S.stop(); G.endExplore('n1c'); } else if (!F('early')) { F('early', true); S.interlude(async function () { await say('soichi', '飯は、まだだ。先に、部屋を見てきな。'); }); } }
     if (c === 'n1e' && area === 'kikyo' && F('echoScene') && !F('shadow')) { S.stop(); G.runAction(shadowScene); }
     if (c === 'n1e' && area === 'hiiragi' && F('shadow') && !F('vanish')) { F('vanish', true); S.stop(); G.runAction(vanishScene); }
@@ -269,7 +270,7 @@
     S.npc('soichi', 'hiroma', 326, -1, async function () { await say('soichi', '……客か。飯なら、もう少し待ちな。'); }); W.place('furukawa', 'hiiragi', 440, 1); W.place('mina', 'kaede', 340, -1);
     A.okami.talk = async function () { await say('okami', F('mirror1') ? 'お食事は、広間でございます。' : 'お部屋は二階、「ききょうの間」でございます。鏡には布を、お忘れなく。'); };
   }, run: async function () { G.setTime('夜 九時半ごろ'); if (!F('met')) { SND.play('slide'); await welcome(); } return S.walkabout(F('mirror1') ? '一階の広間で、夕食をとる' : '二階の「ききょうの間」へ行く'); } };
-  CH.n1c = { label: '夕食', walk: false, setup: function () { S.clear(1); W.place('hero', 'hiroma', 250, 1); S.lag('1拍', 0.9); }, run: async function () { G.setTime('夜 十時ごろ'); await dinner(); return 'n1d'; } };
+  CH.n1c = { label: '夕食', walk: false, setup: function () { S.clear(1); W.place('hero', 'hiroma', 250, 1); S.lag('1拍', 0.9); G.objective(''); }, run: async function () { G.setTime('夜 十時ごろ'); await dinner(); return 'n1d'; } };
   CH.n1d = { label: '自分さがし', setup: function () {
     S.clear(1); MIR.hiiragi.covered = true; MIR.kikyo.covered = true; W.place('hero', 'hiroma', 256, 1);
     S.npc('okami', 'chouba', 196, -1, S.talk('okami', [

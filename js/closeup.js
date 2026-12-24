@@ -41,6 +41,7 @@
     else if (o.eyes === 'blank') { R(cx - 7, ey - 1, 4, 3, 11); R(cx + 3, ey - 1, 4, 3, 11); R(cx - 7, ey - 1, 4, 1, 0); R(cx + 3, ey - 1, 4, 1, 0); }
     else { R(cx - 7, ey - 1, 4, 3, 0); R(cx + 3, ey - 1, 4, 3, 0); R(cx - 6, ey - 1, 1, 1, 11); R(cx + 4, ey - 1, 1, 1, 11); }
     R(cx - 7, ey - 3, 4, 1, hair); R(cx + 3, ey - 3, 4, 1, hair);
+    if (o.hair === 'short') { R(cx - 5, ey - 4, 1, 1, 11); R(cx - 6, ey - 3, 1, 1, 11); } // the old scar through his brow
     if (o.smile) { // too wide, and nothing shines in the eyes
       R(cx - 6, ey - 1, 1, 1, 0); R(cx + 4, ey - 1, 1, 1, 0);
       R(cx - 8, cy + 5, 1, 1, 0); R(cx - 7, cy + 6, 1, 1, 0); R(cx - 6, cy + 7, 12, 1, 0); R(cx + 6, cy + 6, 1, 1, 0); R(cx + 7, cy + 5, 1, 1, 0);
@@ -79,7 +80,7 @@
 
   var SCENES = {
     // POV: you turned to the mirror; the reflection is still turning
-    turn: function (p) { mirror(function () { bust(48, 44, p.view, { hair: p.hair, eyes: p.eyes, smile: p.smile, shirt: p.shirt }); }); },
+    turn: function (p) { mirror(function () { bust(48, 44, p.view, { hair: p.hair, eyes: p.eyes, smile: p.smile, shirt: p.shirt }); if (p.hand) { R(58, 62, 11, 30, 0); R(59, 62, 9, 30, 9); hand(58, 46, 9); } }); },
     // someone else's reflection, palm pressed on the glass from the inside
     palm: function (p) { mirror(function () { bust(48, 46, 'front', { hair: 'pony', eyes: p.eyes || 'open', shirt: 7 }); hand(28, 40, 9); if (p.both) hand(58, 40, 9); }); },
     // dawn, in the car: the rear-view mirror

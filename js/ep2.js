@@ -49,7 +49,7 @@
   spot({ id: 'e2bath', area: 'furo', x: 382, y: 266, h: 20, w: 20, stand: 12, label: '鏡', use: async function () { await m('（曇った鏡。……今夜は、何も書いていない）'); } });
   spot({ id: 'e2car', area: 'out', x: 28, w: 30, h: 16, label: '車', use: async function () { if (chap() === 'n2c' && F('planned') && !F('rear')) { await rearScene(); return; } await m('（つぶれた車。雨が、屋根をたたいている）'); } });
   spot({ id: 'e2cedar', area: 'out', x: 12, w: 14, h: 40, label: '杉の木', use: async function () { await m(G.hasPaper('p_s53a') ? '（大きな杉の木。……この下に、助かった子が、立っていた）' : '（大きな杉の木。僕の車がぶつかっても、びくともしていない）'); } });
-  spot({ id: 'e2snack', area: 'chubo', x: 487, y: 278, h: 6, w: 14, label: '握り飯の包み', when: inCh('n2d'), use: async function () { if (G.hasPaper('p1027')) { await m('（握り飯を、ひとつもらった。……冷たくも、あたたかくもない）'); return; } await m('（夜食の握り飯。包み紙は……また、新聞だ。三日も先の）'); await G.readPaper('p1027'); await m('（見つかった。……僕は、26日の朝に、見つかるんだ）'); await m('（「近くに旅館はない」。……じゃあ、ここは、何なんだ）'); ready(); } });
+  spot({ id: 'e2snack', art: 'onigiri', area: 'chubo', x: 487, y: 281, h: 6, w: 14, label: '握り飯の包み', when: inCh('n2d'), use: async function () { if (G.hasPaper('p1027')) { await m('（握り飯を、ひとつもらった。……冷たくも、あたたかくもない）'); return; } await m('（夜食の握り飯。包み紙は……また、新聞だ。三日も先の）'); await G.readPaper('p1027'); await m('（見つかった。……僕は、26日の朝に、見つかるんだ）'); await m('（「近くに旅館はない」。……じゃあ、ここは、何なんだ）'); ready(); } });
   spot({ id: 'e2pack', area: 'kaede', x: 322, h: 12, w: 14, label: 'ミナのリュック', when: inCh('n2a', 'n2c', 'n2d'), use: async function () {
     if (chap() !== 'n2d') { await m('（ミナのリュック。人の荷物を、勝手に開けるわけにはいかない）'); return; } if (G.has('d_ticket')) { await m('（切符は、大人と小人が一枚ずつ）'); return; }
     if (!F('mayI')) { await m('（勝手に開けるわけにはいかない。ミナに、聞いてみよう）'); return; }

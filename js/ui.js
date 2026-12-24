@@ -17,7 +17,7 @@
   // show it once in full, and keep it in the notebook. A paper only enters the notebook here
   G.readPaper = async function (id) {
     var had = G.st.papers.indexOf(id) >= 0; SND.play('page');
-    await new Promise(function (r) { U.wait(r); U.openModal(G.PAPERS[id].kind === 'letter' ? '手紙' : '新聞', null, function (body) { body.appendChild(G.paperNode(id)); body.appendChild(el('p', 'dim small', '横にずらすと、続きが読めます。右から左へ読みます。')); }, function (f) { f.appendChild(btn('読んだ', 'btn', function () { G.closeModal(1); })); }); });
+    await new Promise(function (r) { U.wait(r); U.openModal(G.PAPERS[id].kind === 'letter' ? '手紙' : '新聞', null, function (body) { body.appendChild(G.paperNode(id)); var tip = el('p', 'dim small', '横にずらすと、続きが読めます。右から左へ読みます。'); body.appendChild(tip); setTimeout(function () { var b = body.querySelector('.pbody'); if (b && b.clientWidth && b.scrollWidth <= b.clientWidth + 4) tip.remove(); }, 60); }, function (f) { f.appendChild(btn('読んだ', 'btn', function () { G.closeModal(1); })); }); });
     if (!had) { G.st.papers.push(id); SND.play('clue'); G.toast('ノートの「新聞」に残した'); G.save(); }
   };
   G.hasPaper = function (id) { return G.st.papers.indexOf(id) >= 0; };

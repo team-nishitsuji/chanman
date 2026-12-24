@@ -250,7 +250,9 @@
       var x;
       R(r.x0, B - 16, 30, 8, P(3)); R(r.x0, B - 16, 30, 1, P(5)); // dirt-floor step by the door
       R(r.x0 + 2, B - 70, 3, 56, P(3)); R(r.x0 + 5, B - 66, 14, 50, P(2)); for (var i = 0; i < 4; i++) R(r.x0 + 6, B - 62 + i * 12, 12, 1, P(4)); // front door, lattice
-      x = A(r, 19); R(x - 7, B - 40, 14, 28, P(4)); for (i = 0; i < 4; i++) R(x - 6, B - 38 + i * 6, 12, 1, P(6)); R(x - 1, B - 36, 2, 1, P(8)); // shoe cabinet
+      x = A(r, 19); R(x - 7, B - 40, 14, 28, P(4)); for (i = 0; i < 4; i++) R(x - 6, B - 38 + i * 6, 12, 1, P(6)); R(x - 1, B - 36, 2, 1, P(8)); R(x - 5, B - 17, 2, 3, P(10)); R(x - 5, B - 14, 3, 1, P(10)); R(x - 2, B - 17, 2, 3, P(10)); R(x - 2, B - 14, 3, 1, P(10)); // shoe cabinet, with a very small pair of boots at the bottom
+      x = A(r, 26); R(x - 2, B - 70, 4, 56, P(4)); R(x - 2, B - 70, 1, 56, P(6)); // the pillar where a wet coat can hang
+      x = A(r, 70); R(x - 5, B - 53, 10, 15, P(9)); R(x - 5, B - 53, 10, 3, P(5)); R(x - 2, B - 48, 1, 6, P(3)); R(x + 1, B - 48, 1, 6, P(3)); // tear-off calendar
       x = A(r, 40); R(x - 22, B - 68, 44, 24, P(3)); // photo wall
       for (i = 0; i < 16; i++) { var px = x - 20 + (i % 8) * 5, py = B - 66 + Math.floor(i / 8) * 11; R(px, py, 4, 7, P(9)); R(px + 1, py + 1, 2, 4, P(i % 3 === 0 ? 4 : 6)); }
       var c0 = A(r, 44), c1 = A(r, 72) + 6; R(c0, B - 26, c1 - c0, 4, P(6)); R(c0, B - 26, c1 - c0, 1, P(8)); R(c0 + 2, B - 22, c1 - c0 - 4, 10, P(4)); // counter
@@ -282,7 +284,10 @@
       R(x + 2, B - 22, 14, 10, P(5)); R(x + 2, B - 22, 14, 1, P(8)); // chopping board
       x = A(r, 74) - 4; R(x, B - 54, 8, 42, P(4)); R(x + 6, B - 34, 1, 3, P(8)); // back door
     },
-    senmen: function (r, P, lit, B) { for (var y = B - 70; y < B - 16; y += 7) R(r.x0 + 2, y, r.x1 - r.x0 - 4, 1, P(4)); },
+    senmen: function (r, P, lit, B) {
+      for (var y = B - 70; y < B - 16; y += 7) R(r.x0 + 2, y, r.x1 - r.x0 - 4, 1, P(4));
+      var x = A(r, 14); R(x - 10, B - 46, 20, 24, P(2)); R(x - 9, B - 45, 18, 22, P(5)); R(x - 9, B - 45, 18, 1, P(8)); R(x, B - 45, 1, 22, P(3)); R(x - 3, B - 35, 1, 3, P(9)); R(x + 3, B - 35, 1, 3, P(9)); // towel cupboard
+    },
     kikyo: function (r, P, lit, B) {
       win(A(r, 6), B - 64, 24, 26, P, lit); futonPile(A(r, 6), B - 10, P);
       tokonoma(A(r, 52) - 14, B, P);
@@ -292,6 +297,7 @@
       win(A(r, 8), B - 64, 24, 26, P, lit); win(A(r, 84), B - 64, 24, 26, P, lit); tokonoma(A(r, 54) - 14, B, P);
       var x = A(r, 36) - 7; R(x, B - 20, 14, 10, P(3)); R(x + 2, B - 24, 10, 4, P(4)); R(x + 5, B - 26, 4, 2, P(3)); // backpack
       x = A(r, 90); R(x, B - 14, 18, 3, P(4)); R(x + 4, B - 17, 4, 3, P(9));
+      x = A(r, 10); R(x - 11, B - 34, 22, 24, P(2)); R(x - 10, B - 33, 20, 22, P(7)); R(x, B - 33, 1, 22, P(3)); R(x - 3, B - 23, 1, 3, P(3)); R(x + 3, B - 23, 1, 3, P(3)); // low closet
     },
     hiiragi: function (r, P, lit, B) {
       win(A(r, 8), B - 64, 24, 26, P, lit); tokonoma(A(r, 44) - 14, B, P);
@@ -318,6 +324,7 @@
       R(x + 8, B - 26, 2, 8, P(10)); R(x + 30, B - 26, 2, 8, P(10)); R(x + 8, B - 28, 2, 2, lit ? GR[11] : P(5)); R(x + 30, B - 28, 2, 2, lit ? GR[11] : P(5));
       R(x + 18, B - 22, 4, 4, P(8));
       win(A(r, 108), B - 64, 24, 26, P, lit);
+      var q = A(r, 90); R(q - 4, B - 72, 8, 60, P(5)); R(q - 4, B - 72, 1, 60, P(7)); [48, 44, 41, 36].forEach(function (h) { R(q - 2, B - h, 4, 1, P(9)); }); // the pillar with heights scratched on it
       zabuton(x + 16, B - 9, P);
     }
   };
@@ -523,6 +530,16 @@
     if (Math.abs(tg.x - cam.x) < 3) cam.x = tg.x; if (Math.abs(tg.y - cam.y) < 3) cam.y = tg.y;
   };
 
+  // small things that are only there on some nights: the spots that carry an `art` name
+  var ART = {
+    coat: function (x, y) { R(x - 1, y - 18, 2, 2, GR[9]); R(x - 5, y - 16, 10, 3, GR[8]); R(x - 6, y - 14, 2, 10, GR[6]); R(x + 4, y - 14, 2, 10, GR[6]); R(x - 4, y - 13, 8, 13, GR[7]); R(x, y - 13, 1, 13, GR[4]); },
+    rice: function (x, y) { R(x - 3, y - 1, 2, 1, GR[11]); R(x, y - 2, 1, 2, GR[11]); R(x + 2, y - 1, 2, 1, GR[10]); R(x - 1, y, 1, 1, GR[10]); },
+    mail: function (x, y) { R(x - 5, y - 10, 11, 9, GR[5]); R(x - 5, y - 10, 11, 1, GR[8]); R(x - 3, y - 8, 7, 1, GR[1]); R(x - 2, y - 14, 5, 7, GR[11]); R(x - 1, y - 12, 3, 1, GR[6]); },
+    letter: function (x, y) { R(x - 5, y - 3, 10, 3, GR[11]); R(x - 3, y - 2, 6, 1, GR[7]); },
+    wrap: function (x, y) { R(x - 6, y - 3, 12, 3, GR[10]); R(x - 4, y - 2, 3, 1, GR[6]); R(x + 1, y - 2, 3, 1, GR[6]); },
+    onigiri: function (x, y) { R(x - 7, y - 1, 14, 1, GR[9]); R(x - 5, y - 5, 4, 4, GR[11]); R(x + 1, y - 5, 4, 4, GR[11]); R(x - 4, y - 2, 2, 1, GR[2]); R(x + 2, y - 2, 2, 1, GR[2]); }
+  };
+  function drawProps() { (W.props || []).forEach(function (p) { if (p.area === W.viewArea && ART[p.art]) ART[p.art](Math.round(p.x), Math.round(p.y)); }); }
   W.render = function () {
     CX = Math.round(cam.x); CY = Math.round(cam.y);
     cx = bg; drawBuilding(); gloom();
@@ -530,7 +547,7 @@
     main.imageSmoothingEnabled = false;
     main.drawImage(bgC, 0, 0, cv.width, cv.height);
     drawReflections(main, S);
-    ov.clearRect(0, 0, VW, VH); cx = ov; drawGlass(); main.drawImage(ovC, 0, 0, cv.width, cv.height);
+    ov.clearRect(0, 0, VW, VH); cx = ov; drawGlass(); drawProps(); main.drawImage(ovC, 0, 0, cv.width, cv.height);
     var list = Object.keys(actors).map(function (k) { return actors[k]; }).filter(function (a) { return a.visible && a.area === W.viewArea; });
     list.forEach(function (a) { var ar = AREAS[a.area]; a.dark = !!(ar && ar.room && (!ar.room.lit || W.dimV)); });
     function person(a) {

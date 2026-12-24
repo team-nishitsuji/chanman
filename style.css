@@ -11,7 +11,7 @@ button { font-family: inherit; }
 /* the page itself never scrolls: the app is exactly one screen tall, and only #panel (under the picture) may scroll */
 #app { width: 100%; max-width: 520px; height: 100%; height: 100dvh; display: flex; flex-direction: column; position: relative; padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom); }
 
-#hud { display: flex; align-items: center; justify-content: space-between; padding: 8px 48px 6px 12px; font-size: 13px; color: var(--dim); min-height: 34px; flex: none; }
+#hud { display: flex; align-items: center; justify-content: space-between; padding: 8px 48px 6px 12px; font-size: 13px; color: var(--dim); min-height: 38px; flex: none; }
 #hud-left { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
 #hud-time { color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
 #hud-place { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -201,7 +201,7 @@ ruby rt { font-size: .5em; color: var(--dim); }
 .paper { background: #d9d5c8; color: #1a1918; padding: 10px 12px; margin-bottom: 8px; }
 .paper .ptop { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 3px double #1a1918; padding-bottom: 5px; margin-bottom: 8px; font-size: 12px; }
 .paper .ptop b { font-size: 15px; letter-spacing: .15em; font-weight: normal; }
-.paper .pbody { writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; height: 268px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; font-size: 15px; line-height: 1.75; }
+.paper .pbody { margin-left: auto; max-width: 100%; box-sizing: border-box; writing-mode: vertical-rl; -webkit-writing-mode: vertical-rl; height: 268px; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; font-size: 15px; line-height: 1.75; }
 .paper h3 { margin: 0 0 0 10px; font-size: 21px; font-weight: normal; line-height: 1.35; border-left: 1px solid #1a1918; padding-left: 8px; }
 .paper p { margin: 0 0 0 7px; text-indent: 1em; }
 .paper em { font-style: normal; border: none; color: inherit; -webkit-text-emphasis: filled sesame #1a1918; text-emphasis: filled sesame #1a1918; }
