@@ -13,7 +13,7 @@
   G.trf = function (s) { var a = arguments; return G.tr(s).replace(/\{(\d)\}/g, function (m, i) { return a[+i + 1]; }); };
   var T = G.tr;
 
-  G.newState = function () { return { chapter: null, clues: [], newClues: {}, clueText: {}, people: {}, heard: [], papers: [], flags: {}, seen: {}, trust: 5, hints: 3, mistakes: 0, time: '21:31', obj: '', lag: null }; };
+  G.newState = function () { return { chapter: null, clues: [], newClues: {}, clueText: {}, people: {}, heard: [], papers: [], flags: {}, seen: {}, trust: 5, hints: 3, mistakes: 0, time: '', obj: '', lag: null }; };
   G.flag = function (k, v) { if (v === undefined) return !!G.st.flags[k]; G.st.flags[k] = v; };
   // ------------------------------------------------------------------ saves
   // The record is the state at the last moment of free walking (or the start of a scene). Three slots hold copies of it.
@@ -532,6 +532,8 @@
     });
   };
   // put words in the box without waiting for a tap
+  // empty the box before a change of picture, so the last line does not stay under the next one
+  G.hush = function () { $('speaker').textContent = ''; $('line').innerHTML = ''; $('next').classList.remove('show'); };
   G.show = function (text, cls) { hideChoices(); var d = $('dialog'); d.classList.remove('hidden'); d.className = cls || 'mono'; $('speaker').textContent = ''; $('line').innerHTML = fmt(T(text)); $('next').classList.remove('show'); };
   // hold still: the screen must not be touched for ms. tick(progress) draws the other one. Resolves true if nothing moved
   G.still = function (ms, tick) {
@@ -582,7 +584,7 @@
 
   // ------------------------------------------------------------------ explore loop
   var exploreResolve = null;
-  G.explore = function () {
+  G.explore = function () { G.hush();
     G.exploring = true; W.focus = null; setMode(); G.save();
     return new Promise(function (r) { exploreResolve = r; });
   };

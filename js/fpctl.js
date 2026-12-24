@@ -29,8 +29,8 @@
   FP.move = function (key, v, ms) { var a = FP.p[key] || 0, p = FP.p, t0 = performance.now(); ms = ms * (G.pace == null ? 1 : G.pace); return new Promise(function (res) { var iv = setInterval(function () { var k = ms <= 0 ? 1 : Math.min(1, (performance.now() - t0) / ms); p[key] = a + (v - a) * k; if (k >= 1) { clearInterval(iv); res(); } }, 30); }); };
   FP.blink = async function () { await to('lids', 1, 90); await to('lids', 0, 130); };
   // colour floods in from one point; and drains away again
-  FP.open = async function (name, p, from) { G.setMode(); G.cuHide(); FP.t = 0; FP.o = fresh(); FP.o.hue = 0; FP.o.from = from || [96, 52]; FP.show(name, p); SND.play('bell'); await to('hue', 1, calm ? 250 : 1500); };
-  FP.close = async function (from) { FP.o.from = from || [96, 52]; await to('hue', 0, calm ? 250 : 1300); await to('dark', 1, 300); W.fade = 1; FP.hide(); };
+  FP.open = async function (name, p, from) { G.setMode(); G.hush(); G.cuHide(); FP.t = 0; FP.o = fresh(); FP.o.hue = 0; FP.o.from = from || [96, 52]; FP.show(name, p); SND.play('bell'); await to('hue', 1, calm ? 250 : 1500); };
+  FP.close = async function (from) { G.hush(); FP.o.from = from || [96, 52]; await to('hue', 0, calm ? 250 : 1300); await to('dark', 1, 300); W.fade = 1; FP.hide(); };
   // cut to another shot without draining the colour
   FP.cut = async function (name, p, ms) { await to('dark', 1, ms || 200); FP.show(name, p); await to('dark', 0, ms || 200); };
   // the speaker's face. The picture stays on the last person while he himself speaks or thinks

@@ -117,7 +117,7 @@ button { font-family: inherit; }
 .cell.out { background: #0d0d10; border-style: dashed; }
 .cell:disabled { cursor: default; }
 .floor .me { position: absolute; bottom: -5px; width: 8px; height: 8px; margin-left: -4px; background: var(--hi); transform: rotate(45deg); }
-#toast { position: fixed; left: 50%; top: 18%; transform: translateX(-50%); background: rgba(16,16,20,.95); border: 1px solid var(--mute); padding: 9px 14px; font-size: 13px; z-index: 20; animation: toast 2.4s; pointer-events: none; max-width: 90%; text-align: center; }
+#toast { position: fixed; left: 50%; top: calc(40px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); background: rgba(16,16,20,.95); border: 1px solid var(--mute); padding: 9px 14px; font-size: 13px; z-index: 20; animation: toast 2.4s; pointer-events: none; max-width: 90%; text-align: center; }
 @keyframes toast { 0% { opacity: 0; } 8% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
 
 #roomname { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); padding: 4px 14px; background: rgba(8,8,10,.8); border: 1px solid var(--mute); font-size: 13px; letter-spacing: .15em; opacity: 0; pointer-events: none; white-space: nowrap; }

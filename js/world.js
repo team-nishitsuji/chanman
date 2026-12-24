@@ -590,7 +590,7 @@
   };
   W.where = function (a) {
     a = a || actors.hero; var ar = AREAS[a.area];
-    if (a.path.length && a.path[0] && !a.path[0].area) return a.x > 300 ? '裏階段' : '表階段';
+    if (ar && ar.kind !== 'out' && a.path.length && a.path[0] && !a.path[0].area) return a.x > 300 ? '裏階段' : '表階段';
     return ar ? ar.name : '';
   };
 })();

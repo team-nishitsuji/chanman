@@ -147,7 +147,7 @@
   G.slots = function (mode) {
     return new Promise(function (resolve) {
       U.wait(resolve); U.openModal(mode === 'save' ? 'ここまでを、残す' : '残した場所から', null, function (body) {
-        if (mode === 'save') body.appendChild(U.card('<p class="dim">' + T('自動の記録とは別に、3つまで残せます。上から書きかえると、前のものは消えます。') + '</p>'));
+        if (mode === 'save') body.appendChild(U.card('<p class="dim">' + T('自動の記録とは別に、3つまで残せます。書きかえると、前のものは消えます。') + '</p>'));
         [1, 2, 3].forEach(function (i) {
           var o = G.slot(i), c = U.card('<h4><span>' + i + '　' + esc(T(G.saveLabel(o))) + '</span><small>' + (o ? when(o) : '') + '</small></h4>', mode === 'save' || o ? 'pick' : ''), ask = false;
           c.onclick = function () { if (mode === 'load') { if (o) G.closeModal(o); return; } if (o && !ask) { ask = true; c.querySelector('h4 span').textContent = T('もう一度タップすると、書きかえます'); return; } var ok = G.writeSlot(i); G.closeModal(true); G.toast(ok ? '残しました' : 'この端末では、残せませんでした'); };
