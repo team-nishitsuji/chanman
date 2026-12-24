@@ -111,7 +111,8 @@
     await m('（床に、小さなカメラが落ちている。宿の物じゃない。そばに、書きかけの、絵はがき）'); await G.readPaper('p_card'); await m('（元気な字だ。……夕食の席にいたミナと、同じ人が書いたとは、思えない）'); await m('（「あとで、のぞいてみようと思います」。夕食の前に、ミナは、鏡の間へ行ったんだ）'); await m('（それと、最後の行。……だれが、元気だって？　名前のところだけ、まっ白だ）');
   } });
   spot({ id: 'e1chest1', area: 'monooki', x: 169, y: 128, h: 14, w: 20, label: '古い長持ち', when: inCh('n1s'), use: async function () { await m('（大きな長持ち。ふとんを、しまう箱だ。……ふたのすきまから、ちりん、と鳴った気がして、手を止めた）'); await m('（耳をつけてみる。……何も、聞こえない）'); } });
-  spot({ id: 'e1kdoor', area: 'c2', x: 318, y: 132, h: 20, w: 12, label: '戸に、耳をつける', when: inCh('n1s'), use: async function () {
+  spot({ id: 'e1kdoor', area: 'c2', x: 300, y: 132, h: 20, w: 12, label: '戸に、耳をつける', when: inCh('n1s'), use: async function () {
+    if (Math.abs(A.soichi.x - 320) > 4) { W.place('soichi', 'c2', 372, -1); await W.walk('soichi', 'c2', 320); A.soichi.facing = -1; }
     await m('（鏡の間。……錠前が、外れて、ぶら下がっている）'); SND.play('thump'); await S.dots(700); SND.play('thump'); await m('（どん。……どん。中から、にぶい音がする。ガラスを、たたいているみたいな音だ）');
     if (!up3()) { await say('soichi', '……待て。あわてるな。あの娘が、この階で何をしてたのか、先に見とけ。物置と、仏間だ。'); return; }
     await say('soichi', '……いるな。ふたり、いるみたいに聞こえるぞ。'); await m('（ひとり出れば、ひとり残る。……トメさんの声が、耳の奥で鳴った）'); var c = await G.choose(['戸を、開ける', 'まだ調べる']); if (c === 0) { SND.play('slide'); G.endExplore('n1h'); }

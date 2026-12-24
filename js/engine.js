@@ -133,6 +133,7 @@
       W.ROOMS.forEach(function (r) {
         if (r.f !== har.f) return;
         r.doors.forEach(function (d, i) {
+          if (out.some(function (s) { return s.kind === 'spot' && s.area === har.id && Math.abs(s.x - d) < 5; })) return; // looking at the door comes before walking through it
           out.push({ id: 'door:' + r.id + i, kind: 'door', area: har.id, x: d, bottom: W.base(r.f) - 8, w: 14, h: 30, reach: 12, label: r.name, room: r, toX: r.inDoors[i] });
         });
       });
