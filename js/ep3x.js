@@ -35,7 +35,7 @@
   // ------------------------------------------------------------------ what the landlady knows
   E.comb = async function () {
     await S.colour('okami', { smile: 1, comb: 1 }, null, async function () {
-      await say('okami', '鈴を、さがしてくださる？　……まあ。それなら、三階も、どうぞ。つなは、外しておきました。', { stay: 1 }); await m('（女将さんは、ひざの上に、小さな櫛をのせていた。赤い、子ども用の櫛だ）'); await say('okami', '夕食の前に、髪をとかしてやる約束でしたの。あの子、じっとしていないものですから。いつも、とちゅうで、逃げてしまって。');
+      await say('okami', '鈴を、さがしてくださる？　……まあ。それなら、三階も、どうぞ。つなは、外しておきました。', { stay: 1 }); await m('（女将さんは、小さな櫛を、だいじそうに持っていた。赤い、子ども用の櫛だ）'); await say('okami', '夕食の前に、髪をとかしてやる約束でしたの。あの子、じっとしていないものですから。いつも、とちゅうで、逃げてしまって。');
       var q = [
         { t: '鈴ちゃんは、どんな子ですか', f: async function () { await say('okami', '食いしんぼうで、負けずぎらいで。……それから、さびしがりやです。', { stay: 1 }); await say('okami', 'かくれんぼは、さがしてもらうための、遊びなんですよ。見つけてもらえると、わかっているから、かくれるんです。', { stay: 1 }); heard('h_hide', '女将さん', 'かくれんぼは、さがしてもらうための、遊びなんですよ', '三日めの夜'); await m('（……見つけてもらえなかったら。その子は、いつまで、かくれていればいいんだろう）'); } },
         { t: 'この宿は、好きですか', f: async function () { await say('okami', 'ええ。何べん埋まっても、建てましたもの。……ここに明かりがないと、道に迷った方が、こまりますでしょう。', { stay: 1 }); await say('okami', '「ただいま」と言う方がいるうちは、「おかえり」と言う者が、いりますから。', { stay: 1 }); } },
@@ -62,7 +62,7 @@
   // ------------------------------------------------------------------ the oldest mirror, in the storehouse
   spot({ id: 'e3well', area: 'ura', x: 550, y: 276, h: 14, w: 26, label: '井戸', when: inCh('n3c'), use: async function () { await m('（ふたが、かたかたと鳴っている。中から、泥水が、あふれかけていた）'); await m('（……もう、時間がない）'); } });
   spot({ id: 'e3hokora', area: 'ura', x: 576, y: 280, h: 22, w: 16, label: '石のほこら', when: inCh('n3c'), use: async function () { await m('（石の子どもの足もと。「かへしたまへ」。……「返したまえ」だと思っていた）'); await m('（でも、かなで書いてある。どちらの字かは、書いていない。……「帰したまえ」。この子を、家へ帰してください、とも、読める）'); } });
-  spot({ id: 'e3oldm', area: 'kura', x: 704, y: 272, h: 44, w: 20, label: 'なわで巻かれた鏡', when: inCh('n3c'), use: async function () {
+  spot({ id: 'e3oldm', area: 'kura', x: 704, y: 272, h: 44, w: 20, label: '古い鏡', when: inCh('n3c'), use: async function () {
     if (G.has('e_lips')) { await m('（古い鏡は、もう、何も映さない。……暗い土の色だけが、しずんでいる）'); return; }
     await m('（なわで、ぐるぐる巻きにされた鏡。……宗一さんは「さわるな」と言っていた。でも、いまは）'); await m('（なわを、ほどく。布が、ひとりでに、すべり落ちた）'); ST.oldMirror = true; F('oldm', true); SND.play('mirror');
     await S.colour('oldglass', { era: 0 }, null, async function () {
