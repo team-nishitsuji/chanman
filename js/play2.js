@@ -60,7 +60,7 @@
     for (var i = 0; i < spec.rounds.length; i++) {
       var r = spec.rounds[i]; show(r.p); await FP.to('dark', 0, 420); if (r.sfx) SND.play(r.sfx); if (r.text) await m(r.text);
       var c = await G.choose(['このまま、進む ▲', '引き返す ▼'], '（同じ道か。……それとも、どこかが、ちがうか）' + (miss >= 2 && r.hint ? '\n' + r.hint : ''));
-      if (!!c === !!r.odd) { if (r.odd) { SND.play('mirror'); await m(r.what); } await pass(); continue; }
+      if (!!c === !!r.odd) { if (r.odd) { SND.play('mirror'); await m(r.what); if (r.then) { show({}); await m(r.then); } } await pass(); continue; }
       miss++; SND.play('sting'); G.shake(); await m(r.odd ? '（進んだ先で、足もとが、つめたいガラスになった。……' + r.miss + '）' : '（引き返した。……でも、何も変わっていなかったはずだ。もう一度、よく見よう）'); await FP.to('dark', 1, 300); i--;
     }
     FP.tick = null;
