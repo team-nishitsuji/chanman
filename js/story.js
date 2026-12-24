@@ -76,7 +76,7 @@
   // EPS.epN = {no, title, first, start(st), spots, hooks:{portal, blocked, reflect, enter, stairStep}, deduceReady, deduce, hint, chapters:{id:{label, setup, run}}}
   // setup puts the world as this chapter begins (also when resuming); run plays it and gives the next chapter's id, or null at the end
   G.run = async function (ep, ch, resume) {
-    var E = EPS[ep]; G.ep = ep; G.spots = E.spots; G.deduceReady = E.deduceReady; G.EP = { deduce: E.deduce }; G.hintFn = E.hint; G.clueless = false;
+    var E = EPS[ep]; G.ep = ep; G.spots = E.spots; G.deduceReady = E.deduceReady; G.EP = { deduce: E.deduce }; G.hintFn = E.hint; G.goalFn = E.goal || null; G.clueless = false;
     ['portal', 'blocked', 'reflect', 'stairStep'].forEach(function (k) { W.hooks[k] = E.hooks[k] || null; });
     W.hooks.enter = function (a, prev) { S.level(a); if (E.hooks.enter) E.hooks.enter(a, prev); };
     W.forceView = null; W.cam.tx = W.cam.ty = null; W.follow('hero');
@@ -90,8 +90,10 @@
     }
     return true;
   };
+  // how many of these are still to find, for the objective line
+  S.left = function (text, list) { var n = list.filter(function (x) { return !x; }).length; return n ? text + '（あと' + n + 'つ）' : null; };
   // walking about until something ends the chapter with G.endExplore(next)
-  S.walkabout = async function (obj, time) { if (time) G.setTime(time); if (obj) G.objective(obj); G.busy = 0; return await G.explore(); };
+  S.walkabout = async function (obj, time) { if (time) G.setTime(time); if (obj) G.objective(obj); G.newGoal(); G.busy = 0; return await G.explore(); };
   // keep what tonight leaves for the nights after
   S.keep = function (ep) { try { localStorage.setItem('chanman.carry.' + ep + '.v2', JSON.stringify({ clues: G.st.clues, clueText: G.st.clueText, papers: G.st.papers, heard: G.st.heard, people: G.st.people, flags: G.st.flags })); } catch (e) { } S.carry[ep] = JSON.parse(JSON.stringify(G.st)); };
   S.carry = {};

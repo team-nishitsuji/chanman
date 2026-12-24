@@ -301,7 +301,7 @@
     },
     hiiragi: function (r, P, lit, B) {
       win(A(r, 8), B - 64, 24, 26, P, lit); tokonoma(A(r, 44) - 14, B, P);
-      var x = A(r, 104) - 22; R(x, B - 16, 44, 4, P(4)); R(x, B - 16, 44, 1, P(7)); R(x + 2, B - 12, 2, 4, P(3)); R(x + 40, B - 12, 2, 4, P(3)); // desk
+      var x = A(r, 104) - 22; R(x, B - 16, 44, 5, P(6)); R(x, B - 16, 44, 2, P(9)); R(x + 2, B - 11, 40, 10, P(1)); R(x + 2, B - 11, 3, 11, P(5)); R(x + 39, B - 11, 3, 11, P(5)); // desk
       if (!window.G || G.ep === 'ep1') for (var i = 0; i < 5; i++) R(x + 14 + i * 4, B - 20 - (i % 2) * 2, 3, 4 + (i % 2) * 2, P(i % 2 ? 9 : 7)); // books
     },
     monooki: function (r, P, lit, B) {

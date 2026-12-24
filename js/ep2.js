@@ -39,7 +39,7 @@
   spot({ id: 'e2shoes', area: 'chouba', x: 155, y: 288, h: 24, w: 12, label: '下駄箱', use: async function () { await m('（白い運動靴、僕の靴。……先生の靴は、どこにもない）'); await m('（いちばん下の段に、小さな黄色い長ぐつが一足。ずっと、ここにある）'); } });
   spot({ id: 'e2calendar', area: 'chouba', x: 206, y: 262, h: 14, w: 8, label: '日めくり', use: async function () { await n('24日\n火曜日', { label: '日めくり' }); await m('（領収書には「10月23日（金）」とあった。なのに、ここでは、きょうが火曜日だ）'); } });
   spot({ id: 'e2trays', area: 'hiroma', x: 300, y: 292, h: 10, w: 60, stand: 20, label: '膳', when: function () { return ST.dinner; }, use: async function () { await m('（夕食の膳が、もう並んでいる。……七つ）'); if (!G.has('d_trays')) { await m('（女将さん、宗一さん、ミナ、僕。食べるのは、四人なのに）'); await m('（ひとつは、鈴ちゃん。ひとつは、先生。……もうひとつは、小さな茶わんの、あの膳だ）'); await m('（先生のことを忘れているのに、膳だけは並べてしまうのか。……じゃあ、ゆうべから余っている、あの小さな膳は？）'); G.clue('d_trays'); await done2a(); } } });
-  spot({ id: 'e2room', area: 'hiiragi', x: 494, y: 204, h: 8, w: 20, label: '机', when: inCh('n2a'), use: async function () { if (G.has('d_room')) { await m('（ほこりが、うっすら積もっている）'); return; } await m('（机の上には、何もない。ノートも、録音機も。……ほこりが、うっすら積もっている）'); await m('（ふとんも、しいていない。何日も、だれも泊まっていない部屋だ）'); await m('（でも、僕は覚えている。ゆうべ、十一時の鐘が鳴ったすぐあと、ここで、ガラスが鳴った）'); G.clue('d_room'); await done2a(); } });
+  spot({ id: 'e2room', area: 'hiiragi', x: 504, y: 204, h: 8, w: 20, label: '机', when: inCh('n2a'), use: async function () { if (G.has('d_room')) { await m('（ほこりが、うっすら積もっている）'); return; } await m('（机の上には、何もない。ノートも、録音機も。……ほこりが、うっすら積もっている）'); await m('（ふとんも、しいていない。何日も、だれも泊まっていない部屋だ）'); await m('（でも、僕は覚えている。ゆうべ、十一時の鐘が鳴ったすぐあと、ここで、ガラスが鳴った）'); G.clue('d_room'); await done2a(); } });
   spot({ id: 'e2tall', area: 'hiiragi', x: 480, y: 204, h: 42, w: 16, stand: 13, label: '姿見', use: async function () {
     if (chap() === 'n2c' && F('planned') && F('rear') && !F('tall')) { await tallScene(); return; }
     await m(chap() === 'n2c' && F('washed') ? '（姿見に、机に向かう先生の背中が映っている。……まだ、「そのとき」じゃない）' : '（姿見には、だれも映っていない。僕も、映っていない）');
@@ -195,6 +195,12 @@
 
   E.deduceReady = function () { var c = chap(); if (c === 'n2c') return F('washed') && !F('planned'); if (c === 'n2d') return G.hasPaper('p_s53a') && G.hasPaper('p1027') && G.has('d_ticket'); return false; };
   E.deduce = async function () { if (chap() === 'n2c') await planPuzzle(); else if (chap() === 'n2d') await seatPuzzle(); };
+  E.goal = function () {
+    var c = chap();
+    if (c === 'n2a') { var r = [['askO', '女将さん'], ['askS', '宗一さん'], ['askM', 'ミナ']].filter(function (x) { return !F(x[0]); }).map(function (x) { return x[1]; }), room = G.has('d_room'); if (r.length === 3) return null; if (r.length) return '先生のことを聞く：' + r.join('・') + (room ? '' : '。先生の部屋も見る'); return room ? '一階の広間で、夕食の膳を見る' : '先生の部屋「ひいらぎの間」を見る'; }
+    if (c === 'n2d' && G.hasPaper('p_s53a')) return S.left('この宿と、宿の人たちのことを調べる', [G.hasPaper('p1027'), G.has('d_ticket')]) || '新聞の五人と、宿の人たちをくらべる（推理する）';
+    return null;
+  };
   E.hint = function () {
     var c = chap(); if (c === 'n2a') { if (!F('askO')) return '女将さんは、一階の玄関にいる。'; if (!F('askS')) return '宗一さんは、一階の台所。'; if (!F('askM')) return 'ミナは、二階の「かえでの間」。'; if (!G.has('d_room')) return '先生の部屋、「ひいらぎの間」の机を見よう。'; return '一階の広間に、夕食の膳が並んでいる。数えてみよう。'; }
     if (c === 'n2c') { if (!F('washed')) return '洗面所は、二階の廊下の左のほう。'; if (!F('planned')) return '「推理する」で、鏡と、いつごろかを選ぼう。'; if (!F('rear')) return '玄関から外へ。車を調べよう。'; return '二階の右奥、「ひいらぎの間」の姿見。'; }

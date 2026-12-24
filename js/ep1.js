@@ -321,6 +321,13 @@
   function okForm() { return G.has('c_license') && G.has('c_card') && G.has('c_receipt') && G.hasPaper('p1025'); }
   E.deduceReady = function () { var c = chap(); if (c === 'n1d') return okForm(); if (c === 'n1f') return G.has('c_glasses') && (G.has('c_bolt') || G.has('c_shoes')) && G.has('t_back') && G.has('c_window'); if (c === 'n1g') return G.has('t_tape') && G.has('c_memo') && G.has('c_song') && G.didHear('copy4'); return false; };
   E.deduce = async function () { var c = chap(); if (c === 'n1d') await whoAmI(); else if (c === 'n1f') await wayOut(); else if (c === 'n1g') await whose(); };
+  E.goal = function () {
+    var c = chap(), has = G.has;
+    if (c === 'n1d') return S.left('自分がだれなのか、わかる物をさがす', [has('c_license'), has('c_card'), has('c_receipt'), G.hasPaper('p1025')]) || '見つけた物から、自分がだれかを考える（推理する）';
+    if (c === 'n1f') return S.left('先生が、どこから出ていったのかを調べる', [has('c_glasses'), has('c_bolt') || has('c_shoes'), has('t_back'), has('c_window')]) || '先生が、どこへ行ったのかを考える（推理する）';
+    if (c === 'n1g') return S.left('テープと、ミナの変な話し方を調べる', [has('t_tape'), has('c_memo'), has('c_song'), G.didHear('copy4')]) || 'ミナの言葉は、だれの言葉か考える（推理する）';
+    return null;
+  };
   E.hint = function () {
     var c = chap();
     if (c === 'n1d') { if (!F('torch')) return '外の車を調べるには、明かりがいる。女将さんが、貸してくれると言っていた。'; if (!G.has('c_license')) return '上着は、玄関の柱にかけてあるそうだ。'; if (!G.has('c_card') || !G.has('c_receipt')) return '前庭の車の中を、もう一度よく見てみよう。'; if (!G.hasPaper('p1025')) return '二階の洗面所の戸棚に、手ぬぐいがあると、宗一さんが言っていた。'; return '「推理する」で、見つけた物をならべてみよう。'; }

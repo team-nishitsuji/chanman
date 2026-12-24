@@ -233,6 +233,11 @@
 
   E.deduceReady = function () { return chap() === 'n3c' && okD(); };
   E.deduce = sixth;
+  E.goal = function () {
+    var c = chap(); if (c === 'n3b' && G.has('e_rice')) return '米つぶのあとを追って、鈴ちゃんを見つける';
+    if (c === 'n3c') return S.left('忘れられた子の、手がかりをさがす', [G.has('e_scar'), G.hasPaper('p1122'), G.hasPaper('p_aunt2'), G.hasPaper('p_s53b'), G.hasPaper('p_s9'), G.has('e_boots'), G.has('e_post') || G.has('e_register')]) || '忘れられた子が、だれなのか考える（推理する）';
+    return null;
+  };
   E.hint = function () {
     var c = chap(); if (c === 'n3a') return '宗一さんは、台所で待っている。'; if (c === 'n3b') return G.has('e_rice') ? '米つぶは、裏階段から、三階へ続いているようだ。' : '食いしんぼうの鈴ちゃん。台所の握り飯を見てみよう。';
     if (c === 'n3c') { if (!G.has('e_scar')) return '「かえでの間」のミナが、ゆうべ言いかけたことを覚えている。'; if (!G.hasPaper('p1122')) return '玄関の新聞受けに、何か届いたようだ。'; if (!G.hasPaper('p_aunt2')) return '「ききょうの間」の机で、手紙を乾かしていた。'; if (!G.hasPaper('p_s53b')) return '台所の、握り飯の包み紙も見てみよう。'; if (!G.hasPaper('p_s9')) return '三階の仏間。仏壇の引き出し。'; if (!G.has('e_boots')) return '玄関の下駄箱。いちばん下の段に、だれかの長ぐつがある。'; if (!okD()) return '宿帳か、三階の仏間の柱。あの子の名前のあとが、残っていないだろうか。'; return '新聞を、くらべてみよう。「推理する」。'; } return null;
