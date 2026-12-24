@@ -133,7 +133,7 @@
     for (y = 58; y < H; y++) for (x = 0; x < W; x++) { var pt = (x - 96) / (y - 20); px(x, y, Math.abs((pt * 6 + 60) % 1) < 0.07 ? [92, 84, 46] : mix([168, 150, 88], [84, 74, 46], clamp((y - 58) / 60 + Math.abs(x - 96) / 220, 0, 1))); }
     var SEAT = { soichi: 26, okami: 60, furukawa: 96, mina: 133, suzu: 168, boy: 151 };
     if (at.indexOf('suzu') >= 0) SEAT = { soichi: 18, okami: 46, furukawa: 75, mina: 104, boy: 134, suzu: 164 };
-    if (p.hug) { SEAT.okami = 58; SEAT.suzu = 74; SEAT.mina = 112; SEAT.boy = 142; }
+    if (p.comb) { p.hug = 1; SEAT = { soichi: 18, okami: 50, suzu: 68, furukawa: 104, mina: 136, boy: 168 }; } else if (p.hug) { SEAT.okami = 58; SEAT.suzu = 74; SEAT.mina = 112; SEAT.boy = 142; }
     at.forEach(function (id) { small(SEAT[id], (p.hug && id === 'suzu' ? 65 : 62) + (lg[id] ? Math.round(Math.sin(t * 16) * 0.8) : 0), id, { laugh: lg[id], down: (p.hug && (id === 'okami' || id === 'suzu')) || (p.down && p.down[id]), eat: p.eat && p.eat[id] }); });
     if (at.indexOf('suzu') >= 0) ['soichi', 'okami', 'furukawa', 'mina', 'boy', 'suzu'].forEach(function (id) { tray(SEAT[id], 72, 0.92, id === 'boy', 0, t); });
     else { [26, 60, 96, 133].forEach(function (sx, i) { if (p.gone && i === 2) return; tray(sx, 72, 1, false, 0, t); }); if (p.gone) tray(96, 72, 1, false, 0, t); tray(168, 72, 1, false, 0, t); tray(180, 90, 1.1, true, 0, t); }

@@ -145,11 +145,11 @@
   // ------------------------------------------------------------------ the last talk at the table
   E.farewell = async function (table) {
     var q = [
-      { t: '女将さんと', f: async function () { table({}); await m('（女将さんは、鈴ちゃんの髪を、ゆっくり、とかしていた。鈴ちゃんは、はじめて、じっとしている）'); await say('okami', 'ユウさま。わたくし、もう、九十九で止まりません。', { stay: 1 }); await say('okami', '……百。', { stay: 1 }); SND.play('chime'); await say('suzu', 'もう、いいよー！', { face: { eyes: 'smile', mouth: 'smile' } }); } },
-      { t: '宗一さんと', f: async function () { await say('soichi', '……さっきの、親父の話だがな。「戸じまりしとけよ」ってやつ。', { face: { brow: 'none' } }); await say('soichi', '二十年、考えてたらよ。……ありゃ、「おまえらが、無事でいろよ」って意味だ。たぶん。'); await say('soichi', '言葉ってのは、足りねえくらいで、ちょうどいいのかもしれねえな。'); } },
+      { t: '女将さんと', f: async function () { table({ comb: 1 }); await m('（女将さんは、鈴ちゃんの髪を、ゆっくり、とかしていた。鈴ちゃんは、はじめて、じっとしている）'); await say('okami', 'ユウさま。わたくし、もう、九十九で止まりません。', { stay: 1 }); await say('okami', '……百。', { stay: 1 }); SND.play('chime'); await say('suzu', 'もう、いいよー！', { face: { eyes: 'smile', mouth: 'smile' } }); } },
+      { t: '宗一さんと', f: async function () { await say('soichi', '……ゆうべ話した、親父のことだがな。「戸じまりしとけよ」ってやつ。', { face: { brow: 'none' } }); await say('soichi', '二十年、考えてたらよ。……ありゃ、「おまえらが、無事でいろよ」って意味だ。たぶん。'); await say('soichi', '言葉ってのは、足りねえくらいで、ちょうどいいのかもしれねえな。'); } },
       { t: 'ミナと', f: async function () { await say('mina', 'あんたたち、ふたり並ぶと、ほんとに鏡みたい。ほら、まゆの傷まで、右と左。', { face: { eyes: 'smile', mouth: 'smile' } }); await say('mina', 'わたし、弟が、ふたりになっちゃった。……いっぺんに。得したなあ。', { face: { tears: 1, eyes: 'smile', mouth: 'smile' } }); await say('boy', 'ぼくが、おにいちゃんだよ。', { label: 'ユウ', face: { mouth: 'flat' } }); await say('mina', 'はいはい。', { face: { eyes: 'smile', mouth: 'smile' } }); } }
     ];
-    while (q.length) { var i = await G.choose(q.map(function (x) { return x.t; }), 'だれと、話そうか'); await q.splice(i, 1)[0].f(); } table({});
+    while (q.length) { var i = await G.choose(q.map(function (x) { return x.t; }), 'だれと、話そうか'); await q.splice(i, 1)[0].f(); table({}); }
   };
 
   // ------------------------------------------------------------------ in the aunt's kitchen, in November
