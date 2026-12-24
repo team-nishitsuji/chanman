@@ -88,7 +88,7 @@
         U.wait(res); U.openModal(spec.title, null, function (body) {
           done.forEach(function (d) { body.appendChild(U.card('<p class="dim">「' + esc(T(d[0])) + '」<br>↳ ' + esc(T(d[1])) + '</p>', 'log')); });
           body.appendChild(U.card('<h4><span>' + esc(T(spec.who)) + '</span></h4><p class="big">「' + U.fmt(T(L.text)) + '」</p>', 'q')); body.appendChild(el('p', 'small', spec.q));
-          G.st.heard.filter(function (h) { return !h.skip && !/^copy/.test(h.id); }).forEach(function (h) { var c = U.card('<h4><span>' + esc(T(h.who)) + '</span><small>' + esc(T(h.where)) + '</small></h4><p>「' + U.fmt(T(h.text)) + '」</p>', 'pick'); c.onclick = function () { G.closeModal(h); }; body.appendChild(c); });
+          G.st.heard.filter(function (h) { return !h.skip && !/^copy/.test(h.id) && !spec.lines.slice(0, done.length).some(function (l) { return l.from === h.id; }); }).forEach(function (h) { var c = U.card('<h4><span>' + esc(T(h.who)) + '</span><small>' + esc(T(h.where)) + '</small></h4><p>「' + U.fmt(T(h.text)) + '」</p>', 'pick'); c.onclick = function () { G.closeModal(h); }; body.appendChild(c); });
         }, function (f) { f.appendChild(btn(G.trf('ひらめき（残り{0}）', G.st.hints), 'btn sub', function () { G.closeModal('hint'); })); });
       });
       if (r === 'hint') { if (G.st.hints <= 0) await G.m('（ひらめきは、もう残っていない）'); else { G.st.hints--; G.drawTrust(); await G.say(null, L.hint, { label: 'ひらめき' }); } continue; }

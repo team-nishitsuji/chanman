@@ -87,7 +87,7 @@ button { font-family: inherit; }
 #modal-tabs button { flex: 1; background: none; color: var(--dim); border: 1px solid var(--line); border-bottom: none; padding: 7px 2px; font-size: 12px; cursor: pointer; }
 #modal-tabs button.on { color: var(--hi); background: #1b1b20; }
 #modal-body { overflow-y: auto; padding: 10px 12px; border-top: 1px solid var(--line); flex: 1; }
-#modal-foot { padding: 0 12px 10px; display: flex; }
+#modal-foot { padding: 8px 12px 10px; display: flex; }
 #modal-foot:empty { display: none; }
 #modal-foot .btn { flex: 1; text-align: center; }
 .card { border: 1px solid var(--line); padding: 9px 10px; margin-bottom: 8px; background: #0d0d10; }

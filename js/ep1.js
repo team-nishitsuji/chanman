@@ -314,7 +314,7 @@
       if (!G.didHear('copy4')) { await say('hero', 'ミナさん。先生のことで、聞きたいことが……。'); await m('（ミナが、僕の腕をじっと見た。そこには、古い腕時計がある）'); await S.dots(900); await say('mina', 'きみ……その時計……。'); SND.play('heart'); heard('copy4', 'ミナ', 'きみ……その時計……', 'かえでの間で'); await m(G.has('t_tape') ? '（……その言葉。テープの中の、先生の……！）' : '（……「きみ」？　年上みたいな、変な言い方だ）'); ready(); } else { await S.dots(700); await say('mina', 'きみ……その時計……。'); }
     }, true);
   }, run: async function () { return S.walkabout('先生のテープを聞く。ミナの、変な話し方を確かめる', '真夜中'); } };
-  CH.n1h = { label: '鏡の間', walk: false, setup: function () { S.clear(2); MIR.kagami1.covered = true; MIR.kagami3.covered = true; ROOM.kagami.locked = false; ROOM.kagami.lit = true; W.place('hero', 'kagami', 262, 1); W.place('mina', 'kagami', 290, -1); G.showTrust(true); S.lag('1分', 60); G.objective(''); }, run: async function () { G.setTime('真夜中'); await confront(); return 'n1i'; } };
+  CH.n1h = { label: '鏡の間', walk: false, setup: function () { S.clear(2); MIR.kagami1.covered = true; MIR.kagami3.covered = true; ROOM.kagami.locked = false; ROOM.kagami.lit = true; W.place('hero', 'kagami', 262, 1); W.place('mina', 'kagami', 290, -1); W.place('soichi', 'kagami', 244, 1); G.showTrust(true); S.lag('1分', 60); G.objective(''); }, run: async function () { G.setTime('真夜中'); await confront(); return 'n1i'; } };
   CH.n1i = { label: '日めくり', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = false; W.place('hero', 'chouba', 176, 1); W.place('okami', 'chouba', 200, -1); W.place('mina', 'chouba', 158, 1); G.objective(''); S.lag('1時間', 3600); }, run: async function () { await ending(); return null; } };
 
   // ------------------------------------------------------------------ thinking
@@ -337,7 +337,7 @@
       done = !!r;
     }); if (!done) return;
     await m('（相沢ユウ、27歳。仕事は、テープ起こし。東京から、この峠へ来た）'); await m('（……でも、「なぜ」だけが、わからない。白い花を、だれに持ってきたんだろう）'); await m('（それに、あの新聞。二日先の世界で、僕は、まだ見つかっていない）');
-    G.CHARS.hero.name = '相沢ユウ'; SND.play('bell'); await say('okami', 'ユウさま。お風呂が、わきましたよ。', { label: '女将さんの声' }); G.endExplore('n1e');
+    F('name', true); G.CHARS.hero.name = '相沢ユウ'; SND.play('bell'); await say('okami', 'ユウさま。お風呂が、わきましたよ。', { label: '女将さんの声' }); G.endExplore('n1e');
   }
   async function wayOut() {
     var ok = false, spec = { title: '先生は、どこから出ていったのか', q: '出口は四つ。通っていない所を、手がかりで消していく。', hint: '「内側から」「だれも通っていない」「外から釘」。どの出口の話か、くらべてみよう。', pool: ['c_bolt', 'c_shoes', 't_back', 'c_window', 'c_glasses', 'm_echo', 'm_shadow'], wrong: '（それでは、そこを消せない）',
@@ -386,9 +386,9 @@
     SND.tension(false);
   }
   async function ending() {
-    G.setTime('日づけが変わるころ'); await say('mina', 'もう、こわかったあ！　ずっと、ガラスの向こうでさけんでたんだよ。だれも気づいてくれないし！'); await m('（本物のミナは、よくしゃべった。……そして、ちゃんと、みんなといっしょに笑った）'); await say('okami', 'ご無事で、なによりでした。……あら、もう、日が変わりますね。');
+    G.setTime('日づけが変わるころ'); A.hero.facing = -1; await say('mina', 'もう、こわかったあ！　ずっと、ガラスの向こうでさけんでたんだよ。だれも気づいてくれないし！'); await m('（本物のミナは、よくしゃべった。……そして、ちゃんと、みんなといっしょに笑った）'); A.hero.facing = 1; await say('okami', 'ご無事で、なによりでした。……あら、もう、日が変わりますね。');
     SND.play('page'); await m('（女将さんが、日めくりを一枚、やぶった）'); await n('24日\n火曜日', { label: '日めくり' }); await m('（……火曜日？　きょうは、金曜日だったはずだ。あしたは、土曜日のはずなのに）'); await say('okami', 'あしたも、雨でしょうねえ。道があくまで、どうぞ、いらしてくださいまし。');
-    await say('hero', 'ミナさん。おふろの鏡に「かえして」って書いたのは、きみ？'); await S.dots(800); await say('mina', 'え？　「かえして」なんて、書いてないよ。'); SND.play('heart'); await say('mina', 'わたし、「出して」って、たたいてただけだもん。'); await m('（じゃあ、あれを書いたのは、だれだ。何を、返してほしいんだ）');
+    A.hero.facing = -1; await say('hero', 'ミナさん。おふろの鏡に「かえして」って書いたのは、きみ？'); await S.dots(800); await say('mina', 'え？　「かえして」なんて、書いてないよ。'); SND.play('heart'); await say('mina', 'わたし、「出して」って、たたいてただけだもん。'); await m('（じゃあ、あれを書いたのは、だれだ。何を、返してほしいんだ）');
     await G.wait(300); W.fade = 1; W.hide('mina'); W.hide('okami'); W.place('hero', 'kikyo', 252, 1); W.snapCam(); await G.wait(900); await m('（部屋にもどると、鏡台の布が、落ちていた）'); await m('（鏡に、いまの僕は、映っていない。……鏡の遅れが、長くなっている）'); SND.play('mirror');
     S.cu('behind', {}); await m('（一時間前の、僕の背中が、映っている）'); await G.wait(900); S.cu('behind', { kid: 1 }); SND.play('heart'); await m('（そのうしろに、黄色いかっぱの、小さな子が立っていた）'); await G.wait(600); G.cuHide(); W.fade = 1; await G.wait(500); G.clue('m_kid1');
   }

@@ -229,9 +229,14 @@
       G.st.seen[t.id] = true; if (t.actor) t.actor.fresh = false;
       G.runAction(t.use);
     };
-    if (p.area === t.area && Math.abs(p.x - t.x) <= (t.reach || 22) && !p.path.length) { go(); return; }
+    if (p.area === t.area && Math.abs(p.x - t.x) <= (t.reach || 22) && !p.path.length && !(t.kind === 'npc' && Math.abs(p.x - t.x) < 13)) { go(); return; } // never talk standing on top of someone
     if (!G.goTo(t.area, stand, { then: go })) G.toast(blockedMsg(t.area));
   };
+  // a place to stop that is not on top of somebody
+  function clearOf(area, x) {
+    var ar = W.AREAS[area]; Object.keys(W.actors).forEach(function (id) { var a = W.actors[id]; if (id === 'hero' || !a.visible || a.area !== area || Math.abs(a.x - x) >= 17) return; var l = a.x - 19, r = a.x + 19; x = l >= ar.x0 + 4 ? l : r; });
+    return Math.round(x);
+  }
   function blockedMsg(area) { return (W.hooks.blocked && W.hooks.blocked(area)) || 'そこへは行けない'; }
   G.blockedMsg = blockedMsg;
   G.runAction = async function (fn) {
@@ -507,7 +512,7 @@
               var fn = opts.mode === 'pick' ? null : function () {
                 closeModal(null);
                 if (r.locked) { G.goTo('c' + r.f, r.doors[0], { then: function () { G.toast(r.lockMsg || '鍵がかかっている'); } }); return; }
-                var ar = W.AREAS[r.id]; if (!G.goTo(r.id, Math.round((ar.x0 + ar.x1) / 2))) G.toast(blockedMsg(r.id));
+                var ar = W.AREAS[r.id]; if (!G.goTo(r.id, clearOf(r.id, Math.round((ar.x0 + ar.x1) / 2)))) G.toast(blockedMsg(r.id));
               };
               mk(r.name, r.fx0, r.fx1, (r.locked ? 'locked ' : '') + (here ? 'here' : '') + (r.lit ? '' : ' dark'), fn, who);
             });
