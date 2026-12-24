@@ -308,6 +308,7 @@
     hiiragi: function (r, P, lit, B) {
       win(A(r, 8), B - 64, 24, 26, P, lit); tokonoma(A(r, 44) - 14, B, P);
       var x = A(r, 104) - 22; R(x, B - 22, 44, 4, P(6)); R(x, B - 22, 44, 1, P(9)); R(x + 2, B - 18, 40, 8, P(1)); R(x + 2, B - 18, 3, 8, P(5)); R(x + 39, B - 18, 3, 8, P(5)); // desk
+      var q = Math.round(mapX(r, 458)); R(q - 15, B - 54, 30, 42, P(2)); R(q - 14, B - 53, 28, 40, P(6)); R(q - 14, B - 53, 28, 1, P(8)); R(q, B - 53, 1, 40, P(3)); R(q - 4, B - 33, 2, 3, P(3)); R(q + 3, B - 33, 2, 3, P(3)); // bedding closet
       if (!window.G || G.ep === 'ep1') for (var i = 0; i < 5; i++) R(x + 14 + i * 4, B - 26 - (i % 2) * 2, 3, 4 + (i % 2) * 2, P(i % 2 ? 9 : 7)); // books
     },
     monooki: function (r, P, lit, B) {
@@ -559,7 +560,6 @@
   // small things that are only there on some nights: the spots that carry an `art` name
   var ART = {
     bag: function (x, y) { R(x - 7, y - 7, 14, 9, GR[2]); R(x - 6, y - 6, 12, 7, GR[6]); R(x - 6, y - 6, 12, 1, GR[8]); R(x - 6, y - 3, 12, 1, GR[4]); R(x - 1, y - 4, 2, 3, GR[10]); R(x - 3, y - 10, 1, 3, GR[7]); R(x + 2, y - 10, 1, 3, GR[7]); R(x - 3, y - 10, 6, 1, GR[7]); },
-    closet: function (x, y) { R(x - 15, y - 26, 30, 42, GR[2]); R(x - 14, y - 25, 28, 40, GR[7]); R(x - 14, y - 25, 28, 1, GR[9]); R(x, y - 25, 1, 40, GR[3]); R(x - 4, y - 5, 2, 3, GR[3]); R(x + 3, y - 5, 2, 3, GR[3]); },
     plate: function (x, y) { R(x - 7, y - 1, 14, 2, GR[10]); R(x - 5, y + 1, 10, 1, GR[6]); R(x - 5, y - 2, 10, 1, GR[8]); },
     onetray: function (x, y) { R(x - 11, y - 4, 22, 2, GR[7]); R(x - 9, y - 2, 2, 4, GR[4]); R(x + 7, y - 2, 2, 4, GR[4]); R(x - 6, y - 8, 6, 4, GR[10]); R(x - 5, y - 10, 4, 2, GR[11]); R(x + 3, y - 7, 5, 3, GR[5]); for (var i = 0; i < 3; i++) R(x - 5 + i * 2, y - 13 - Math.floor((W.t * 5 + i * 3) % 6), 1, 1, 'rgba(232,232,234,0.4)'); },
     lamp: function (x, y) { R(x - 3, y - 1, 7, 2, GR[6]); R(x, y - 7, 1, 6, GR[8]); R(x - 5, y - 12, 11, 5, GR[11]); R(x - 3, y - 14, 7, 2, GR[9]); for (var i = 0; i < 26; i++) { var a = i * 2.4, r = 5 + i * 0.7; R(x + Math.cos(a) * r, y - 6 + Math.sin(a) * r * 0.7, 1, 1, 'rgba(232,232,234,0.35)'); } },

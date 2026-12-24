@@ -139,7 +139,7 @@
 
   // more to look at in the empty room
   spot({ id: 'e1bag', art: 'bag', area: 'hiiragi', x: 441, y: 206, h: 10, w: 16, label: '先生のかばん', when: inCh('n1f'), use: async function () { await m('（革のかばん。替えのテープと、時刻表と、のど飴。……帰りの切符も、入ったままだ）'); await m('（写真が一枚。若いころの先生と、小さなおばあさんが、縁側で笑っている）'); await n('トメさんと。\n「あの子に、あやまりたい」と、また言われる。', { label: '写真の裏' }); await m('（……あの子。テープの最後で、トメさんが、言いかけた子だろうか）'); } });
-  spot({ id: 'e1closet', art: 'closet', area: 'hiiragi', x: 458, y: 192, h: 34, w: 16, label: '押し入れ', when: inCh('n1f'), use: async function () { await m('（押し入れを開ける。……ざぶとんと、まくら。人が、かくれられる場所はない）'); await m('（天井の板も、ほこりがつもったまま。だれも、さわっていない）'); } });
+  spot({ id: 'e1closet', area: 'hiiragi', x: 458, y: 192, h: 34, w: 16, label: '押し入れ', when: inCh('n1f'), use: async function () { await m('（押し入れを開ける。……ざぶとんと、まくら。人が、かくれられる場所はない）'); await m('（天井の板も、ほこりがつもったまま。だれも、さわっていない）'); } });
   E.more1f = function () {
     var a = A.okami.talk, first = true; A.okami.talk = async function () {
       if (F('om1')) { await a(); return; } if (first && !F('tk_n1fokamia')) { first = false; await a(); return; }
@@ -165,7 +165,7 @@
       FP.living = false; var q = [
         { t: '大学では、何を勉強してるの', f: async function () { await say('hero', '大学では、何を勉強してるの。'); await S.dots(1300); await say('mina', '何を、勉強してるの。'); await m('（声の高さも、息つぎも、僕のとおりだ）'); } },
         { t: '夕食の魚は、おいしかったね', f: async function () { await say('hero', '夕食の魚、おいしかったね。'); await S.dots(1300); await say('mina', 'おいしかったね。'); await m('（笑った。……僕が笑ったのと、同じだけ。ひと呼吸、あとから）'); } },
-        { t: '三階で、何を見たの', f: async function () { await say('hero', '夕食の前に、三階で、何を見たの。'); await S.dots(2000); await m('（……返ってこない）'); FP.p.eyes = 'wide'; await m('（ミナの手が、ポケットを押さえた。かちゃり、と、金物の鳴る音がした）'); F('jingle', true); } }
+        { t: '夕食の前は、どこにいたの', f: async function () { await say('hero', '夕食の前は、どこにいたの。'); await S.dots(2000); await m('（……返ってこない）'); FP.p.eyes = 'wide'; await m('（ミナの手が、ポケットを押さえた。かちゃり、と、金物の鳴る音がした）'); F('jingle', true); } }
       ];
       while (q.length) { var i = await G.choose(q.map(function (x) { return x.t; }), 'ミナに、話しかける'); await q.splice(i, 1)[0].f(); }
       if (!F('jingle')) F('jingle', true); FP.p.eyes = 'open'; await say('hero', 'きみは……だれ？'); await S.dots(2200); SND.play('mirror'); await m('（ミナは、くり返さなかった。……かわりに、少しだけ、首をかしげた）'); await m('（知らない言葉を聞いた、小さな子みたいに）');
