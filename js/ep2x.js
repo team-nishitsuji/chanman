@@ -30,7 +30,7 @@
 
   // ------------------------------------------------------------------ the telephone
   async function call() {
-    W.place('hero', 'chouba', 184, 1); W.place('okami', 'chouba', 226, 1); W.snapCam(); await G.wait(400); await m('（ぬれた肩をふいて、玄関へ上がったときだった）'); SND.play('bell'); await G.wait(700); SND.play('bell'); await m('（じりりりりん。……帳場の電話が、鳴っている。女将さんは、やっぱり、気づかない）');
+    W.place('hero', 'chouba', 184, 1); W.place('okami', 'chouba', 211, 1); W.snapCam(); await G.wait(400); await m('（ぬれた肩をふいて、玄関へ上がったときだった）'); SND.play('bell'); await G.wait(700); SND.play('bell'); await m('（じりりりりん。……帳場の電話が、鳴っている。女将さんは、やっぱり、気づかない）');
     await S.colour('phone', { ring: 1 }, null, async function () {
       SND.play('bell'); await m('（ゆうべは、子どもの声だった。……今夜は？）'); FP.show('phone', { up: 1 }); SND.play('hiss'); await say('hero', 'もしもし。'); await S.dots(1600); await m('（返事がない。雨の音の奥に、だれかの息づかい。……切っちゃ、だめだ。何か、話しかけよう）');
       await G.latePhone({ label: '受話器の声', first: '……はい、もしもし。……ユウ？　ユウなの？', last: 'いま、かさね屋にいるんだ。……聞こえてる？', after: {
@@ -51,7 +51,7 @@
     });
     A.okami.facing = -1; await say('okami', 'ユウさま。そんなところで、どうなさいました。'); await say('hero', '……女将さん。先生の荷物は、どこへ行ったんでしょう。ノートも、録音機も。'); await say('okami', 'ですから、先生という方は……。ああ、でも。どなたの物かわからない忘れ物でしたら、裏の蔵に、棚がございますよ。'); await say('okami', '毎朝、ひとつ、ふたつ、ふえておりましてね。ふしぎなことに。鍵は、宗一が持っております。'); heard('h_kura', '女将さん', 'どなたの物かわからない忘れ物は、裏の蔵に', '玄関で');
   }
-  CH.n2p = { label: '遅れる電話', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = true; W.place('hero', 'chouba', 184, 1); W.place('okami', 'chouba', 226, 1); G.objective(''); S.lag('半日', 43200); }, run: async function () { G.setTime('夕方 六時ごろ'); await call(); return 'n2k'; } };
+  CH.n2p = { label: '遅れる電話', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = true; W.place('hero', 'chouba', 184, 1); W.place('okami', 'chouba', 211, 1); G.objective(''); S.lag('半日', 43200); }, run: async function () { G.setTime('夕方 六時ごろ'); await call(); return 'n2k'; } };
 
   // ------------------------------------------------------------------ the storehouse and its shelf
   spot({ id: 'e2kdoor', area: 'ura', x: 600, y: 286, h: 34, w: 18, label: '蔵の戸', when: function () { return ROOM.kura.locked; }, use: async function () { await m(F('kurakey') ? '（鍵を回す。重い戸が、ゆっくり動いた）' : '（大きな錠前が下がっている。……宗一さんが、鍵を持っているはずだ）'); } });
@@ -138,7 +138,7 @@
   E.pages = async function () {
     FP.p.hand = 0; FP.move('low', 0, 700); await m('（立ちあがった先生が、ふいに、こちらを向いた。……目が、合った）'); SND.play('heart'); await m('（ちがう。先生には、だれもいない部屋の、鏡が見えているだけだ。……でも、先生は、鏡に向かって、手帳を広げた）'); FP.p.book = 1; SND.play('page'); await m('（ゆっくり、よく見えるように。……まるで、「いつか、だれかが、ここで見る」と、知っているみたいに）'); await m('（鏡の中だから、字が、右と左、逆に並んでいる。……読むんだ。先生が、残してくれた言葉だ）');
     await G.phase(async function () {
-      await G.ask({ kind: 'choice', q: '一枚め。\n【いなゃじにお】', options: ['おにいちゃん', 'おにじゃない', 'おにはいない'], answer: 1, hint: '右のはしから、左へ、一文字ずつ読んでみよう。', wrongFor: { 0: '（字の数が、合わない。右から、一文字ずつだ）', 2: '（「は」の字は、どこにもない）' } }); await m('（……鬼じゃ、ない）'); FP.p.book = 2; SND.play('page');
+      await G.ask({ kind: 'choice', q: '一枚め。\n【いなゃじにお】', options: ['おにいちゃん', 'おにじゃない', 'おにはいない'], answer: 1, hint: '右のはしから、左へ、一文字ずつ読んでみよう。', wrongFor: { 0: '（「ち」の字は、どこにもない）', 2: '（「は」の字は、どこにもない）' } }); await m('（……鬼じゃ、ない）'); FP.p.book = 2; SND.play('page');
       await G.ask({ kind: 'choice', q: '二枚め。\n【るいてっまてっま】', options: ['まってまっている', 'まだまっている', 'だまってみている'], answer: 0, hint: '最初は「ま」「っ」「て」。', wrongFor: { 1: '（「だ」の字は、ない）', 2: '（「み」の字は、ない）' } }); await m('（待って、待っている。……あの子は、ずっと、だれかを待っているのか）'); FP.p.book = 3; SND.play('page');
       await G.ask({ kind: 'choice', q: '三枚め。\n【れくでんよをえまな】', options: ['なまえをかえてくれ', 'なまえをとんでくれ', 'なまえをよんでくれ'], answer: 2, hint: '「を」の次の字は？', wrongFor: { 0: '（「か」の字は、ない）', 1: '（「と」の字は、ない）' } });
     });
@@ -183,7 +183,7 @@
 
   // ------------------------------------------------------------------ after midnight: half each
   E.halves = async function () {
-    await say('mina', 'ねえ、ユウさん。おにぎり、もらってきちゃった。はんぶんこ、しよ。'); await m('（ミナは、握り飯をふたつに割った。……大きいほうを、当たり前みたいに、横へ置いた）'); await say('hero', '……それは？'); await say('mina', 'え？　ああ、大きいほうはね、いつも……。'); await S.dots(1200); await say('mina', '……いつも、だれに、あげてたんだろ。'); await m('（だれも座っていない、ざぶとんの上。はんぶんの握り飯が、ぽつんと、のっている）'); heard('h_half', 'ミナ', 'はんぶんこ、しよ', 'かえでの間で');
+    await say('mina', 'ねえ、ユウさん。おにぎり、もらってきちゃった。はんぶんこ、しよ。'); await m('（ミナは、握り飯をふたつに割った。……大きいほうを、当たり前みたいに、横へ置いた）'); F('halfput', true); await say('hero', '……それは？'); await say('mina', 'え？　ああ、大きいほうはね、いつも……。'); await S.dots(1200); await say('mina', '……いつも、だれに、あげてたんだろ。'); await m('（だれも座っていない、ざぶとんの上。はんぶんの握り飯が、ぽつんと、のっている）'); heard('h_half', 'ミナ', 'はんぶんこ、しよ', 'かえでの間で');
   };
   // a sound in the corridor on the way down
   E.patter = async function () {

@@ -392,7 +392,7 @@
       }
       FP.p.shake = 0; FP.p.half = 0; FP.p.hand = 1; FP.p.eyes = 'wide'; SND.play('tick'); await G.wait(800); await m('（ミナの手が、上がった。……僕より、先に）'); FP.p.mouth = 'open'; await say('mina', 'あ。', { label: 'ミナ？' });
       SND.play('glass'); G.shake(); FP.o.white = 1; await G.wait(140); FP.show('tall', { gone: 1, noGlasses: 1 }); await FP.to('white', 0, 700); await m('（鏡の面が、水みたいにゆれた。ミナの姿をしたものが、吸いこまれていく）'); await m('（……入れかわりに、だれかが、こちらへ転がり出てきた）');
-      FP.show('tall', { k: 0.25, noGlasses: 1 }); SND.play('chime'); await m('（鏡の、ずっと奥。古川先生が、背を向けて歩いていく）'); FP.p.hand = 1; await m('（だれかに、手を引かれている。……小さな、手だ）'); await say('hero', '先生！'); await G.wait(900); FP.p.turn = 1; SND.play('heart'); await G.wait(900); FP.p.turn = 0; await FP.move('k', 1, 2600); FP.p.gone = 1; await m('（先生は、一度だけ振り向いて、見えなくなった）');
+      FP.show('tall', { k: 0.25, noGlasses: 1, bare: 1 }); SND.play('chime'); await m('（鏡の、ずっと奥。古川先生が、背を向けて歩いていく）'); FP.p.hand = 1; await m('（だれかに、手を引かれている。……小さな、手だ）'); await say('hero', '先生！'); await G.wait(900); FP.p.turn = 1; SND.play('heart'); await G.wait(900); FP.p.turn = 0; await FP.move('k', 1, 2600); FP.p.gone = 1; await m('（先生は、一度だけ振り向いて、見えなくなった）');
     });
     SND.tension(false);
   }
