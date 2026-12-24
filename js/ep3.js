@@ -101,7 +101,7 @@
       await G.ask({ kind: 'choice', q: '七つくらいの、もうひとりの子どもは？', options: ['鈴ちゃんの友だちの、村の子', '助かったはずの、ミナの弟', '古川先生がつれてきた子'], answer: 1, hint: '泊まりに来た子。黄色い長ぐつ。右のまゆの傷。', wrongFor: { 0: '（村の子なら、いなくなったことが新聞にのるはずだ）', 2: '（新聞にあった大学の先生は、ひとりで泊まっていた）' } });
     });
     await m('（ミナの弟、ユウ。……宿を、出ていなかった）'); await m('（傷は、右のまゆ。右きき。長ぐつを残したまま。……それが、本物の、ユウだ）'); await S.dots(1400); SND.play('heart'); await m('（じゃあ。……はだしで、手鏡をにぎって、杉の木の下に立っていた子は。左ききで、左のまゆに傷のある、僕は）'); await m('（……僕は、だれだ）');
-    W.place('okami', A.hero.area, 0); var ar = W.AREAS[A.hero.area], lf = A.hero.x < (ar.x0 + ar.x1) / 2; A.okami.x = A.hero.x + (lf ? 20 : -20); A.okami.facing = lf ? -1 : 1; W.fade = 1; SND.play('door'); await G.wait(500); await m('（うしろで、ふすまの開く音がした）'); A.hero.facing = -A.okami.facing;
+    W.place('okami', A.hero.area, 0); var ar = W.AREAS[A.hero.area], free = function (x) { return x > ar.x0 + 4 && x < ar.x1 - 4 && !['soichi', 'mina'].some(function (k) { return A[k].visible && A[k].area === A.hero.area && Math.abs(A[k].x - x) < 15; }); }, lf = free(A.hero.x + 20) || !free(A.hero.x - 20); A.okami.fresh = false; A.okami.x = A.hero.x + (lf ? 20 : -20); A.okami.facing = lf ? -1 : 1; W.fade = 1; SND.play('door'); await G.wait(500); await m('（すっと、戸の開く音がした）'); A.hero.facing = -A.okami.facing;
     await say('okami', 'ユウさま。鏡の間の鍵を、お持ちくださいまし。……どうしてでしょう。お渡ししなければ、と思いまして。', { label: '女将さん' }); SND.play('pick'); G.endExplore('n3d');
   }
 
@@ -109,10 +109,10 @@
   async function mirrorRoom() {
     W.place('hero', 'kagami', 262, 1); W.snapCam(); G.setTime('夜 十一時ごろ'); await m('（鏡の間。まん中の、いちばん大きな鏡。……二十年前の夜が、映っている）');
     await S.colour('glassboy', { turn: 1 }, null, async function () {
-      await m('（黄色いかっぱの子が、立っていた。ゆうべは、七つのころの僕だと思った。……もう一度、よく見よう）'); await m('（左手を、上げてみる。……鏡の子も、手を上げた）'); FP.p.hand = 1;
+      await m('（黄色いかっぱの子が、立っていた。ゆうべは、七つのころの僕だと思った。……もう一度、よく見よう）'); await m('（左手を、上げてみる）'); FP.p.hand = 1; SND.play('mirror'); await m('（……鏡の子も、手を上げた）');
       await G.look({ shot: 'glassboy', p: { turn: 1, hand: 1 }, need: ['scar', 'hand', 'feet'], leave: 'もう、わかった', enough: '……わかった', notyet: '（まだ、よく見ていないところがある）', q: '鏡の子を、よく見る。気になるところを【タップ】。', spots: [
         { id: 'scar', x: 84, y: 48, w: 24, h: 22, use: async function () { await m('（まゆの傷。僕の、左のまゆと同じ側に見える。……鏡だと、思えば）'); await m('（でも、鏡じゃなくて、向かいあって立っている「人」だと思えば。……あれは、【右】のまゆだ）'); } },
-        { id: 'hand', x: 72, y: 38, w: 13, h: 36, use: async function () { await m('（僕は左手を上げた。この子が上げたのは、向かいあった人なら、【右手】だ）'); await m('（……それに、いま、僕より先に、手を下ろした）'); FP.p.hand = 0; } },
+        { id: 'hand', x: 72, y: 38, w: 13, h: 36, use: async function () { await m('（僕は左手を上げた。この子が上げたのは、向かいあった人なら、【右手】だ）'); FP.p.hand = 0; await G.wait(500); await m('（……それに、いま、僕より先に、手を下ろした）'); } },
         { id: 'feet', x: 82, y: 86, w: 30, h: 22, use: async function () { await m('（足もとは、くつ下だけ。……長ぐつは、下駄箱にある。この子は、自分でぬいで、上がったんだ）'); } }
       ] });
       SND.play('heart'); await m('（これは、鏡に映った僕じゃない。……鏡の中に【いる】、だれかだ）'); await m('（鏡の中では、自分の言葉は話せない。……なら、僕が言おう。本当のことなら、くり返してくれるかもしれない）');

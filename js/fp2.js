@@ -253,7 +253,7 @@
   };
   function kidFig(cx, by, s, p) {
     var C = [YEL[1], YEL[2], YEL[3]];
-    var lf = (p.step || 0) * 3 * s; poly([[cx - 9 * s, by - 9 * s], [cx - 3 * s, by - 9 * s], [cx - 3 * s, by - Math.max(0, lf)], [cx - 11 * s, by - Math.max(0, lf)]], [40, 60, 104]); poly([[cx + 9 * s, by - 9 * s], [cx + 3 * s, by - 9 * s], [cx + 3 * s, by - Math.max(0, -lf)], [cx + 11 * s, by - Math.max(0, -lf)]], [30, 46, 84]);
+    var lf = (p.step || 0) * 3 * s; poly([[cx - 9 * s, by - 9 * s], [cx - 3 * s, by - 9 * s], [cx - 3 * s, by - Math.max(0, lf)], [cx - 11 * s, by - Math.max(0, lf)]], [40, 60, 104]); poly([[cx + 9 * s, by - 9 * s], [cx + 3 * s, by - 9 * s], [cx + 3 * s, by - Math.max(0, -lf)], [cx + 11 * s, by - Math.max(0, -lf)]], [30, 46, 84]); rect(cx - 11 * s, by - Math.max(0, lf) - 3 * s, 8 * s, 3 * s, [232, 228, 214]); rect(cx + 3 * s, by - Math.max(0, -lf) - 3 * s, 8 * s, 3 * s, [196, 192, 182]); // no boots: only socks
     poly([[cx - 8 * s, by - 44 * s], [cx + 8 * s, by - 44 * s], [cx + 15 * s, by - 9 * s], [cx - 15 * s, by - 9 * s]], null, 1, function (x) { return x < cx - 3 ? C[2] : x < cx + 5 ? C[1] : C[0]; }); if (p.turn !== 0) line(cx, by - 40 * s, cx, by - 9 * s, YEL[0], 1);
     [[-1], [1]].forEach(function (e) { var q = e[0]; if (p.hand && q < 0) { line(cx - 9 * s, by - 38 * s, cx - 17 * s, by - 54 * s, C[2], Math.round(5 * s)); oval(cx - 18 * s, by - 58 * s, 3 * s, 3.4 * s, SKIN[3]); } else { line(cx + q * 9 * s, by - 38 * s, cx + q * 15 * s, by - 18 * s, q < 0 ? C[2] : C[0], Math.round(5 * s)); oval(cx + q * 15.5 * s, by - 15 * s, 2.6 * s, 2.8 * s, SKIN[2]); } });
     oval(cx, by - 54 * s, 13 * s, 14 * s, null, function (nx) { return nx < -0.2 ? C[2] : nx < 0.5 ? C[1] : C[0]; });
