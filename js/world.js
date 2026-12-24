@@ -558,7 +558,7 @@
 
   // small things that are only there on some nights: the spots that carry an `art` name
   var ART = {
-    tally: function (x, y) { for (var j = 0; j < 5; j++) for (var i = 0; i < 9; i++) { var a = x - 26 + i * 6, b = y - 24 + j * 6; if (i * 7 + j * 5 === 60) continue; R(a, b, 4, 1, GR[9]); R(a + 2, b, 1, 4, GR[9]); R(a + 2, b + 2, 2, 1, GR[8]); R(a, b + 2, 1, 2, GR[8]); R(a - 0, b + 4, 5, 1, GR[9]); } },
+    tally: function (x, y) { for (var j = 0; j < 5; j++) for (var i = 0; i < 9; i++) { var a = x - 31 + i * 7 + (j * 3 + i) % 2, b = y - 27 + j * 7 + (i * 5 + j) % 2, k = GR[7 + (i * 3 + j * 5) % 3 - (i === 0 || i === 8 ? 2 : 0)], z = i * 9 + j * 7 === 100; R(a, b, 5, 1, k); R(a + 2, b + 1, 1, 3, k); if (z) continue; R(a + 3, b + 2, 1, 1, k); R(a, b + 2, 1, 2, k); R(a, b + 4, 5, 1, k); } },
     frames: function (x, y) { for (var i = 0; i < 4; i++) { var a = x - 19 + i * 10; R(a, y - 12, 8, 10, GR[1]); R(a + 1, y - 11, 6, 8, GR[7]); R(a + 2, y - 10, 4, 3, GR[4]); R(a + 3, y - 9, 2, 2, GR[10]); R(a + 2, y - 6, 4, 3, GR[5]); } },
     radio: function (x, y) { R(x - 9, y, 18, 2, GR[7]); R(x - 8, y - 9, 16, 9, GR[5]); R(x - 8, y - 9, 16, 1, GR[8]); R(x - 6, y - 7, 6, 5, GR[3]); R(x + 2, y - 6, 4, 1, GR[9]); R(x + 3, y - 3, 2, 2, GR[9]); R(x + 6, y - 14, 1, 5, GR[8]); },
     coat: function (x, y) { R(x - 1, y - 18, 2, 2, GR[9]); R(x - 5, y - 16, 10, 3, GR[8]); R(x - 6, y - 14, 2, 10, GR[6]); R(x + 4, y - 14, 2, 10, GR[6]); R(x - 4, y - 13, 8, 13, GR[7]); R(x, y - 13, 1, 13, GR[4]); },
