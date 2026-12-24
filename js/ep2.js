@@ -131,7 +131,7 @@
         seats: [{ id: 'a', label: '旅館のおかみ' }, { id: 'b', label: '板前をしている長男' }, { id: 'c', label: '小学生の長女' }, { id: 'd', label: '泊まっていた大学の先生' }, { id: 'e', label: '女子大学生' }, { id: 'f', label: '女子大学生の弟（7）……小さな膳', small: 1 }],
         names: [{ id: 'okami', name: '女将さん' }, { id: 'soichi', name: '宗一さん' }, { id: 'suzu', name: '鈴ちゃん' }, { id: 'furu', name: '古川先生' }, { id: 'mina', name: 'ミナ' }, { id: 'me', name: '僕（ユウ）' }],
         check: function (s) { var v = s.v, R = { a: 'okami', b: 'soichi', c: 'suzu', d: 'furu', e: 'mina', f: 'me' }, bad = Object.keys(R).filter(function (k) { return v[k] !== R[k]; }); if (!bad.length) return true; return bad.length > 3 ? '（ちがう。ひとりずつ、年と仕事を思い出そう）' : '（……' + bad.length + 'つの席が、合っていない気がする）'; } });
-      await m('（女将さん。宗一さん。鈴ちゃん。先生。ミナ。……五人とも、二十年前の夜に）'); SND.play('heart'); await m('（そして、残った小さな膳は）');
+      await m('（女将さん。宗一さん。鈴ちゃん。先生。ミナ。……五人とも、二十年前の夜に）'); SND.play('heart'); await m('（そして、残った小さな膳は……）');
       await G.ask({ kind: 'clue', q: '「助かった弟」が、僕だといえるのは、なぜ？', answer: ['c_license', 'd_handmirror'], pool: ['c_license', 'd_handmirror', 'c_card', 'c_flowers', 'd_trays', 'd_nolag'], hint: '昭和53年に、七つ。……なら、生まれた年は？', wrong: '（それだけでは、僕だとは言いきれない）' });
     });
     await m('（昭和46年生まれ。昭和53年なら、ちょうど七つ。手鏡も、ここにある。……助かった弟は、僕だ）'); await m('（花は、五本。僕は二十年間、助からなかった五人のために、ここへ来ていた）'); await m('（じゃあ……ミナは。僕の、姉さんだ）'); G.objective(''); await m('（言わなくちゃ。……言って、いいんだろうか）'); G.endExplore('n2e');
@@ -148,23 +148,23 @@
     });
   }
   async function flee() {
-    S.lag('7日', 604800); await m('（戸のすきまから、のぞく。……長い廊下の先に、だれか立っている。白いシャツ。黒いズボン）'); await m('（……僕だ。七日前の、僕が、こっちへ歩いてくる）'); await m('（逃げなきゃ。……でも、気をつけろ。札の字が【左右逆】の戸は、鏡の中だ。あの中へ入ったら、もどれない）');
+    S.lag('7日', 604800); FP.o = { hue: 1, lids: 0, mosaic: 0, white: 0, dark: 0 }; FP.show('run', { d: 0.4, stop: 1, chaser: 0.03, face: 0, stand: 1 }); await m('（戸のすきまから、のぞく。……長い廊下の先に、だれか立っている。白いシャツ。黒いズボン）'); FP.p.face = 1; FP.p.stand = 0; FP.p.chaser = 0.13; SND.play('echo'); await m('（……僕だ。七日前の、僕が、こっちへ歩いてくる）'); await m('（逃げなきゃ。……でも、気をつけろ。札の字が【左右逆】の戸は、鏡の中だ。あの中へ入ったら、もどれない）');
     await G.chase({ nodes: [
       { text: '（戸が、ふたつ。札の字が、片方だけ、左右逆だ。あれは……鏡の中の、戸だ）', p: { doorL: { plate: 'ki', rev: 1, k: 0.9 }, doorR: { plate: 'hi', k: 0.9 } }, hint: '（字が、ふつうに読めるほうへ）', options: [{ text: '◀ 左の戸へ', bad: '（戸の向こうは、つめたいガラスだった）' }, { text: '右の戸へ ▶', ok: 1, after: '（札は、ちゃんと読めた。こっちだ！）' }] },
-      { text: '（分かれ道。……足音は、右のほうから聞こえる）', sfx: 'echo', p: { ahead: { dark: 1, plate: 'fu' } }, hint: '（足音のしないほうへ）', options: [{ text: '◀ 左へ', ok: 1 }, { text: '右へ ▶', bad: '（曲がった先に、白いシャツの背中があった）' }] },
+      { text: '（分かれ道。……足音は、右のほうから聞こえる）', sfx: 'echo', p: { fork: 1 }, hint: '（足音のしないほうへ）', options: [{ text: '◀ 左へ', ok: 1 }, { text: '右へ ▶', bad: '（曲がった先に、白いシャツの背中があった）' }] },
       { hold: 1, ms: 6500, eye: 0, text: '（押し入れに飛びこんで、戸を閉めた。……すきまから、廊下が細く見える）', after: '（足音は、行ってしまった。……いまだ）' },
       { text: '（まっすぐ先と、左に戸。どちらかが、鏡の中だ）', p: { ahead: { plate: 'ka', rev: 1 }, doorL: { plate: 'fu', k: 0.9 } }, hint: '（正面の札を、よく見て）', options: [{ text: '◀ 左の戸へ', ok: 1 }, { text: 'まっすぐ ▲', bad: '（正面の戸に映っていたのは、追ってくる僕だった）' }] },
-      { text: '（階段だ。上から、だれかが、下りてくる音。……下からは、何も聞こえない）', sfx: 'stair', p: { ahead: { dark: 1, plate: 'hi' }, crack: 0 }, hint: '（音のしないほうへ）', options: [{ text: '上へ、逃げる ▲', bad: '（おどり場の手すりに、僕とおなじ手が、かかっていた）' }, { text: '下へ、逃げる ▼', ok: 1 }] },
+      { text: '（階段だ。上から、だれかが、下りてくる音。……下からは、何も聞こえない）', sfx: 'stair', p: { stairs: 1 }, hint: '（音のしないほうへ）', options: [{ text: '上へ、逃げる ▲', bad: '（おどり場の手すりに、僕とおなじ手が、かかっていた）' }, { text: '下へ、逃げる ▼', ok: 1 }] },
       { text: '（一階の廊下。左の札は、読める。右の札も、読める。……でも、右の戸のすきまに、つめたい光）', sfx: 'mirror', p: { doorL: { plate: 'ki', k: 0.9 }, doorR: { plate: 'fu', k: 0.9, open: 1, cold: 1 } }, hint: '（つめたい光は、鏡の光だ）', options: [{ text: '◀ 左の戸へ', ok: 1 }, { text: '右の戸へ ▶', bad: '（すきまの向こうに、大きな鏡が立てかけてあった）' }] },
-      { text: '（うしろで、息づかいが重なった。……立ち止まるか、走るか）', p: { chaser: 0.35 }, hint: '（まだ、追いつかれてはいない）', options: [{ text: '玄関まで、走りぬける ▲', ok: 1 }, { text: '振り向いて、つかまえる', bad: '（のばした手が、つめたいガラスにふれた）' }] }
+      { text: '（うしろで、息づかいが重なった。足もとに、もうひとつの影。……玄関は、すぐそこだ）', p: { genkan: 1, behind: 1 }, hint: '（まだ、追いつかれてはいない）', options: [{ text: '玄関まで、走りぬける ▲', ok: 1 }, { text: '振り向いて、つかまえる', bad: '（のばした手が、つめたいガラスにふれた）' }] }
     ] });
-    await FP.to('dark', 1, 300); FP.hide(); await m('（玄関のかんぬきを外して、雨の中へ飛び出した。車も、杉の木も通りすぎて、まっ暗な道を走る）');
+    await FP.to('dark', 1, 300); W.place('hero', 'out', 66, -1); W.snapCam(); W.fade = 1; SND.level('out'); FP.hide(); SND.play('door'); W.walk('hero', 'out', 12, { run: true }); await m('（玄関のかんぬきを外して、雨の中へ飛び出した。車も、杉の木も通りすぎて、まっ暗な道を走る）');
   }
   spot({ id: 'e2lean', art: 'lean', area: 'chouba', x: 162, y: 290, h: 50, w: 22, label: '鏡', when: function () { return !!ST.lean && chap() === 'n2f'; }, use: async function () { await m('（……大きな、鏡だ）'); } });
   async function loopHome() {
     W.place('hero', 'out', 14, 1); W.snapCam(); W.fade = 1; SND.level('out'); G.setMode(); await G.wait(900); await m('（……明かりが見えた。人の家だ。助かった……）'); await W.walk('hero', 'out', 56); await m('（石の灯籠。木の札。……「かさね屋」）'); SND.play('heart'); await m('（まっすぐ逃げたはずなのに。ここへ、もどってきてしまった）');
-    W.fade = 1; ST.lean = true; W.place('hero', 'chouba', 150, 1); W.snapCam(); SND.level('in'); await G.wait(800); await m('（宿の中は、しんとしている。玄関の柱に、いつのまにか、大きな鏡が立てかけてあった）'); await m('（鏡の中に、小さな背中が見える。……僕が、息をのむ）');
-    await S.colour('glassboy', { turn: 0 }, null, async function () { await m('（黄色いかっぱの、小さな子。……ゆっくり、振り向いた）'); SND.play('mirror'); FP.p.turn = 1; await G.wait(900); await m('（七つくらいの、男の子。まゆの傷が、僕と、同じ側にある）'); await say('hero', '……僕、か。七つの、ころの。'); var c = await G.choose(['左手を、上げてみる', 'じっと、見つめる']); if (c === 0) { await S.dots(1000); FP.p.hand = 1; SND.play('mirror'); await m('（鏡の子も、手を上げた。……鏡に映したみたいに、同じ側の手を）'); await G.wait(500); } else { await S.dots(1500); await m('（鏡の子も、じっと見ている。何か、言いたそうに）'); } FP.p.talk = 1; await G.wait(900); FP.p.talk = 0; await m('（口が、動いた。声は、聞こえない。……「か、え、し、て」）'); G.clue('d_boy'); await G.wait(500); });
+    W.fade = 1; ST.lean = true; W.place('hero', 'chouba', 150, 1); W.snapCam(); SND.level('in'); await G.wait(800); await m('（宿の中は、しんとしている。玄関の柱に、いつのまにか、大きな鏡が立てかけてあった）'); ST.leanKid = true; await m('（鏡の中に、小さな背中が見える。……僕が、息をのむ）');
+    await S.colour('glassboy', { turn: 0 }, null, async function () { await m('（黄色いかっぱの、小さな子だ）'); SND.play('mirror'); FP.p.turn = 1; await G.wait(900); await m('（ゆっくり、振り向いた。……七つくらいの、男の子。まゆの傷が、僕と、同じ側にある）'); await say('hero', '……僕、か。七つの、ころの。'); var c = await G.choose(['左手を、上げてみる', 'じっと、見つめる']); if (c === 0) { await S.dots(1000); FP.p.hand = 1; SND.play('mirror'); await m('（鏡の子も、手を上げた。……鏡に映したみたいに、同じ側の手を）'); await G.wait(500); } else { await S.dots(1500); await m('（鏡の子も、じっと見ている。何か、言いたそうに）'); } FP.p.talk = 1; await G.wait(900); FP.p.talk = 0; await m('（口が、動いた。声は、聞こえない。……「か、え、し、て」）'); G.clue('d_boy'); await G.wait(500); });
   }
 
   // ------------------------------------------------------------------ gates
