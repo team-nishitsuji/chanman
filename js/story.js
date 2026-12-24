@@ -8,7 +8,7 @@
 
   G.CHARS = {
     hero: { name: 'ユウ', short: 'ユウ' }, okami: { name: '女将さん', short: '女将さん' }, soichi: { name: '宗一さん', short: '宗一さん', low: true },
-    furukawa: { name: '古川先生', short: '古川先生', low: true }, mina: { name: 'ミナ', short: 'ミナ' }, suzu: { name: '鈴ちゃん', short: '鈴ちゃん' }, boy: { name: '鏡の子', short: '鏡の子' }, police: { name: '警察の人', short: '警察の人', low: true }
+    furukawa: { name: '古川先生', short: '古川先生', low: true }, mina: { name: 'ミナ', short: 'ミナ' }, suzu: { name: '鈴ちゃん', short: '鈴ちゃん' }, boy: { name: '鏡の子', short: '鏡の子' }, aunt: { name: '叔母さん', short: '叔母さん' }, police: { name: '警察の人', short: '警察の人', low: true }
   };
   W.addActor('hero', { hero: 1, leg: 7, torso: 8, d2: { adult: 1, style: 'messy', top: 10, bottom: 3, hair: 5, sleeve: 10 } });
   W.addActor('okami', { leg: 7, torso: 8, d2: { adult: 1, style: 'bun', top: 8, bottom: 6, hair: 9, long: 1, obi: 4 } });
@@ -39,9 +39,11 @@
   S.interlude = function (fn) { var p = A.hero, path = p.path, cb = p.onArrive; p.path = []; p.onArrive = null; G.runAction(async function () { await fn(); if (G.exploring && !p.path.length) { p.path = path; p.onArrive = cb; } }); };
   S.cu = async function (name, p, ms) { G.cu(name, p); if (ms) await G.wait(ms); };
   S.dots = async function (ms) { G.show('……'); await G.wait(ms || 900); };
+  // the inn the other way round
+  S.flip = function (on) { ST.flip = !!on; ['screen', 'mini'].forEach(function (i) { var e = $(i); if (e) e.classList.toggle('flip', !!on); }); };
   // everybody away, every room open and lit, the third floor closed
   S.clear = function (dark) {
-    W.ROOMS.forEach(function (r) { r.lit = true; r.locked = false; r.lockMsg = null; }); ROOM.kagami.locked = true; ROOM.kagami.lit = false; ROOM.kagami.lockMsg = '鏡の間。重い錠前がかかっている。';
+    W.ROOMS.forEach(function (r) { r.lit = true; r.locked = false; r.lockMsg = null; }); ROOM.kagami.locked = true; ROOM.kagami.lit = false; ROOM.kagami.lockMsg = '鏡の間。重い錠前がかかっている。'; ROOM.ura.locked = ROOM.kura.locked = true; S.flip(false); ST.oldMirror = false;
     W.MIRRORS.forEach(function (x) { x.covered = false; });
     Object.keys(A).forEach(function (k) { if (k !== 'hero') W.hide(k); A[k].talk = null; A[k].fresh = false; A[k].alpha = null; });
     ST.dark = dark || 0; ST.dinner = false; ST.flicker = 0; W.forceDim = false; G.cuHide(); G.hideTip(); W.overlay = null;
@@ -63,10 +65,10 @@
     };
   };
   S.rain = function () { W.overlay = function () {
-    if (W.viewArea !== 'out') return; for (var i = 0; i < 74; i++) { var k = (W.t * (2.1 + (i % 5) * 0.23) + i * 0.377) % 1, x = ((i * 37) % 168) - Math.round(k * 12), y = 222 + Math.round(k * 88) - 6; W.R(x, y, 1, 4, i % 3 ? 'rgba(163,163,167,0.34)' : 'rgba(232,232,234,0.42)'); }
-    for (i = 0; i < 12; i++) if ((Math.floor(W.t * 9) + i * 5) % 7 < 2) W.R((i * 31 + Math.floor(W.t * 9) * 17) % 144, 301 + i % 5, 2, 1, 'rgba(198,198,201,0.5)');
+    if (W.viewArea !== 'out' && W.viewArea !== 'ura') return; var ox = W.viewArea === 'ura' ? Math.round(W.cam.x) : 0; for (var i = 0; i < 74; i++) { var k = (W.t * (2.1 + (i % 5) * 0.23) + i * 0.377) % 1, x = ox + ((i * 37) % 168) - Math.round(k * 12), y = 222 + Math.round(k * 88) - 6; W.R(x, y, 1, 4, i % 3 ? 'rgba(163,163,167,0.34)' : 'rgba(232,232,234,0.42)'); }
+    for (i = 0; i < 12; i++) if ((Math.floor(W.t * 9) + i * 5) % 7 < 2) W.R(ox + (i * 31 + Math.floor(W.t * 9) * 17) % 144, 301 + i % 5, 2, 1, 'rgba(198,198,201,0.5)');
   }; };
-  S.level = function (area) { SND.level(area === 'out' ? 'out' : 'in'); };
+  S.level = function (area) { SND.level(area === 'out' || area === 'ura' ? 'out' : 'in'); };
   // the two-column flood from grey to colour, a talk in colour, and back
   S.colour = async function (shot, p, faces, fn, from) { G.setMode(); $('objective').classList.add('hidden'); G.FP.faces = faces || null; await G.FP.open(shot, p, from); await fn(G.FP); if (G.FP.on) await G.FP.close(from); G.FP.faces = null; if (G.st.obj) $('objective').classList.remove('hidden'); };
   S.lag = function (t, sec) { G.setLag(t, sec); var e = $('hud-lag'); e.classList.remove('pulse'); void e.offsetWidth; e.classList.add('pulse'); };

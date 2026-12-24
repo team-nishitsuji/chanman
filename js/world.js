@@ -22,7 +22,10 @@
     { id: 'hiiragi', f: 1, x0: 396, x1: 516, name: 'ひいらぎの間', doors: [446], din: [410], w: 220 },
     { id: 'monooki', f: 2, x0: 136, x1: 226, name: '物置', doors: [170], din: [212], w: 190 },
     { id: 'kagami', f: 2, x0: 226, x1: 376, name: '鏡の間', doors: [300], din: [300], w: 240 },
-    { id: 'butsuma', f: 2, x0: 376, x1: 516, name: '仏間', doors: [430], din: [390], w: 230 }
+    { id: 'butsuma', f: 2, x0: 376, x1: 516, name: '仏間', doors: [430], din: [390], w: 230 },
+    // out at the back, reached through the kitchen: no door on any corridor, on the map only when open
+    { id: 'ura', f: 0, x0: 516, x1: 616, name: '裏庭', doors: [], din: [], w: 200, annex: 1 },
+    { id: 'kura', f: 0, x0: 616, x1: 716, name: '蔵', doors: [], din: [], w: 196, annex: 1 }
   ];
   var FLOORNAME = ['1F', '2F', '3F'];
   var ROOM = {}, slot = [640, 640, 640];
@@ -38,12 +41,15 @@
   var AREAS = {};
   for (var f = 0; f < 3; f++) AREAS['c' + f] = { id: 'c' + f, f: f, y: base(f) - 1, x0: 86, x1: 566, kind: 'corr', name: FLOORNAME[f] + ' 廊下' };
   AREAS.out = { id: 'out', f: 0, y: 299, x0: 10, x1: 70, kind: 'out', name: '前庭' };
-  ROOMS.forEach(function (r) { AREAS[r.id] = { id: r.id, f: r.f, y: base(r.f) - 11, x0: r.x0 + 7, x1: r.x1 - 7, kind: 'room', room: r, name: FLOORNAME[r.f] + ' ' + r.name }; });
+  ROOMS.forEach(function (r) { AREAS[r.id] = { id: r.id, f: r.f, y: base(r.f) - 11, x0: r.x0 + 7, x1: r.x1 - 7, kind: 'room', room: r, name: (r.annex ? '' : FLOORNAME[r.f] + ' ') + r.name }; });
   var PORTALS = [];
   ROOMS.forEach(function (r) { r.doors.forEach(function (d, i) { PORTALS.push({ id: r.id + ':d' + i, kind: 'door', room: r.id, a: 'c' + r.f, ax: d, b: r.id, bx: r.inDoors[i], pts: [] }); }); });
   // the front door opens from the yard straight into the entrance hall
   PORTALS.push({ id: 'exit', kind: 'exit', a: 'out', ax: 70, b: 'chouba', bx: mapX(ROOM.chouba, 140), pts: [] });
   PORTALS.push({ id: 'inner:furo', kind: 'inner', a: 'chubo', ax: mapX(ROOM.chubo, 444), b: 'furo', bx: mapX(ROOM.furo, 428), pts: [] });
+  // the back doors. W.BACK: both ends of each, for the signs over them
+  var BACK = W.BACK = [{ id: 'ura', a: 'chubo', ax: 508, al: '裏庭へ ▶', b: 'ura', bx: 526, bl: '◀ 台所へ' }, { id: 'kura', a: 'ura', ax: 600, al: '蔵へ ▶', b: 'kura', bx: 626, bl: '◀ 裏庭へ' }];
+  BACK.forEach(function (d) { PORTALS.push({ id: 'back:' + d.id, kind: 'back', room: d.id, a: d.a, ax: mapX(ROOM[d.a], d.ax), b: d.b, bx: mapX(ROOM[d.b], d.bx), pts: [] }); });
   for (f = 0; f < 2; f++) {
     PORTALS.push({ id: 'W' + f, kind: 'stairs', stair: 'W', f: f, a: 'c' + f, ax: 128, b: 'c' + (f + 1), bx: 128, pts: [{ x: 92, y: base(f) - 41 }] });
     PORTALS.push({ id: 'E' + f, kind: 'stairs', stair: 'E', f: f, a: 'c' + f, ax: 524, b: 'c' + (f + 1), bx: 524, pts: [{ x: 560, y: base(f) - 41 }] });
@@ -326,6 +332,14 @@
       win(A(r, 108), B - 64, 24, 26, P, lit);
       var q = A(r, 90); R(q - 4, B - 72, 8, 60, P(5)); R(q - 4, B - 72, 1, 60, P(7)); [48, 44, 41, 36].forEach(function (h) { R(q - 2, B - h, 4, 1, P(9)); }); // the pillar with heights scratched on it
       zabuton(x + 16, B - 9, P);
+    },
+    // the storehouse: beams, shelves of things left behind, trunks, an old mirror under straw matting
+    kura: function (r, P, lit, B) {
+      var x, i; for (i = 0; i < 3; i++) R(r.x0, B - 66 + i * 3, r.x1 - r.x0, 1, P(2)); for (x = r.x0 + 20; x < r.x1; x += 44) R(x, B - 72, 5, 60, P(3));
+      x = A(r, 10); R(x - 8, B - 50, 16, 38, P(2)); R(x - 6, B - 48, 12, 36, P(6)); R(x, B - 48, 1, 36, P(3));
+      x = A(r, 38) - 26; for (i = 0; i < 3; i++) { R(x, B - 54 + i * 13, 52, 2, P(7)); for (var j = 0; j < 7; j++) { var h = 4 + (i * 3 + j * 5) % 6; R(x + 3 + j * 7, B - 54 + i * 13 - h, 5, h, P(4 + (i + j * 2) % 5)); } } R(x, B - 56, 2, 44, P(5)); R(x + 50, B - 56, 2, 44, P(5));
+      x = A(r, 64); R(x - 13, B - 24, 26, 12, P(4)); R(x - 13, B - 24, 26, 1, P(7)); R(x - 10, B - 34, 20, 10, P(5)); R(x - 10, B - 34, 20, 1, P(8)); R(x - 2, B - 20, 4, 3, P(9));
+      x = A(r, 88); R(x - 13, B - 62, 26, 48, P(3)); if (W.state.oldMirror) { R(x - 11, B - 60, 22, 44, P(6)); R(x - 9, B - 58, 18, 40, P(1)); R(x - 6, B - 52, 1, 6, P(5)); R(x - 5, B - 56, 1, 6, P(5)); } else { R(x - 12, B - 61, 24, 46, P(7)); for (i = 0; i < 11; i++) R(x - 12, B - 60 + i * 4, 24, 1, P(5)); R(x - 12, B - 40, 24, 1, P(9)); }
     }
   };
 
@@ -365,14 +379,26 @@
     [[112, 236], [150, 236], [204, 236], [242, 236]].forEach(function (w) { R(w[0], w[1], 22, 20, GR[2]); R(w[0] + 1, w[1] + 1, 20, 18, W.dimV ? GR[5] : GR[8]); for (var j = 1; j < 20; j += 5) R(w[0] + j, w[1] + 1, 1, 18, GR[6]); R(w[0] + 1, w[1] + 10, 20, 1, GR[6]); });
     R(76, 264, 18, 36, GR[2]); R(78, 266, 14, 34, W.dimV ? GR[4] : GR[7]); R(76, 264, 18, 8, GR[1]); R(80, 266, 3, 5, GR[9]); R(86, 266, 3, 5, GR[9]);
   }
+  // the yard behind the kitchen: the well, a little shrine, the thick white wall of the storehouse, the rain
+  function drawYard(r) {
+    var B = base(0), x0 = r.x0, x1 = r.x1, x, i, k, P = pal(true);
+    R(x0, B - 80, x1 - x0, 72, GR[1]); for (x = x0; x < x1; x += 4) { var h = 34 + Math.round(Math.sin(x * 0.05) * 7 + Math.sin(x * 0.13) * 4); R(x, B - 16 - h, 4, h, GR[2]); }
+    for (x = x0 + 4; x < x1; x += 11) { var th = 26 + (x * 7) % 16; for (k = 0; k < th; k += 3) R(x - Math.floor(k / 6), B - 16 - th + k, 1 + Math.floor(k / 3), 3, GR[3]); }
+    R(x0, B - 16, x1 - x0, 24, GR[2]); R(x0, B - 16, x1 - x0, 1, GR[4]); for (i = 0; i < 12; i++) R(x0 + 6 + i * 17, B - 6 + (i * 5) % 7, 8, 1, GR[3]);
+    R(x0, B - 78, 34, 64, P(3)); for (i = 0; i < 6; i++) R(x0 + i * 6, B - 78, 1, 64, P(2)); R(x0, B - 80, 40, 3, P(5)); x = A(r, 10); R(x - 8, B - 52, 16, 40, P(8)); R(x - 6, B - 50, 12, 38, P(9)); for (i = 0; i < 3; i++) R(x - 6 + i * 4, B - 50, 1, 38, P(6)); // the lit back door of the kitchen
+    x = A(r, 34); R(x - 15, B - 58, 2, 46, P(6)); R(x + 13, B - 58, 2, 46, P(6)); R(x - 18, B - 61, 36, 3, P(7)); R(x - 16, B - 63, 32, 2, P(5)); R(x - 1, B - 58, 3, 4, P(9)); R(x, B - 54, 1, 26, P(6)); R(x - 14, B - 26, 28, 14, P(5)); R(x - 14, B - 26, 28, 2, P(8)); for (i = 0; i < 4; i++) R(x - 14 + (i % 2) * 4 + 3, B - 22 + i * 3, 8, 1, P(3)); R(x - 11, B - 25, 22, 1, P(1)); // the well under its small roof
+    x = A(r, 60); R(x - 9, B - 20, 18, 8, P(5)); R(x - 7, B - 40, 14, 20, P(4)); R(x - 10, B - 43, 20, 3, P(7)); R(x - 6, B - 45, 12, 2, P(6)); R(x - 4, B - 36, 8, 14, P(1)); R(x - 1, B - 30, 3, 6, P(8)); R(x - 1, B - 33, 3, 3, P(9)); // a stone shrine with one small figure
+    x = A(r, 78); R(x - 9, B - 74, x1 - x + 9, 62, P(8)); R(x - 13, B - 78, x1 - x + 13, 5, P(4)); R(x - 9, B - 30, x1 - x + 9, 1, P(5)); for (i = 0; i < 7; i++) R(x - 9, B - 28 + i * 2, x1 - x + 9, 1, i % 2 ? P(4) : P(5)); x = A(r, 84); R(x - 9, B - 48, 19, 36, P(3)); R(x - 7, B - 46, 15, 34, P(5)); R(x, B - 46, 1, 34, P(2)); if (r.kuraLock !== false) { R(x - 3, B - 32, 7, 5, P(9)); R(x - 1, B - 30, 3, 2, P(2)); } // the storehouse and its iron-bound door
+  }
   function drawRoom(r) {
+    if (r.id === 'ura') { drawYard(r); return; }
     var B = base(r.f), lit = r.lit, P = pal(lit), top = B - 72;
     var rw = r.x1 - r.x0, mid = r.x0 + rw / 2;
     var tile = r.id === 'furo' || r.id === 'chubo' || r.id === 'senmen';
     R(r.x0, top, rw, 60, P(r.id === 'kagami' ? 3 : 5));
     R(r.x0, top + 8, rw, 1, P(4)); R(r.x0, B - 32, rw, 16, P(tile ? 6 : 4)); R(r.x0, B - 32, rw, 1, P(tile ? 8 : 6));
     R(r.x0, B - 16, rw, 8, P(tile ? 5 : 7)); R(r.x0, B - 16, rw, 1, P(3)); R(r.x0, B - 9, rw, 1, P(9));
-    if (!tile && r.id !== 'monooki' && r.id !== 'chouba') {
+    if (!tile && r.id !== 'monooki' && r.id !== 'chouba' && r.id !== 'kura') {
       for (var bx = r.x0 + 12; bx < r.x1 - 4; bx += 24) { var tx = bx + (mid - bx) * 0.3; for (var j = 1; j < 7; j++) R(Math.round(bx + (tx - bx) * j / 7), B - 9 - j, 1, 1, P(5)); }
       R(r.x0, B - 13, rw, 1, P(6));
     } else for (bx = r.x0 + 5; bx < r.x1; bx += 10) R(bx, B - 15, 1, 6, P(4));
@@ -397,7 +423,7 @@
     if (f === 2) { R(84, B - 70, 48, 4, GR[2]); R(526, B - 70, 42, 4, GR[2]); }
     R(136, B - 72, 380, 64, GR[5]); R(136, B - 72, 380, 2, GR[3]); R(136, B - 38, 380, 30, GR[4]); R(136, B - 38, 380, 1, GR[6]);
     ROOMS.forEach(function (r) {
-      if (r.f !== f) return;
+      if (r.f !== f || r.annex) return;
       R(r.fx0 - 2, B - 72, 4, 64, GR[3]); R(r.fx0 - 2, B - 72, 1, 64, GR[6]); R(r.fx1 - 2, B - 72, 4, 64, GR[3]);
       var glow = r.lit && !W.dimV;
       r.doors.forEach(function (d) {
@@ -532,6 +558,9 @@
 
   // small things that are only there on some nights: the spots that carry an `art` name
   var ART = {
+    tally: function (x, y) { for (var j = 0; j < 5; j++) for (var i = 0; i < 9; i++) { var a = x - 26 + i * 6, b = y - 24 + j * 6; if (i * 7 + j * 5 === 60) continue; R(a, b, 4, 1, GR[9]); R(a + 2, b, 1, 4, GR[9]); R(a + 2, b + 2, 2, 1, GR[8]); R(a, b + 2, 1, 2, GR[8]); R(a - 0, b + 4, 5, 1, GR[9]); } },
+    frames: function (x, y) { for (var i = 0; i < 4; i++) { var a = x - 19 + i * 10; R(a, y - 12, 8, 10, GR[1]); R(a + 1, y - 11, 6, 8, GR[7]); R(a + 2, y - 10, 4, 3, GR[4]); R(a + 3, y - 9, 2, 2, GR[10]); R(a + 2, y - 6, 4, 3, GR[5]); } },
+    radio: function (x, y) { R(x - 9, y, 18, 2, GR[7]); R(x - 8, y - 9, 16, 9, GR[5]); R(x - 8, y - 9, 16, 1, GR[8]); R(x - 6, y - 7, 6, 5, GR[3]); R(x + 2, y - 6, 4, 1, GR[9]); R(x + 3, y - 3, 2, 2, GR[9]); R(x + 6, y - 14, 1, 5, GR[8]); },
     coat: function (x, y) { R(x - 1, y - 18, 2, 2, GR[9]); R(x - 5, y - 16, 10, 3, GR[8]); R(x - 6, y - 14, 2, 10, GR[6]); R(x + 4, y - 14, 2, 10, GR[6]); R(x - 4, y - 13, 8, 13, GR[7]); R(x, y - 13, 1, 13, GR[4]); },
     rice: function (x, y) { R(x - 3, y - 1, 2, 1, GR[11]); R(x, y - 2, 1, 2, GR[11]); R(x + 2, y - 1, 2, 1, GR[10]); R(x - 1, y, 1, 1, GR[10]); },
     mail: function (x, y) { R(x - 5, y - 10, 11, 9, GR[5]); R(x - 5, y - 10, 11, 1, GR[8]); R(x - 3, y - 8, 7, 1, GR[1]); R(x - 2, y - 14, 5, 7, GR[11]); R(x - 1, y - 12, 3, 1, GR[6]); },
@@ -583,7 +612,7 @@
     cx = bg;
   };
 
-  W.toWorld = function (sx, sy) { return { x: sx + cam.x, y: sy + cam.y }; };
+  W.toWorld = function (sx, sy) { if (W.state.flip) sx = VW - sx; return { x: sx + cam.x, y: sy + cam.y }; };
 
   W.resolveTap = function (x, y) {
     var va = AREAS[W.viewArea] || AREAS.out;
@@ -592,6 +621,7 @@
       var r = va.room, B = base(r.f);
       if (x >= r.x0 + 4 && x <= r.x1 - 4 && y < B - 6) return { area: r.id, x: Math.max(va.x0, Math.min(va.x1, x)) };
       if (r.id === 'chouba' && x < r.x0 + 4) return { area: 'out', x: 60 };
+      if (!r.inDoors.length) return { area: r.id, x: Math.max(va.x0, Math.min(va.x1, x)) };
       var bi = 0; r.inDoors.forEach(function (d, i) { if (Math.abs(d - x) < Math.abs(r.inDoors[bi] - x)) bi = i; });
       return { area: 'c' + r.f, x: r.doors[bi] };
     }

@@ -239,3 +239,10 @@ ruby rt { font-size: .5em; color: var(--dim); }
 
 #hud { gap: 8px; } #hud-left { flex: 1 1 0; overflow: hidden; } #hud-time { white-space: nowrap; flex: none; } #hud-place { min-width: 0; }
 @media (max-width: 400px) { #hud-left { gap: 7px; } #hud-time { letter-spacing: 0; font-size: 12px; } #hud-place { font-size: 11px; } #hud-lag { font-size: 10px; } }
+
+/* the inn on the other side of the glass */
+#screen.flip, #mini.flip { transform: scaleX(-1); }
+.map.flip .floor { transform: scaleX(-1); } .map.flip .floor > * > span, .map.flip .floor > * > i, .map.flip .fl { transform: scaleX(-1); display: inline-block; }
+.floor.yard { height: 40px; }
+/* what was heard, and how to write it */
+.heard { font-size: 15px; line-height: 1.7; } .heard em { font-style: normal; border-bottom: 2px solid var(--hi); color: var(--hi); }

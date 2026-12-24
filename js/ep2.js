@@ -41,12 +41,12 @@
   spot({ id: 'e2trays', area: 'hiroma', x: 300, y: 292, h: 10, w: 60, stand: 20, label: '膳', when: function () { return ST.dinner; }, use: async function () { await m('（夕食の膳が、もう並んでいる。……七つ）'); if (!G.has('d_trays')) { await m('（女将さん、宗一さん、ミナ、僕。食べるのは、四人なのに）'); await m('（ひとつは、鈴ちゃん。ひとつは、先生。……もうひとつは、小さな茶わんの、あの膳だ）'); await m('（先生のことを忘れているのに、膳だけは並べてしまうのか。……じゃあ、ゆうべから余っている、あの小さな膳は？）'); G.clue('d_trays'); await done2a(); } } });
   spot({ id: 'e2room', area: 'hiiragi', x: 504, y: 198, h: 8, w: 20, label: '机', when: inCh('n2a'), use: async function () { if (G.has('d_room')) { await m('（ほこりが、うっすら積もっている）'); return; } await m('（机の上には、何もない。ノートも、録音機も。……ほこりが、うっすら積もっている）'); await m('（ふとんも、しいていない。何日も、だれも泊まっていない部屋だ）'); await m('（でも、僕は覚えている。ゆうべ、十一時の鐘が鳴ったすぐあと、ここで、ガラスが鳴った）'); G.clue('d_room'); await done2a(); } });
   spot({ id: 'e2tall', area: 'hiiragi', x: 480, y: 204, h: 42, w: 16, stand: 13, label: '姿見', use: async function () {
-    if (chap() === 'n2c' && F('planned') && F('rear') && !F('tall')) { await tallScene(); return; }
+    if (chap() === 'n2c' && F('planned') && F('bath2') && !F('tall')) { await tallScene(); return; }
     await m(chap() === 'n2c' && F('washed') ? '（姿見に、机に向かう先生の背中が映っている。……まだ、「そのとき」じゃない）' : '（姿見には、だれも映っていない。僕も、映っていない）');
   } });
   spot({ id: 'e2wash', area: 'senmen', x: 159, y: 190, h: 22, w: 14, stand: 12, label: '鏡', use: async function () { if (chap() === 'n2c' && !F('washed')) { await washScene(); return; } await m('（鏡には、だれもいない洗面所が映っている。……僕がいるのに）'); } });
   spot({ id: 'e2dresser', area: 'kikyo', x: 267, y: 193, h: 14, w: 12, stand: 12, label: '鏡台', use: async function () { await m('（布をかけ直した鏡台。……今夜は、見る気になれない）'); } });
-  spot({ id: 'e2bath', area: 'furo', x: 382, y: 266, h: 20, w: 20, stand: 12, label: '鏡', use: async function () { await m('（曇った鏡。……今夜は、何も書いていない）'); } });
+  spot({ id: 'e2bath', area: 'furo', x: 382, y: 266, h: 20, w: 20, stand: 12, label: '鏡', use: async function () { if (chap() === 'n2c' && F('rear') && !F('bath2')) { await E.bathAgain(); return; } await m('（曇った鏡。……いまは、何も書いていない）'); } });
   spot({ id: 'e2car', area: 'out', x: 28, w: 30, h: 16, label: '車', use: async function () { if (chap() === 'n2c' && F('planned') && !F('rear')) { await rearScene(); return; } await m('（つぶれた車。雨が、屋根をたたいている）'); } });
   spot({ id: 'e2cedar', area: 'out', x: 12, w: 14, h: 40, label: '杉の木', use: async function () { await m(G.hasPaper('p_s53a') ? '（大きな杉の木。……この下に、助かった子が、立っていた）' : '（大きな杉の木。僕の車がぶつかっても、びくともしていない）'); } });
   spot({ id: 'e2snack', art: 'onigiri', area: 'chubo', x: 487, y: 281, h: 6, w: 14, label: '握り飯の包み', when: inCh('n2d'), use: async function () { if (G.hasPaper('p1027')) { await m('（握り飯を、ひとつもらった。……冷たくも、あたたかくもない）'); return; } await m('（夜食の握り飯。包み紙は……また、新聞だ。三日も先の）'); await G.readPaper('p1027'); await m('（見つかった。……僕は、26日の朝に、見つかるんだ）'); await m('（「近くに旅館はない」。……じゃあ、ここは、何なんだ）'); ready(); } });
@@ -82,22 +82,22 @@
         { id: 'paper', x: 146, y: 56, w: 30, h: 24, use: async function () { await m('（古い新聞の切りぬき。ぬれて、まっ黒だ。日付だけ、かすかに読める。……昭和、五十三年）'); if (!F('dry')) { F('dry', true); o.paper = 1; await say('soichi', '貸しな。かまどのそばで、乾かしといてやる。'); FP.show('trunk', { open: o }); } } },
         { id: 'letter', x: 42, y: 64, w: 38, h: 24, use: async function () { if (!G.hasPaper('p_aunt1')) { await m('（封筒。「ユウへ」と書いてある。……叔母さんの字だ）'); await G.readPaper('p_aunt1'); await m('（僕は、花を供えに来たんだ。毎年、二十年も。……「お名前のぶん」。だれの、名前？）'); G.clue('d_letter'); o.letter = 1; } else await m('（二枚目は、まだ、はがせそうにない）'); } }
       ] });
-      FP.show('trunk', { open: o }); await m('（運転席の時計が、窓ごしに見えた。21:10で、止まったままだ）'); G.clue('c_carclock'); await say('soichi', 'あんた、手、まっ黒だぞ。洗面所で洗ってきな。');
+      FP.show('trunk', { open: o }); await m('（運転席の時計が、窓ごしに見えた。21:10で、止まったままだ）'); G.clue('c_carclock'); await say('soichi', '荷物は、これだけか。……中へ入んな。風邪ひくぞ。');
     });
     F('trunk', true);
   }
   async function washScene() {
     F('washed', true); await m('（蛇口をひねって、手を洗う。……鏡には、やっぱり僕は映らない）'); await m('（……かわりに）'); SND.play('mirror');
-    await S.colour('talk', { who: 'furukawa', bg: 'mirror', brush: 1 }, null, async function () { FP.living = false; await m('（鏡の中で、古川先生が、歯をみがいていた）'); await say('hero', '先生！'); await S.dots(1100); FP.p.brush = 0; await m('（聞こえていない。……先生は、口をゆすいで、にっこりした）'); FP.p.gone = 1; await m('（そして、出ていった。鏡の中は、からっぽになった）'); });
-    await m('（振り返っても、だれもいない。……あれは、ゆうべの先生だ。夕方、ここで歯をみがいていたんだ）'); await m('（鏡の遅れが、とうとう、一日になった。いま鏡に映るのは、【ちょうど、きのうの、同じころ】）'); G.clue('d_day'); S.lag('1日', 86400);
+    await S.colour('talk', { who: 'furukawa', bg: 'mirror', brush: 1 }, null, async function () { FP.living = false; await m('（鏡の中で、古川先生が、歯をみがいていた）'); await say('hero', '先生！'); await S.dots(1100); FP.p.brush = 0; await m('（聞こえていない。……先生は、口をゆすいで、眼鏡をかけて、にっこりした）'); FP.p.gone = 1; await m('（そして、出ていった。鏡の中は、からっぽになった）'); });
+    await m('（振り返っても、だれもいない。……あれは、ゆうべの先生だ。僕がこの宿に着く前、ここで歯をみがいていたんだ）'); await m('（鏡の遅れが、とうとう、一日になった。いま鏡に映るのは、【ちょうど、きのうの、同じころ】）'); G.clue('d_day'); S.lag('1日', 86400);
     await m('（それなら……見たいときと、同じころに、その場にあった鏡の前に立てばいい）'); G.objective('見たいことを、どの鏡で、いつごろ見るか考える（推理する）'); ready();
   }
   async function planPuzzle() {
-    var MR = ['洗面所の鏡', 'ききょうの間の鏡台', 'ひいらぎの間の姿見', '浴場の鏡', '車のバックミラー'], TM = ['夕方 六時ごろ', '夜 九時ごろ', '夜 十一時ごろ', '真夜中'], r = null;
+    var MR = ['洗面所の鏡', 'ききょうの間の鏡台', 'ひいらぎの間の姿見', '浴場の鏡', '車のバックミラー'], TM = ['夕方 六時ごろ', '夜 九時ごろ', '夜 十時半ごろ', '夜 十一時ごろ', '真夜中'], r = null;
     await G.phase(async function () { r = await G.planBoard({ title: '一日遅れの鏡', leave: true, q: 'きのうのことを、もう一度見る。どの鏡の前に、いつごろ立てばいい？', hint: '鏡は、自分の前で起きたことしか映さない。車の時計と、ゆうべの柱時計の鐘を思い出そう。',
-      rows: [{ id: 'p', label: '先生が、消えたとき' }, { id: 'c', label: '車が、木にぶつかる前' }], dials: [{ name: 'どの鏡', list: MR }, { name: 'いつごろ', list: TM }],
-      check: function (s) { var v = s.v; if (v.p0 !== 2) return '（先生が消えたのは、ひいらぎの間だ。その部屋にあった鏡じゃないと、映らない）'; if (v.p1 !== 2) return '（ゆうべ、先生の部屋でガラスが鳴る前に、柱時計が鐘を打った。何時の鐘だった？）'; if (v.c0 !== 4) return '（車の中で起きたことを、宿の鏡は知らない）'; if (v.c1 !== 1) return '（車の時計は、21:10で止まっていた）'; return true; } }); });
-    if (!r) return; F('planned', true); await m('（先に来るのは、九時ごろの、車。そのあとが、十一時ごろの、姿見）'); await supper(); G.objective('前庭の車へ行き、バックミラーを見る');
+      rows: [{ id: 'p', label: '先生が、消えたとき' }, { id: 'c', label: '車が、木にぶつかる前' }, { id: 'b', label: '「かえして」と、書いたとき' }], dials: [{ name: 'どの鏡', list: MR }, { name: 'いつごろ', list: TM }],
+      check: function (s) { var v = s.v; if (v.p0 !== 2) return '（先生が消えたのは、ひいらぎの間だ。その部屋にあった鏡じゃないと、映らない）'; if (v.p1 !== 3) return '（ゆうべ、先生の部屋でガラスが鳴る前に、柱時計が鐘を打った。何時の鐘だった？）'; if (v.c0 !== 4) return '（車の中で起きたことを、宿の鏡は知らない）'; if (v.c1 !== 1) return '（車の時計は、21:10で止まっていた）'; if (v.b0 !== 3) return '（「かえして」は、おふろのあと、曇った鏡に書かれた）'; if (v.b1 !== 2) return '（おふろに入ったのは、先生が消える、少し前だった。九時には、まだ車の中。十一時には、もう部屋にいた）'; return true; } }); });
+    if (!r) return; F('planned', true); await m('（はじめは、九時ごろの、車。次が、十時半ごろの、浴場の鏡。最後が、十一時ごろの、姿見）'); await supper(); G.objective('前庭の車へ行き、バックミラーを見る');
   }
   async function supper() {
     var back = { area: A.hero.area, x: A.hero.x }; W.fade = 1; W.place('hero', 'hiroma', 250, 1); W.place('okami', 'hiroma', 268, -1); W.place('mina', 'hiroma', 300, -1); W.place('soichi', 'hiroma', 322, -1); ST.dinner = true; W.snapCam(); G.setTime('夜 八時ごろ'); await G.wait(500);
@@ -105,7 +105,7 @@
     await S.colour('dinner', { at: ['soichi', 'okami', 'mina'], gone: 1 }, { mina: { bg: 'room' }, soichi: { bg: 'room' } }, async function () {
       await m('（二日めの夕食。先生の座っていた所が、ぽっかり空いている。……膳だけが、きちんと置いてある）'); await say('mina', 'ユウさん、お魚、貸して。骨、取ってあげる。'); await S.dots(700); await m('（ミナは、なれた手つきで、骨をよりわけて、小さくほぐしてくれた。……小さい子に、するみたいに）'); await say('mina', '……あれ？　わたし、なんで、こんなことしてるんだろ。', { face: { brow: 'sad', mouth: 'flat' } });
       var c = await G.choose(['ありがとう、と言う', 'だれかに、よくしてあげてた？']); if (c === 0) await say('mina', 'ううん。なんか、こうしないと、落ちつかなくて。'); else { await say('mina', 'だれかに……。うん。たぶん、毎日。', { face: { brow: 'sad', mouth: 'flat' } }); await m('（ミナの目が、いちばん小さな膳のほうへ、動いた）'); }
-      await say('soichi', '山女魚だ。……きのうも、これだったか？　沢は、使えねえはずなんだがな。'); table({}); await say('okami', 'のこさずにね。ちゃんと、まんま食べてくださいましね。', { stay: 1 }); heard('h_manma2', '女将さん', 'ちゃんと、まんま食べてくださいましね', '二日めの夕食で'); await m('（みそ汁は、今夜も、湯気が立っているのに、熱くない）');
+      await E.table(table); await E.kagezen(); table({}); await say('soichi', '山女魚だ。……きのうも、これだったか？　沢は、使えねえはずなんだがな。'); table({}); await E.photo(table); await say('okami', 'のこさずにね。ちゃんと、まんま食べてくださいましね。', { stay: 1 }); heard('h_manma2', '女将さん', 'ちゃんと、まんま食べてくださいましね', '二日めの夕食で'); await m('（みそ汁は、今夜も、湯気が立っているのに、熱くない）');
     }); ['okami', 'soichi', 'mina'].forEach(function (k) { W.hide(k); }); folk(); W.place('hero', 'chouba', 184, 1); void back; W.snapCam(); W.fade = 1; ST.dinner = false; G.setTime('夜 九時まえ'); await m('（柱時計をにらんで、待った。……もうすぐ、九時だ）');
   }
   async function rearScene() {
@@ -114,18 +114,19 @@
       SND.level('car'); await m('（きのうの夜の、僕が映っている。前を見て、ハンドルをにぎっている）'); FP.p.blink = 1; await G.wait(180); FP.p.blink = 0; FP.p.talk = 1; await m('（口が、動いている。……だれかに話しかけるみたいに。「もうすぐ、着くよ」）'); FP.p.talk = 0; await S.dots(1200); SND.play('chime'); await G.wait(500); await FP.move('kid', 1, 2200); SND.play('heart'); await m('（……うしろの席に、だれか、いる）');
       FP.p.hands = 1; FP.move('turnw', 1, 1800); await m('（黄色いかっぱの、小さな子。両手を前に出して、そうっと、左へ回した。……ハンドルを、回すみたいに）'); FP.p.look = -1; FP.p.talk = 1; SND.play('skid'); await G.wait(900); await m('（鏡の中の僕が、さけぶ。……そこで、鏡は、暗くなった）'); await FP.to('dark', 1, 400); FP.o.dark = 0; FP.show('rear', { kid: 0, look: 0 }); FP.o.dark = 1; await FP.to('dark', 0, 300);
       await m('（事故を起こしたのは、あの子だ。……でも、どうして。僕を、止めたかったのか？）'); G.clue('d_rear');
-    }); SND.level('out'); F('rear', true); G.setTime('夜 十一時まえ'); await m('（体が、冷えきってしまった。……次は、十一時ごろ。ひいらぎの間の、姿見だ）'); G.objective('「ひいらぎの間」の姿見を見る');
+    }); SND.level('out'); F('rear', true); G.setTime('夜 十時すぎ'); await m('（体が、冷えきってしまった。……次は、十時半ごろ。浴場の、鏡だ）'); G.objective('一階の浴場の鏡を見る');
   }
   async function tallScene() {
     SND.play('clock'); G.setTime('夜 十一時ごろ'); await S.dots(2300); await m('（十一時の鐘。……鏡の中の部屋に、明かりがともった）');
     await S.colour('tall', { k: 0, noGlasses: 1, turn: 1 }, { furukawa: { bg: 'dark' } }, async function () {
       await m('（ゆうべの先生が、立っている。戸口のほうを見て、おどろいた顔をした。……ミナの姿をした、あれが入ってきたんだ）'); FP.move('low', 1, 900); await m('（でも、先生は、逃げなかった。そのうしろの、低いところを見て……しゃがみこんだ）'); FP.p.hand = 1; SND.play('chime'); await m('（小さな手が、のびてきた。黄色い、そで）');
-      await m('（先生は、眼鏡を外して、たたみに置いた。レンズを、鏡へ向けて。……それから、その手を、とった）'); FP.p.noGlasses = 0; await FP.move('low', 0, 700); FP.p.turn = 0; await FP.move('k', 0.9, 3200); await m('（つれていかれたんじゃない。……先生は、自分から、行ったんだ）'); FP.p.gone = 1; await m('（最後に見えた横顔は、わらっていた。だれかに、会えたみたいに）'); G.clue('d_tall');
-    }); F('tall', true); await m('（あの小さな手は、だれだ。鈴の音がした。……鈴ちゃん、なのか？　それとも……）'); await say('soichi', 'お客さん。新聞、乾いたぞ。', { label: '宗一さんの声' }); G.endExplore('n2d');
+      await E.pages(); await m('（先生は、眼鏡を外して、たたみに置いた。レンズを、鏡へ向けて。……それから、その手を、とった）'); FP.p.noGlasses = 0; await FP.move('low', 0, 700); FP.p.turn = 0; await FP.move('k', 0.9, 3200); await m('（つれていかれたんじゃない。……先生は、自分から、行ったんだ）'); FP.p.gone = 1; await m('（最後に見えた横顔は、わらっていた。だれかに、会えたみたいに）'); G.clue('d_tall');
+    }); F('tall', true); await m('（あの小さな手は、だれだ。鈴の音がした。……鈴ちゃん、なのか？　それとも……）'); SND.play('door'); await m('（一階で、裏口の戸が、開く音がした）'); G.endExplore('n2h');
   }
 
   // ------------------------------------------------------------------ the dried paper, and whose seat it is
   async function seatPuzzle() {
+    await E.when();
     await G.phase(async function () {
       await G.seatBoard({ title: '七つの膳', q: '新聞に出てくる人と、宿の人。同じ人の名前を、膳に置く。（僕の客膳は、別にしておく）', hint: '大学生は、だれだった？　小学生は？　最後の小さな膳には、残った名前が座る。',
         seats: [{ id: 'a', label: '旅館のおかみ' }, { id: 'b', label: '板前をしている長男' }, { id: 'c', label: '小学生の長女' }, { id: 'd', label: '泊まっていた大学の先生' }, { id: 'e', label: '女子大学生' }, { id: 'f', label: '女子大学生の弟（7）……小さな膳', small: 1 }],
@@ -143,7 +144,7 @@
       await say('mina', 'あ、バスの切符。大人と……小人。……だれの、だっけ。'); await say('mina', '手を、つないでた。黄色い、かっぱで……。', { face: { mouth: 'open', eyes: 'wide', brow: 'sad' } }); SND.play('heart'); await say('mina', '弟。……弟が、いる。わたしの弟、ユウっていうの。'); G.clue('d_brother'); heard('h_brother', 'ミナ', '弟が、いる。わたしの弟、ユウっていうの', 'かえでの間で'); await say('mina', 'どうしよう、わたし、忘れてた。……ねえ、ユウは、どこ？　ぶじなの？');
       await G.phase(async function () { await G.ask({ kind: 'choice', q: '弟のことを、どう伝える？', options: ['新聞の「弟だけが、見つかった」を見せる', '「きみの弟は、かくれんぼをしている」と言う', '何も言わない'], answer: 0, hint: '本当に、読んだことだけを。', who: 'mina', wrongFor: { 1: 'かくれんぼは、鈴ちゃんでしょ。……ねえ、ごまかさないで。', 2: 'だまらないで。……おねがい。' } }); });
       await say('mina', '……よかった。ユウは、助かったんだ。', { face: { tears: 1, mouth: 'smile', eyes: 'open' } }); await say('hero', 'うん。……大きくなって、毎年、花を持って、ここへ来てる。'); await say('mina', 'え……？'); await say('hero', '僕だよ。……姉さん。');
-      await S.dots(1400); await say('mina', '……ユウ、なの？　こんなに、大きくなって。'); await m('（ミナの手が、僕の顔にのびてくる。左のまゆの、傷のところに）'); await say('mina', 'この傷……。あれ？　……でも、弟の傷はね、右の……', { face: { brow: 'sad', mouth: 'open', eyes: 'wide', tears: 0 } }); heard('h_scar', 'ミナ', '弟の傷はね、右の……', 'かえでの間で');
+      await S.dots(1400); await say('mina', '……ユウ、なの？　こんなに、大きくなって。'); await E.twenty(); await m('（ミナの手が、僕の顔にのびてくる。左のまゆの、傷のところに）'); await say('mina', 'この傷……。あれ？　……でも、弟の傷はね、右の……', { face: { brow: 'sad', mouth: 'open', eyes: 'wide', tears: 0 } }); heard('h_scar', 'ミナ', '弟の傷はね、右の……', 'かえでの間で');
       SND.play('tick'); await S.dots(1600); FP.p.still = true; FP.p.eyes = 'blank'; FP.p.mouth = 'flat'; await m('（柱時計の音が、止まった）'); await say('mina', 'ここは、かさね屋でございます。'); SND.play('heart'); await say(null, 'ここは、かさね屋でございます。', { label: '廊下の声' }); await say(null, 'ここは、かさね屋でございます。', { label: '下の階の声' }); await m('（宿じゅうの声が、同じ言葉を、くり返している）'); await say('hero', '姉さん！'); await m('（……廊下で、足音がした。僕の足音に、そっくりな）');
     });
   }
@@ -160,30 +161,32 @@
     ] });
     await FP.to('dark', 1, 300); W.place('hero', 'out', 66, -1); W.snapCam(); W.fade = 1; SND.level('out'); FP.hide(); SND.play('door'); W.walk('hero', 'out', 12, { run: true }); await m('（玄関のかんぬきを外して、雨の中へ飛び出した。車も、杉の木も通りすぎて、まっ暗な道を走る）');
   }
-  spot({ id: 'e2lean', art: 'lean', area: 'chouba', x: 162, y: 290, h: 50, w: 22, label: '鏡', when: function () { return !!ST.lean && chap() === 'n2f'; }, use: async function () { await m('（……大きな、鏡だ）'); } });
+  spot({ id: 'e2lean', art: 'lean', area: 'chouba', x: 162, y: 290, h: 50, w: 22, label: '鏡', when: function () { return !!ST.lean && chap() === 'n2g'; }, use: async function () { await m('（……大きな、鏡だ）'); } });
   async function loopHome() {
     W.place('hero', 'out', 14, 1); W.snapCam(); W.fade = 1; SND.level('out'); G.setMode(); await G.wait(900); await m('（……明かりが見えた。人の家だ。助かった……）'); await W.walk('hero', 'out', 56); await m('（石の灯籠。木の札。……「かさね屋」）'); SND.play('heart'); await m('（まっすぐ逃げたはずなのに。ここへ、もどってきてしまった）');
     W.fade = 1; ST.lean = true; W.place('hero', 'chouba', 150, 1); W.snapCam(); SND.level('in'); await G.wait(800); await m('（宿の中は、しんとしている。玄関の柱に、いつのまにか、大きな鏡が立てかけてあった）'); ST.leanKid = true; await m('（鏡の中に、小さな背中が見える。……僕が、息をのむ）');
     await S.colour('glassboy', { turn: 0 }, null, async function () { await m('（黄色いかっぱの、小さな子だ）'); SND.play('mirror'); FP.p.turn = 1; await G.wait(900); await m('（ゆっくり、振り向いた。……七つくらいの、男の子。まゆの傷が、僕と、同じ側にある）'); await say('hero', '……僕、か。七つの、ころの。'); var c = await G.choose(['左手を、上げてみる', 'じっと、見つめる']); if (c === 0) { await S.dots(1000); FP.p.hand = 1; SND.play('mirror'); await m('（鏡の子も、手を上げた。……鏡に映したみたいに、同じ側の手を）'); await G.wait(500); } else { await S.dots(1500); await m('（鏡の子も、じっと見ている。何か、言いたそうに）'); } FP.p.talk = 1; await G.wait(900); FP.p.talk = 0; await m('（口が、動いた。声は、聞こえない。……「か、え、し、て」）'); G.clue('d_boy'); await G.wait(500); });
   }
 
+  E.loopHome = loopHome;
+
   // ------------------------------------------------------------------ gates
   E.hooks.portal = function (p) { var c = chap(); if (p.stair && p.f === 1) return false; if (p.kind === 'exit') return c === 'n2c' && F('washed') || c === 'n2b'; if (p.kind === 'inner') return false; return true; };
   E.hooks.blocked = function (area) { var ar = W.AREAS[area]; if (ar && ar.f === 2) return '三階への階段には、つなが張ってある'; if (area === 'out') return '外は大雨だ。いまは、用がない'; return 'いまは、行けない'; };
-  E.hooks.enter = null;
+  E.hooks.enter = function (area) { if (chap() === 'n2d' && area === 'c0' && !F('patter')) { F('patter', true); S.interlude(E.patter); } };
 
   // ------------------------------------------------------------------ chapters
   function folk() { S.npc('okami', 'chouba', 196, -1, talkO); S.npc('soichi', 'chubo', 466, -1, talkS); S.npc('mina', 'kaede', 340, -1, talkM); }
   CH.n2a = { label: '先生なんて、いません', setup: function () { S.clear(1); MIR.kikyo.covered = true; ST.dinner = true; W.place('hero', 'kikyo', 240, 1); G.showTrust(false); S.lag('半日', 43200); folk(); ['okami', 'soichi', 'mina'].forEach(function (k) { A[k].fresh = true; }); }, run: async function () {
-    if (!F('up')) { F('up', true); FP.show('black'); await G.caption('第2夜\nだれも座らない席', '', 2600); FP.hide(); W.fade = 1; G.setTime('夕方 五時ごろ'); await m('（目が覚めると、もう、夕方だった。雨は、まだ降っている。道も、ふさがったままらしい）'); await m('（ゆうべ、古川先生が消えた。鏡の、奥へ。……みんなも、さがしているはずだ）'); }
+    if (!F('up')) { F('up', true); FP.show('black'); await G.caption('第2夜\nだれも座らない席', '', 2600); await E.dream(); FP.hide(); W.fade = 1; G.setTime('夕方 五時ごろ'); await m('（目が覚めると、もう、夕方だった。雨は、まだ降っている。道も、ふさがったままらしい）'); await m('（ゆうべ、古川先生が消えた。鏡の、奥へ。……みんなも、さがしているはずだ）'); }
     return S.walkabout('古川先生のことを、みんなに聞く。先生の部屋も見る', '夕方 五時ごろ');
   } };
-  CH.n2b = { label: '車のトランク', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = true; W.place('hero', 'out', 44, -1); G.objective(''); S.lag('半日', 43200); }, run: async function () { G.setTime('夕方 六時まえ'); await trunkScene(); return 'n2c'; } };
-  CH.n2c = { label: '一日遅れの鏡', setup: function () { S.clear(1); MIR.kikyo.covered = true; MIR.hiiragi.covered = false; W.place('hero', 'chouba', 160, 1); G.showTrust(true); folk(); if (F('washed')) S.lag('1日', 86400); }, run: async function () { return S.walkabout(F('rear') ? '「ひいらぎの間」の姿見を見る' : F('planned') ? '前庭の車へ行き、バックミラーを見る' : F('washed') ? '見たいことを、どの鏡で、いつごろ見るか考える（推理する）' : '二階の洗面所で、手を洗う', F('rear') ? '夜 十一時まえ' : F('planned') ? '夜 九時まえ' : '夕方 六時ごろ'); } };
+  CH.n2b = { label: '車のトランク', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = true; W.place('hero', 'out', 44, -1); G.objective(''); S.lag('半日', 43200); }, run: async function () { G.setTime('夕方 六時まえ'); await trunkScene(); return 'n2p'; } };
+  CH.n2c = { label: '一日遅れの鏡', setup: function () { S.clear(1); MIR.kikyo.covered = true; MIR.hiiragi.covered = false; W.place('hero', 'chouba', 160, 1); G.showTrust(true); folk(); if (F('washed')) S.lag('1日', 86400); }, run: async function () { return S.walkabout(F('bath2') ? '「ひいらぎの間」の姿見を見る' : F('rear') ? '一階の浴場の鏡を見る' : F('planned') ? '前庭の車へ行き、バックミラーを見る' : F('washed') ? '見たいことを、どの鏡で、いつごろ見るか考える（推理する）' : '二階の洗面所で、手を洗う', F('bath2') ? '夜 十一時まえ' : F('rear') ? '夜 十時すぎ' : F('planned') ? '夜 九時まえ' : '夜 七時まえ'); } };
   CH.n2d = { label: '七つの膳', setup: function () {
     S.clear(2); MIR.kikyo.covered = true; ST.dinner = true; W.place('hero', 'c1', 440, -1); G.showTrust(true); folk(); S.lag('1日', 86400);
     A.soichi.talk = async function () { if (!G.hasPaper('p_s53a')) { await say('soichi', 'ほらよ。のばして、乾かした。……中は、読んでねえ。なんだか、読んじゃいけねえ気がしてな。'); await G.readPaper('p_s53a'); SND.play('heart'); await m('（昭和53年……二十年前だ。かさね屋が、土砂に、埋まった？）'); await m('（じゃあ、ここは。この人たちは……）'); await say('soichi', '……悪い知らせか。顔が、まっ白だぞ。'); await say('hero', '……いえ。ありがとうございます。'); ready(); return; } await say('soichi', '夜食、作っといた。包みを開けて、食いな。'); }; A.soichi.fresh = !G.hasPaper('p_s53a');
-    A.mina.talk = async function () { if (!G.hasPaper('p_s53a')) { await say('mina', 'まだ起きてるの？　わたしも、なんだか眠れなくて。'); return; } if (!F('mayI')) { await say('hero', 'ミナさん。ここへ来たときの、バスの切符って、まだある？'); await say('mina', '切符？　リュックの、横のポケットかな。見ていいよ。'); F('mayI', true); return; } await say('mina', '切符、あった？'); }; A.mina.fresh = true;
+    A.mina.talk = async function () { if (!G.hasPaper('p_s53a')) { await say('mina', 'まだ起きてるの？　わたしも、なんだか眠れなくて。'); return; } if (!F('mayI')) { await say('hero', 'ミナさん。ここへ来たときの、バスの切符って、まだある？'); await say('mina', '切符？　リュックの、横のポケットかな。見ていいよ。'); F('mayI', true); return; } if (G.has('d_ticket') && !F('halves')) { F('halves', true); await E.halves(); return; } await say('mina', '切符、あった？'); }; A.mina.fresh = true;
     var read = function () { return G.hasPaper('p_s53a'); };
     A.okami.talk = S.talk('okami', [
       { id: 'year', q: 'ことしは、何年ですか', when: read, f: async function () { await say('okami', 'まあ、おかしなことを。昭和五十三年でございましょう？'); SND.play('heart'); await m('（平成十年、とは言わなかった。……この人の時間は、あの夜の前で、止まっている）'); } },
@@ -191,21 +194,21 @@
     ], async function () { await say('okami', '外は、ひどい雨ですこと。……なんでしょうねえ、胸が、ざわざわいたします。'); });
   }, run: async function () { return S.walkabout('一階の台所で、乾いた新聞を受けとる', '真夜中'); } };
   CH.n2e = { label: '姉さん', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); W.place('mina', 'kaede', 338, -1); G.showTrust(true); G.objective(''); S.lag('1日', 86400); }, run: async function () { G.setTime('真夜中'); await G.wait(400); await say('mina', 'あれ、ユウさん。どうしたの、まじめな顔して。'); await sister(); return 'n2f'; } };
-  CH.n2f = { label: 'もうひとりの僕', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); G.showTrust(false); G.objective(''); S.lag('7日', 604800); }, run: async function () { G.setTime('真夜中'); await flee(); await loopHome(); return null; } };
+  CH.n2f = { label: 'もうひとりの僕', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); G.showTrust(false); G.objective(''); S.lag('7日', 604800); }, run: async function () { G.setTime('真夜中'); await flee(); return 'n2g'; } };
 
   E.deduceReady = function () { var c = chap(); if (c === 'n2c') return F('washed') && !F('planned'); if (c === 'n2d') return G.hasPaper('p_s53a') && G.hasPaper('p1027') && G.has('d_ticket'); return false; };
   E.deduce = async function () { if (chap() === 'n2c') await planPuzzle(); else if (chap() === 'n2d') await seatPuzzle(); };
   E.goal = function () {
-    var c = chap();
+    var c = chap(); if (c === 'n2k' && G.has('d_tape2')) return S.left('先生の物を見せて、三人に思い出してもらう', [F('re_okami'), F('re_soichi'), F('re_mina')]);
     if (c === 'n2a') { var r = [['askO', '女将さん'], ['askS', '宗一さん'], ['askM', 'ミナ']].filter(function (x) { return !F(x[0]); }).map(function (x) { return x[1]; }), room = G.has('d_room'); if (r.length === 3) return null; if (r.length) return '先生のことを聞く：' + r.join('・') + (room ? '' : '。先生の部屋も見る'); return room ? '一階の広間で、夕食の膳を見る' : '先生の部屋「ひいらぎの間」を見る'; }
     if (c === 'n2d' && G.hasPaper('p_s53a')) return S.left('この宿と、宿の人たちのことを調べる', [G.hasPaper('p1027'), G.has('d_ticket')]) || '新聞の五人と、宿の人たちをくらべる（推理する）';
     return null;
   };
   E.hint = function () {
-    var c = chap(); if (c === 'n2a') { if (!F('askO')) return '女将さんは、一階の玄関にいる。'; if (!F('askS')) return '宗一さんは、一階の台所。'; if (!F('askM')) return 'ミナは、二階の「かえでの間」。'; if (!G.has('d_room')) return '先生の部屋、「ひいらぎの間」の机を見よう。'; return '一階の広間に、夕食の膳が並んでいる。数えてみよう。'; }
-    if (c === 'n2c') { if (!F('washed')) return '洗面所は、二階の廊下の左のほう。'; if (!F('planned')) return '「推理する」で、鏡と、いつごろかを選ぼう。'; if (!F('rear')) return '玄関から外へ。車を調べよう。'; return '二階の右奥、「ひいらぎの間」の姿見。'; }
+    var c = chap(); if (c === 'n2k') return !F('kurakey') ? '蔵の鍵は、台所の宗一さんが持っている。' : !G.has('d_tape2') ? '台所の裏口から、裏庭へ。井戸の先が、蔵だ。棚をよく見よう。' : '女将さんは玄関、宗一さんは台所、ミナは「かえでの間」。話をよく聞いて、合う物を見せよう。'; if (c === 'n2a') { if (!F('askO')) return '女将さんは、一階の玄関にいる。'; if (!F('askS')) return '宗一さんは、一階の台所。'; if (!F('askM')) return 'ミナは、二階の「かえでの間」。'; if (!G.has('d_room')) return '先生の部屋、「ひいらぎの間」の机を見よう。'; return '一階の広間に、夕食の膳が並んでいる。数えてみよう。'; }
+    if (c === 'n2c') { if (!F('washed')) return '洗面所は、二階の廊下の左のほう。'; if (!F('planned')) return '「推理する」で、鏡と、いつごろかを選ぼう。'; if (!F('rear')) return '玄関から外へ。車を調べよう。'; if (!F('bath2')) return '浴場は、一階の廊下。鏡の前へ行こう。'; return '二階の右奥、「ひいらぎの間」の姿見。'; }
     if (c === 'n2d') { if (!G.hasPaper('p_s53a')) return '宗一さんは、一階の台所にいる。'; if (!G.hasPaper('p1027')) return '台所の、握り飯の包みを見よう。'; if (!F('mayI')) return '「かえでの間」のミナに、来たときのことを聞こう。'; if (!G.has('d_ticket')) return 'ミナのリュックの、横のポケット。'; return '新聞の五人と、宿の人たち。「推理する」。'; } return null;
   };
-  E.must = { clues: ['d_forgot', 'd_room', 'd_trays', 'd_handmirror', 'd_letter', 'd_day', 'd_rear', 'd_tall', 'd_ticket', 'd_brother', 'd_boy'], papers: ['p_aunt1', 'p_s53a', 'p1027'] };
+  E.must = { clues: ['d_forgot', 'd_room', 'd_trays', 'd_handmirror', 'd_letter', 'd_day', 'd_rear', 'd_tall', 'd_ticket', 'd_brother', 'd_boy', 'd_glasses', 'd_tape2', 'd_crayon', 'd_recall', 'd_name', 'd_call', 'd_pages'], papers: ['p_aunt1', 'p_s53a', 'p1027'] };
   E.start = function (st) { S.from(st, 'ep1', EPS.ep1.must); return st; };
 })();

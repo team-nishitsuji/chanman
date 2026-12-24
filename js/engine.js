@@ -82,7 +82,7 @@
     for (var f = 0; f < 3; f++) {
       var y = gy - (f + 1) * fh;
       W.ROOMS.forEach(function (r) {
-        if (r.f !== f) return;
+        if (r.f !== f || r.annex) return;
         mcx.fillStyle = r.id === W.viewArea ? '#c6c6c9' : r.locked ? '#1f1f21' : r.lit ? '#4e4e52' : '#2b2b2e';
         mcx.fillRect(Math.round(r.fx0 * sx) + 1, y + 1, Math.round((r.fx1 - r.fx0) * sx) - 1, fh - 3);
       });
@@ -141,6 +141,7 @@
       // the way out, at each door's sill
       har.room.inDoors.forEach(function (d, i) { out.push({ id: 'exit:' + har.id + i, kind: 'leave', area: har.id, x: d, bottom: W.base(har.f) - 6, w: 14, h: 6, reach: 10, label: '▼ 廊下へ', to: 'c' + har.f, toX: har.room.doors[i], noMark: true }); });
       if (har.id === 'chouba') out.push({ id: 'exit:out', kind: 'leave', area: 'chouba', x: W.roomX('chouba', 136) + 2, bottom: W.base(0) - 6, w: 12, h: 6, reach: 10, label: '◀ 外へ', to: 'out', toX: 60, noMark: true });
+      W.BACK.forEach(function (d) { if (W.ROOM[d.id].locked) return; if (d.a === har.id) out.push({ id: 'exit:' + d.id, kind: 'leave', area: d.a, x: W.roomX(d.a, d.ax), bottom: W.base(0) - 6, w: 14, h: 30, reach: 10, label: d.al, to: d.b, toX: W.roomX(d.b, d.bx), noMark: true }); if (d.b === har.id) out.push({ id: 'exit:' + d.id + 'b', kind: 'leave', area: d.b, x: W.roomX(d.b, d.bx), bottom: W.base(0) - 6, w: 14, h: 30, reach: 10, label: d.bl, to: d.a, toX: W.roomX(d.a, d.ax), noMark: true }); });
     }
     if (har && har.kind === 'out') out.push({ id: 'enter:inn', kind: 'leave', area: 'out', x: 70, bottom: W.base(0) - 1, w: 12, h: 30, reach: 12, label: '玄関へ ▶', to: 'chouba', toX: W.roomX('chouba', 146) });
     Object.keys(W.actors).forEach(function (id) {
@@ -182,8 +183,8 @@
         s.y = Math.max(8, s.y); // never cut off by the top edge
         keep[t.id] = 1;
         var n = labelNodes[t.id]; if (!n) { n = document.createElement('span'); n.className = 'lbl'; box.appendChild(n); labelNodes[t.id] = n; }
-        var cls = 'lbl' + (t.kind === 'npc' ? ' npc' : '') + (t.fresh ? ' fresh' : ''), key = s.x + ',' + s.y;
-        if (n.textContent !== T(t.label)) n.textContent = T(t.label);
+        var cls = 'lbl' + (t.kind === 'npc' ? ' npc' : '') + (t.fresh ? ' fresh' : ''); if (W.state.flip) s.x = W.VW - s.x; var key = s.x + ',' + s.y;
+        var lt = T(t.label); if (W.state.flip) lt = lt.replace(/[◀▶]/g, function (c) { return c === '◀' ? '▶' : '◀'; }); if (n.textContent !== lt) n.textContent = lt;
         if (n.className !== cls) n.className = cls;
         if (n._k !== key) { n._k = key; n.style.left = (s.x / W.VW * 100) + '%'; n.style.top = (s.y / W.VH * 100) + '%'; }
       });
@@ -263,7 +264,7 @@
     if (!fn) return;
     G.busy++; setMode();
     try { await fn(); } catch (e) { if (e && e.over) throw e; console.error(e); }
-    finally { G.busy--; W.talker = null; if (!G.busy) W.focus = null; setMode(); if (G.exploring && !G.busy) { G.newGoal(); G.save(); } }
+    finally { G.busy = Math.max(0, G.busy - 1); W.talker = null; if (!G.busy) W.focus = null; setMode(); if (G.exploring && !G.busy) { G.newGoal(); G.save(); } }
   };
   function setMode() {
     if (G.driving) return;
@@ -336,7 +337,7 @@
   function letGo(k) { keys[k] = false; var p = W.actors.hero; if (!keys.ArrowLeft && !keys.ArrowRight && p && p.path.length === 1 && p._keyWalk) { p.path = []; p._keyWalk = false; } }
   function keyMove() {
     if (G.busy || !G.exploring) return;
-    var dir = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); if (!dir) return;
+    var dir = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); if (!dir) return; if (W.state.flip) dir = -dir;
     var p = W.actors.hero, ar = W.AREAS[p.area]; if (!ar) return;
     if (p.path.length && !p._keyWalk) { if (p.path.length > 1 || !p.path[0].area) return; }
     var tx = Math.max(ar.x0, Math.min(ar.x1, p.x + dir * 14));
@@ -510,9 +511,9 @@
       openModal(opts.title || '旅館の見取り図', null, function (body) {
         if (opts.prompt) body.appendChild(card('<p>' + fmt(T(opts.prompt)) + '</p>', 'q'));
         var m = document.createElement('div'); m.className = 'map';
-        var p = W.actors.hero;
+        var p = W.actors.hero, yard = null; if (W.state.flip) m.className += ' flip';
         for (var f = 2; f >= 0; f--) {
-          var row = document.createElement('div'); row.className = 'floor';
+          var row = document.createElement('div'), row0 = row; row.className = 'floor';
           row.innerHTML = '<span class="fl">' + (f + 1) + 'F</span>';
           var mk = function (label, x0, x1, cls, onpick, who) {
             var b = document.createElement('button'); b.className = 'cell ' + (cls || '');
@@ -526,7 +527,7 @@
             mk('表階段', 80, 136, 'stairs' + (opts.mode === 'pick' && opts.choices && opts.choices.indexOf('W') < 0 ? ' off' : ''), stairPick('W'));
             mk('裏階段', 516, 572, 'stairs', stairPick('E'));
             W.ROOMS.forEach(function (r) {
-              if (r.f !== f) return;
+              if (r.f !== f || (r.annex && r.locked)) return;
               var who = Object.keys(W.actors).filter(function (id) { var a = W.actors[id]; return a.visible && a.area === r.id && id !== 'hero' && !a.spec.lying && (G.st.people[id] || !/^n1[ab]$/.test(G.st.chapter)); }).map(function (id) { return T(G.CHARS[id].short || G.CHARS[id].name); }).join('・');
               var here = p.area === r.id;
               var fn = opts.mode === 'pick' ? null : function () {
@@ -534,14 +535,16 @@
                 if (r.locked) { G.goTo('c' + r.f, r.doors[0], { then: function () { G.toast(r.lockMsg || '鍵がかかっている'); } }); return; }
                 var mx = mapStop(r.id), mw = mapWho || (mapFace && { who: mapFace }); if (!G.goTo(r.id, mx, { then: function () { if (mw) W.actors.hero.facing = mw.who.x >= W.actors.hero.x ? 1 : -1; } })) G.toast(blockedMsg(r.id));
               };
-              mk(r.name, r.fx0, r.fx1, (r.locked ? 'locked ' : '') + (here ? 'here' : '') + (r.lit ? '' : ' dark'), fn, who);
+              if (r.annex) { if (!yard) { yard = document.createElement('div'); yard.className = 'floor yard'; yard.innerHTML = '<span class="fl">裏</span>'; } row = yard; }
+              mk(r.name, r.annex ? (r.id === 'ura' ? 80 : 330) : r.fx0, r.annex ? (r.id === 'ura' ? 326 : 572) : r.fx1, (r.locked ? 'locked ' : '') + (here ? 'here' : '') + (r.lit ? '' : ' dark'), fn, who);
             });
-            if (f === 0) mk('前庭', 0, 76, 'out' + (p.area === 'out' ? ' here' : ''), opts.mode === 'pick' ? null : function () { closeModal(null); if (!G.goTo('out', 40)) G.toast(blockedMsg('out')); }, Object.keys(W.actors).filter(function (id) { return W.actors[id].visible && W.actors[id].area === 'out' && id !== 'hero'; }).map(function (id) { return T(G.CHARS[id].short); }).join('・'));
+            row = row0; if (f === 0) mk('前庭', 0, 76, 'out' + (p.area === 'out' ? ' here' : ''), opts.mode === 'pick' ? null : function () { closeModal(null); if (!G.goTo('out', 40)) G.toast(blockedMsg('out')); }, Object.keys(W.actors).filter(function (id) { return W.actors[id].visible && W.actors[id].area === 'out' && id !== 'hero'; }).map(function (id) { return T(G.CHARS[id].short); }).join('・'));
             var corr = W.AREAS['c' + f];
             if (p.area === corr.id) { var dot = document.createElement('b'); dot.className = 'me'; dot.style.left = (p.x / 600 * 100) + '%'; row.appendChild(dot); }
           })(f);
           m.appendChild(row);
         }
+        if (yard) m.appendChild(yard);
         body.appendChild(m);
         if (opts.mode !== 'pick') body.appendChild(card('<p class="dim">' + T('部屋をタップすると、そこまで歩きます。白い枠が今いる場所。') + '</p>'));
       }, opts.mode === 'pick' ? function (f) { var b = document.createElement('button'); b.className = 'btn'; b.textContent = T('やめる'); b.onclick = function () { closeModal(null); }; f.appendChild(b); } : null);

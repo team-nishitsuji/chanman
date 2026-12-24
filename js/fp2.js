@@ -41,7 +41,7 @@
     if (o.hair === 'twin') { [[-1], [1]].forEach(function (e) { var s = e[0]; poly([[cx + s * 14, hy - 4], [cx + s * 25, hy + 2], [cx + s * 24, hy + 24], [cx + s * 17, hy + 27], [cx + s * 15, hy + 8]], HR); line(cx + s * 21, hy + 4, cx + s * 21, hy + 22, HS, 1); }); }
     if (o.hair === 'pony') { oval(cx + 20, hy - 14, 6, 6, HR); poly([[cx + 18, hy - 12], [cx + 27, hy - 10], [cx + 29, hy + 16], [cx + 23, hy + 26], [cx + 19, hy + 8]], HR); line(cx + 24, hy - 6, cx + 25, hy + 18, HS, 1); rect(cx + 16, hy - 16, 4, 5, [204, 58, 44]); }
     if (o.hair === 'hood') { oval(cx, hy - 1, rx + 7, ry + 8, null, function (nx, ny) { return nx * sd < -0.2 ? YEL[3] : nx * sd < 0.5 ? YEL[2] : YEL[1]; }); oval(cx, hy + 2, rx + 2.5, ry + 2, YEL[0]); }
-    else oval(cx, hy - 5, rx + (o.hair === 'slick' ? 2 : 5), ry - 0.5, HR);
+    else oval(cx, hy - 5, rx + (o.hair === 'slick' ? 2 : 5), ry - 0.5, HR); if (o.hair === 'bob') { oval(cx, hy + 3, rx + 6.5, ry - 1, HR); line(cx - 20, hy, cx - 20, hy + 12, HS, 1); }
     // face
     oval(cx, hy + 2, rx, ry, null, function (nx, ny) { var k = nx * sd * 0.8 + 0.5 + ny * 0.12; return ny > 0.95 ? sk(2 - tone) : k < 0.5 ? mix(sk(4 - tone), sk(3 - tone), clamp(k * 1.6, 0, 1)) : mix(sk(3 - tone), sk(2 - tone), clamp((k - 0.5) * 1.5, 0, 1)); });
     if (o.hair !== 'hood') { oval(cx - rx - 0.6, hy + 5, 2.2, 3.6, sk(sd > 0 ? 3 - tone : 1)); oval(cx + rx + 0.6, hy + 5, 2.2, 3.6, sk(sd > 0 ? 1 : 3 - tone)); }
@@ -108,12 +108,12 @@
     }
     if (bg === 'mirror') { for (var y = 0; y < H; y++) for (var x = 47; x < 145; x++) { if ((x + y) % 31 < 3 && x < 100) add(x, y, [70, 90, 104], 0.35); } b.scale(0.94, 0.96, 1.02); }
     if (bg === 'dark') { glow(70, 40, 74, [255, 150, 60], 0.12); }
-    vignette(98, 52, 120, 84, bg === 'dawn' ? 0.9 : 0.4);
+    vignette(98, 52, 120, 84, bg === 'dawn' || bg === 'home' ? 0.92 : 0.4);
   };
 
   // ------------------------------------------------------------------ supper: seven little tables. p.at: who is there, p.laugh: {id: 1}, p.shift
   function small(cx, y, id, o) { // a figure sitting across the room
-    var C = { okami: [[28, 40, 86], [44, 62, 124]], soichi: [[190, 192, 188], [228, 226, 214]], furukawa: [[92, 76, 60], [126, 106, 82]], mina: [[168, 74, 66], [206, 110, 88]], suzu: [[176, 52, 50], [214, 84, 66]], boy: [YEL[2], YEL[3]] }[id], kid = id === 'suzu' || id === 'boy', r = kid ? 6.6 : 7.6, hy = y - (kid ? 16 : 21), HC = id === 'furukawa' ? [128, 122, 120] : id === 'okami' ? [66, 58, 62] : [40, 32, 34];
+    var C = { okami: [[28, 40, 86], [44, 62, 124]], soichi: [[190, 192, 188], [228, 226, 214]], furukawa: [[92, 76, 60], [126, 106, 82]], mina: [[168, 74, 66], [206, 110, 88]], suzu: [[176, 52, 50], [214, 84, 66]], boy: [YEL[2], YEL[3]], hero: [[168, 176, 188], [222, 226, 230]] }[id], kid = id === 'suzu' || id === 'boy', r = kid ? 6.6 : 7.6, hy = y - (kid ? 16 : 21), HC = id === 'furukawa' ? [128, 122, 120] : id === 'okami' ? [66, 58, 62] : [40, 32, 34];
     poly([[cx - 5, hy + 7], [cx + 5, hy + 7], [cx + (kid ? 10 : 14), y - 3], [cx + (kid ? 11 : 16), y + 3], [cx - (kid ? 11 : 16), y + 3], [cx - (kid ? 10 : 14), y - 3]], null, 1, function (x) { return x > cx + 2 ? C[0] : C[1]; });
     if (id === 'suzu') { oval(cx - 8, hy + 5, 2.6, 5, HC); oval(cx + 8, hy + 5, 2.6, 5, HC); } if (id === 'mina') { oval(cx + 9, hy + 1, 3, 8, HC); }
     if (id === 'boy') oval(cx, hy, r + 2.6, r + 3, YEL[2]); else oval(cx, hy - 2, r + 1.6, r + 0.6, HC);
@@ -268,7 +268,7 @@
     rect(cx - 6 * s, by - 2 * s, 5 * s, 2 * s, [30, 22, 24]); rect(cx + 1 * s, by - 2 * s, 5 * s, 2 * s, [30, 22, 24]);
     poly([[cx - 7 * s, by - 50 * s], [cx + 7 * s, by - 50 * s], [cx + 8 * s, by - 27 * s], [cx - 8 * s, by - 27 * s]], null, 1, function (x) { return x < cx - 2 * s ? T[2] : x < cx + 3 * s ? T[1] : T[0]; });
     if (o.obi) rect(cx - 8 * s, by - 36 * s, 16 * s, 7 * s, o.obi);
-    [-1, 1].forEach(function (q) { var ex, ey; if (o.arms === 'up') { ex = cx + q * 11 * s; ey = by - 74 * s; } else if (o.arms === q) { ex = cx + q * 19 * s; ey = by - 44 * s; } else { ex = cx + q * 11 * s; ey = by - 27 * s; } line(cx + q * 7 * s, by - 47 * s, ex, ey, q < 0 ? T[2] : T[0], Math.max(2, Math.round(4 * s))); oval(ex, ey, 2.4 * s, 2.4 * s, SK); });
+    [-1, 1].forEach(function (q) { var ex, ey; if (o.arms === 'wave' && q > 0) { ex = cx + 12 * s; ey = by - (72 + Math.sin(o.t * 6) * 3) * s; } else if (o.arms === 'up') { ex = cx + q * 11 * s; ey = by - 74 * s; } else if (o.arms === q) { ex = cx + q * 19 * s; ey = by - 44 * s; } else { ex = cx + q * 11 * s; ey = by - 27 * s; } line(cx + q * 7 * s, by - 47 * s, ex, ey, q < 0 ? T[2] : T[0], Math.max(2, Math.round(4 * s))); oval(ex, ey, 2.4 * s, 2.4 * s, SK); });
     if (o.pony) line(cx + 7 * s, by - 62 * s, cx + 10 * s, by - 46 * s, o.hair, Math.max(2, Math.round(3.4 * s)));
     oval(cx, by - 58 * s, 7.6 * s, 8.4 * s, o.hair); if (o.bun) oval(cx, by - 68 * s, 4.4 * s, 3.4 * s, o.hair); oval(cx, by - 56 * s, 5.6 * s, 6.4 * s, SK); rect(cx - 6 * s, by - 65 * s, 12 * s, 4 * s, o.hair);
     if (o.cap) rect(cx - 7 * s, by - 69 * s, 14 * s, 7 * s, [226, 224, 212]);
@@ -323,4 +323,5 @@
     for (i = 0; i < 9; i++) { var zz = ((i * 1.3 - (p.dist || 0)) % 11.7 + 11.7) % 11.7 / 2 + 0.7, sc = 1 / zz; [[-1], [1]].forEach(function (q) { var tx = 98 + q[0] * (76 * sc) * (1.5 + rnd(i, 4) * 0.5), ty = 54 + sc * 38; line(tx, ty, tx, ty - 60 * sc, [110, 74, 48], Math.max(1, Math.round(5 * sc))); for (var j = 0; j < 5; j++) oval(tx, ty - (50 + j * 12) * sc, (16 - j * 2.4) * sc, 9 * sc, j % 2 ? [58, 98, 60] : [74, 114, 66]); }); }
     b.pillars(); b.mirrorEyes(44, 9, { blink: p.blink || 0, scar: true }); b.dash({ clock: '10:31', speed: 0.5, rev: 0.4 }); if (p.rice) { poly([[15, 90], [21, 90], [31, 107], [5, 107]], [246, 244, 234]); rect(12, 99, 13, 9, [28, 40, 36]); } b.wheelAndHands(0);
   };
+  X.K = { BG: BG, shoji: shoji, floorBoards: floorBoards, folk: folk, folkFig: folkFig, kidFig: kidFig, manFig: manFig, small: small, vignette: vignette, withCast: withCast, YEL: YEL, sky: sky, tray: tray };
 })(typeof window !== 'undefined' ? window : globalThis);
