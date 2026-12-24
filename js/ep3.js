@@ -15,7 +15,7 @@
   C('e_boots', '黄色い長ぐつ', '下駄箱のいちばん下の、小さな長ぐつ。名前を書くところが、白く消えている。はいてきた子は、まだ、この宿を【出ていない】。');
   C('e_scar', '弟の傷', 'ミナははっきり覚えていた。弟の傷は、【右】のまゆ。僕の傷は、左のまゆにある。');
 
-  G.PAPERS.p_s9 = { date: '昭和9年10月', short: '昭和9年10月の新聞', name: '桐生谷新聞', head: 'また山崩れ　子ひとり助かる', body: [
+  G.PAPERS.p_s9 = { date: '昭和9年10月', short: '昭和9年10月の新聞', name: '桐生谷新聞', head: 'また山崩れ　子だけ助かる', body: [
     'きりおい谷でまた山が崩れ、親子四人のうち、六つの子どもだけが助かった。',
     'かけつけた人の話では、母親は子どもを外へ押し出し、「ちゃんと、まん……」と言いかけて、見えなくなったという。',
     '明治のころにも、同じように助かった子が、「ちゃん、まん」とくり返していたと伝えられている。'] };
@@ -23,7 +23,7 @@
     '先月の山崩れで、ただひとり助かった男の子（7）は、いまも、人の言葉を、少し遅れてくり返すばかりだ。',
     '見つかったとき、雨の中を、はだしで立っていた。長ぐつは、見つかっていない。',
     '引きとった親せきは、「右ききだった子が、左手で字を書くようになった」と、首をかしげている。'] };
-  G.PAPERS.p1122 = { date: '平成10年11月22日', short: '平成10年11月22日の新聞', head: '埋もれた旅館の跡から　六人の骨', body: [
+  G.PAPERS.p1122 = { date: '平成10年11月22日', short: '平成10年11月22日の新聞', head: '旅館の跡から　六人の骨', body: [
     '21日、きりおい峠で二十年前に埋まった旅館「かさね屋」の跡から、【六人】の骨が見つかった。',
     '六人のうち、ふたりは子ども。ひとりは九つくらい、もうひとりは七つくらいだという。',
     '場所を教えたのは、先月この峠で見つかった、東京都の男性である。'] };
@@ -40,19 +40,21 @@
   hide('e3closet2', 'kaede', 296, 206, 18, 16, '押し入れ', '（押し入れの中は、ざぶとんだけ。……いない）', '（ちりん。……三階のほうから聞こえた）');
   hide('e3altarback', 'butsuma', 470, 128, 16, 20, '仏壇のうしろ', '（仏壇のうしろをのぞく。……いない）', '（ちりん。……近い。この階の、反対のはしのほうだ）');
   spot({ id: 'e3onigiri', art: 'onigiri', area: 'chubo', x: 487, y: 281, h: 6, w: 14, label: '握り飯の皿', when: inCh('n3b'), use: async function () { if (G.has('e_rice')) { await m('（握り飯は、ふたつ。ひとつぶんの場所が、空いている）'); return; } await m('（握り飯が、ひとつ減っている。……皿のふちに、小さな指のあと）'); await m('（裏階段のほうへ、米つぶが、点々と落ちている）'); G.clue('e_rice'); } });
+  spot({ id: 'e3rice0', art: 'rice', area: 'chubo', x: 502, y: 289, h: 5, w: 6, label: '米つぶ', when: function () { return chap() === 'n3b' && G.has('e_rice'); }, use: async function () { await m('（米つぶが、戸の外へ続いている。……裏階段のほうだ）'); } });
+  spot({ id: 'e3rice00', art: 'rice', area: 'c0', x: 512, y: 298, h: 5, w: 6, label: '米つぶ', when: function () { return chap() === 'n3b' && G.has('e_rice'); }, use: async function () { await m('（裏階段の下にも、米つぶ。……上へ、のぼっていったらしい）'); } });
   spot({ id: 'e3rice1', art: 'rice', area: 'c1', x: 506, y: 218, h: 5, w: 6, label: '米つぶ', when: function () { return chap() === 'n3b' && G.has('e_rice'); }, use: async function () { await m('（二階にも、米つぶ。……まだ、上へ続いている）'); } });
   spot({ id: 'e3rice2', art: 'rice', area: 'c2', x: 182, y: 138, h: 5, w: 6, label: '米つぶ', when: function () { return chap() === 'n3b' && G.has('e_rice'); }, use: async function () { await m('（三階の、物置の前。米つぶは、ここで終わっている）'); } });
-  spot({ id: 'e3chest', area: 'monooki', x: 169, y: 128, h: 18, w: 16, label: '古い長持ち', when: inCh('n3b'), use: async function () { await suzuScene(); } });
+  spot({ id: 'e3chest', area: 'monooki', x: 169, y: 128, h: 14, w: 24, label: '古い長持ち', when: inCh('n3b'), use: async function () { await suzuScene(); } });
 
   // ------------------------------------------------------------------ the forgotten child
   spot({ id: 'e3register', area: 'chouba', x: 184, y: 272, h: 5, w: 10, label: '宿帳', use: async function () { await n('\n三浦ミナ\n\nユウ', { label: '宿帳' }); await m('（一行目は、古川先生。忘れられて、白くなった）'); await m('（……じゃあ、ミナと僕のあいだの、この空いた一行は？　はじめの夜から、ずっと空いていた）'); if (!G.has('e_register')) { SND.play('heart'); await m('（ここにも、だれかの名前が、あったんだ）'); G.clue('e_register'); ready(); } } });
   spot({ id: 'e3boots', area: 'chouba', x: 155, y: 288, h: 24, w: 12, label: '黄色い長ぐつ', when: inCh('n3a', 'n3b', 'n3c'), use: async function () { await m('（いちばん下の段の、小さな黄色い長ぐつ。内側に、名前を書くところがある。……白く消えて、読めない）'); if (!G.has('e_boots')) { await m('（はいてきた子が、いる。……そして、まだ、この宿を出ていない）'); G.clue('e_boots'); ready(); } } });
   spot({ id: 'e3mail', art: 'mail', area: 'chouba', x: 141, y: 276, h: 14, w: 9, label: '新聞受け', when: inCh('n3c'), use: async function () { if (G.hasPaper('p1122')) { await m('（新聞受けは、空っぽだ。……雨の音だけが聞こえる）'); return; } await m('（ことん、と音がした。新聞受けに、新しい新聞が入っている。……ひと月も、先の）'); await G.readPaper('p1122'); SND.play('heart'); await m('（六人。……いなくなったのは、五人のはずだ）'); ready(); } });
-  spot({ id: 'e3wrap', art: 'wrap', area: 'chubo', x: 487, y: 281, h: 6, w: 14, label: '包み紙', when: inCh('n3c'), use: async function () { if (G.hasPaper('p_s53b')) { await m('（握り飯の皿。もう、だれの指のあともない）'); return; } await m('（握り飯の下に、敷いてある新聞。……昭和53年の、11月）'); await G.readPaper('p_s53b'); await m('（はだしで。……長ぐつは、見つかっていない）'); ready(); } });
+  spot({ id: 'e3wrap', art: 'wrap', area: 'chubo', x: 487, y: 281, h: 6, w: 14, label: '包み紙', when: inCh('n3c'), use: async function () { if (G.hasPaper('p_s53b')) { await m('（広げた包み紙。……握り飯は、もう、ひとつも残っていない）'); return; } await m('（握り飯を包んであった、古い新聞紙。……昭和53年の、11月）'); await G.readPaper('p_s53b'); await m('（はだしで。……長ぐつは、見つかっていない）'); ready(); } });
   spot({ id: 'e3letter', art: 'letter', area: 'kikyo', x: 240, y: 208, h: 6, w: 16, label: '手紙の二枚目', when: inCh('n3c'), use: async function () { if (!G.hasPaper('p_aunt2')) { await m('（机の上で乾かしておいた、叔母さんの手紙。二枚目が、はがせそうだ）'); await G.readPaper('p_aunt2'); await S.dots(1200); await m('（……右のまゆ。左の、傷。……どういうことだ）'); ready(); return; } await m('（叔母さんの手紙。……二枚目の字は、ところどころ、にじんでいた）'); } });
   spot({ id: 'e3altar', area: 'butsuma', x: 436, y: 110, h: 24, w: 18, label: '仏壇の引き出し', when: inCh('n3c'), use: async function () { if (G.hasPaper('p_s9')) { await m('（引き出しの中には、お線香と、古いろうそく）'); return; } await m('（引き出しに、茶色い新聞が敷いてある。……昭和9年）'); await G.readPaper('p_s9'); await m('（「ちゃんと、まん……」。女将さんが、いつも言う、あの言葉に似ている）'); ready(); } });
   spot({ id: 'e3post', area: 'butsuma', x: 466, y: 126, h: 40, w: 8, label: '柱', when: inCh('n3c'), use: async function () { if (G.has('e_post')) { await m('（背くらべの柱。……黄色い印の子は、鈴ちゃんより、少し低い）'); return; } await S.colour('post', {}, null, async function () { await m('（柱に、背くらべの印。「すず」「すず」「すず」……毎年ひとつずつ、上がっていく）'); await m('（その中に、黄色いクレヨンの印が、ひとつ。横に、名前が書いてあったはずだ。……そこだけ、白く消えている）'); await m('（この家の子じゃない。泊まりに来た、鈴ちゃんより少し小さい子）'); }); G.clue('e_post'); ready(); } });
-  spot({ id: 'e3drawing', area: 'monooki', x: 203, y: 94, h: 16, w: 22, label: '子どもの絵', when: inCh('n3b', 'n3c'), use: async function () { await S.cu('drawing'); await m('（クレヨンの絵。子どもがふたり、縦に並んでいる。うしろの子は、前の子と、まったく同じかっこうだ）'); G.cuHide(); await m('（「チャンマン」をして、遊んでいるところだ。……鬼は、うしろの子）'); } });
+  spot({ id: 'e3drawing', area: 'monooki', x: 203, y: 94, h: 16, w: 22, label: '子どもの絵', when: inCh('n3b', 'n3c'), use: async function () { await S.cu('drawing'); await m('（クレヨンの絵。子どもがふたり、並んでいる。片手の上げかたまで、ふたりとも、まったく同じだ）'); G.cuHide(); await m('（「チャンマン」をして、遊んでいるところだ。……どちらが、まねをしているんだろう）'); } });
   spot({ id: 'e3wash', area: 'senmen', x: 159, y: 190, h: 22, w: 14, stand: 12, label: '鏡', use: async function () { await m(chap() === 'n3a' ? '（鏡の中を、知らないお客が通りすぎた。……一年前の、だれかだ）' : '（鏡の中の洗面所は、真っ暗だ。……十年前。ここには、もう、何もなかったんだ）'); } });
   spot({ id: 'e3tallm', area: 'hiiragi', x: 480, y: 204, h: 42, w: 16, stand: 13, label: '姿見', use: async function () { await m('（姿見の奥は、土の色をしている。……見ていると、息が苦しくなる）'); } });
   spot({ id: 'e3calendar', area: 'chouba', x: 206, y: 262, h: 14, w: 8, label: '日めくり', use: async function () { await n('25日\n水曜日', { label: '日めくり' }); await m('（10月25日。……二十年前、山が崩れた日だ）'); } });
@@ -75,7 +77,7 @@
     G.endExplore('n3b');
   }
   async function suzuScene() {
-    A.hero.facing = -1; await m('（長持ちのふたに、米つぶがひとつ。……中から、くすくす、笑い声がする）'); await say('hero', '……鈴ちゃん、みいつけた。'); SND.play('chime');
+    A.hero.facing = W.roomX('monooki', 169) < A.hero.x ? -1 : 1; await m('（長持ちのふたに、米つぶがひとつ。……中から、くすくす、笑い声がする）'); await say('hero', '……鈴ちゃん、みいつけた。'); SND.play('chime');
     await S.colour('talk', { who: 'suzu', bg: 'dark', eyes: 'smile', mouth: 'smile' }, { suzu: { bg: 'dark', mouth: 'smile' } }, async function () {
       await say('suzu', 'あーあ、みつかっちゃった！　お兄ちゃん、じょうずだね。', { face: { eyes: 'smile' } }); await say('hero', 'ずっと、ここにいたの？'); await say('suzu', 'うん。ずーっと。だって、やくそくしたもん。あの子がみつかるまで、あたしも出ないって。', { face: { eyes: 'open' } });
       await say('hero', '鏡の中にいるのは、きみじゃないの？'); await say('suzu', 'ちがうよ。あたしじゃないよ。', { face: { mouth: 'flat' } }); await say('suzu', 'あの子の番が、まだ、おわってないの。');

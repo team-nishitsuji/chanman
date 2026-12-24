@@ -190,7 +190,7 @@
       { id: 'inn', q: 'この宿のこと', f: async function () { await say('okami', 'わたくしで、五代目になります。山が崩れるたびに、建て直してきたそうですよ。'); await say('okami', 'チャンマンの話も、そのたびに、増えていったとか。……不思議でございますね。鬼の話なのに、うちの祖母は、いつも、泣きながら話すんです。'); await m('（鬼の話を、泣きながら……？）'); } }
     ], async function () { await say('okami', '外は、ひどい雨ですこと。……なんでしょうねえ、胸が、ざわざわいたします。'); });
   }, run: async function () { return S.walkabout('一階の台所で、乾いた新聞を受けとる', '真夜中'); } };
-  CH.n2e = { label: '姉さん', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); W.place('mina', 'kaede', 344, -1); G.showTrust(true); G.objective(''); S.lag('1日', 86400); }, run: async function () { G.setTime('真夜中'); await G.wait(400); await say('mina', 'あれ、ユウさん。どうしたの、まじめな顔して。'); await sister(); return 'n2f'; } };
+  CH.n2e = { label: '姉さん', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); W.place('mina', 'kaede', 338, -1); G.showTrust(true); G.objective(''); S.lag('1日', 86400); }, run: async function () { G.setTime('真夜中'); await G.wait(400); await say('mina', 'あれ、ユウさん。どうしたの、まじめな顔して。'); await sister(); return 'n2f'; } };
   CH.n2f = { label: 'もうひとりの僕', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); G.showTrust(false); G.objective(''); S.lag('7日', 604800); }, run: async function () { G.setTime('真夜中'); await flee(); await loopHome(); return null; } };
 
   E.deduceReady = function () { var c = chap(); if (c === 'n2c') return F('washed') && !F('planned'); if (c === 'n2d') return G.hasPaper('p_s53a') && G.hasPaper('p1027') && G.has('d_ticket'); return false; };

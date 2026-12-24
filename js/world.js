@@ -222,7 +222,7 @@
   function zen(x, y, P) { R(x, y - 6, 14, 2, P(4)); R(x + 1, y - 4, 1, 4, P(3)); R(x + 12, y - 4, 1, 4, P(3)); R(x + 2, y - 7, 3, 1, P(10)); R(x + 7, y - 8, 4, 2, P(9)); }
   function scroll(x, y, P) { R(x, y, 8, 22, P(9)); R(x + 1, y + 2, 6, 18, P(10)); R(x - 1, y, 10, 1, P(3)); R(x - 1, y + 22, 10, 1, P(3)); [[3, 6, 2, 1], [2, 7, 1, 3], [5, 7, 1, 3], [3, 10, 2, 1]].forEach(function (q) { R(x + q[0], y + q[1], q[2], q[3], P(3)); }); }
   function futonPile(x, y, P) { for (var i = 0; i < 3; i++) { R(x, y - 4 - i * 4, 20, 4, P(i % 2 ? 9 : 8)); R(x, y - 4 - i * 4, 20, 1, P(10)); } }
-  function tokonoma(x, y, P) { R(x, y - 50, 28, 42, P(4)); R(x, y - 10, 28, 2, P(3)); scroll(x + 10, y - 46, P); }
+  function tokonoma(x, y, P, off) { R(x, y - 50, 28, 42, P(4)); R(x, y - 10, 28, 2, P(3)); scroll(x + 10 + (off || 0), y - 46, P); }
   function frameMirror(m, P) {
     var x0 = m.x0, x1 = m.x1, w = x1 - x0, h = m.bot - m.top;
     R(x0 - 2, m.top - 2, w + 4, h + 4, P(4)); R(x0 - 1, m.top - 1, w + 2, h + 2, P(6));
@@ -294,7 +294,7 @@
       var x = A(r, 34) + 14; R(x, B - 14, 18, 3, P(4)); R(x + 1, B - 17, 4, 3, P(9)); // low table + teacup
     },
     kaede: function (r, P, lit, B) {
-      win(A(r, 8), B - 64, 24, 26, P, lit); win(A(r, 84), B - 64, 24, 26, P, lit); tokonoma(A(r, 54) - 14, B, P);
+      win(A(r, 8), B - 64, 24, 26, P, lit); win(A(r, 84), B - 64, 24, 26, P, lit); tokonoma(A(r, 54) - 14, B, P, 8);
       var x = A(r, 36) - 7; R(x, B - 20, 14, 10, P(3)); R(x + 2, B - 24, 10, 4, P(4)); R(x + 5, B - 26, 4, 2, P(3)); // backpack
       x = A(r, 90); R(x, B - 14, 18, 3, P(4)); R(x + 4, B - 17, 4, 3, P(9));
       x = A(r, 10); R(x - 11, B - 34, 22, 24, P(2)); R(x - 10, B - 33, 20, 22, P(7)); R(x, B - 33, 1, 22, P(3)); R(x - 3, B - 23, 1, 3, P(3)); R(x + 3, B - 23, 1, 3, P(3)); // low closet
@@ -306,7 +306,7 @@
     },
     monooki: function (r, P, lit, B) {
       for (var i = 0; i < 2; i++) R(A(r, 6 + i * 12), B - 22 - (i % 2) * 8, 14, 10 + (i % 2) * 8, P(3 + (i % 2)));
-      var x = A(r, 33) - 6; R(x, B - 30, 12, 18, P(6)); R(x + 1, B - 29, 10, 1, P(8)); // old chest
+      var x = A(r, 33) - 13; R(x, B - 26, 26, 14, P(6)); R(x, B - 26, 26, 4, P(7)); R(x + 1, B - 26, 24, 1, P(9)); R(x, B - 22, 26, 1, P(3)); R(x + 12, B - 23, 3, 4, P(9)); R(x + 3, B - 21, 1, 9, P(4)); R(x + 22, B - 21, 1, 9, P(4)); // the long chest for bedding
       R(A(r, 4), B - 60, 40, 1, P(6)); for (i = 0; i < 6; i++) R(A(r, 4) + 2 + i * 6, B - 59, 4, 8, P(i % 2 ? 7 : 5)); // toys
       x = A(r, 67) - 11; R(x, B - 62, 22, 16, P(10)); R(x + 2, B - 60, 18, 12, P(9)); // a child's drawing
       for (i = 0; i < 2; i++) { R(x + 5 + i * 8, B - 56, 3, 7, P(3)); R(x + 5 + i * 8, B - 58, 3, 2, P(3)); }
@@ -535,7 +535,7 @@
     coat: function (x, y) { R(x - 1, y - 18, 2, 2, GR[9]); R(x - 5, y - 16, 10, 3, GR[8]); R(x - 6, y - 14, 2, 10, GR[6]); R(x + 4, y - 14, 2, 10, GR[6]); R(x - 4, y - 13, 8, 13, GR[7]); R(x, y - 13, 1, 13, GR[4]); },
     rice: function (x, y) { R(x - 3, y - 1, 2, 1, GR[11]); R(x, y - 2, 1, 2, GR[11]); R(x + 2, y - 1, 2, 1, GR[10]); R(x - 1, y, 1, 1, GR[10]); },
     mail: function (x, y) { R(x - 5, y - 10, 11, 9, GR[5]); R(x - 5, y - 10, 11, 1, GR[8]); R(x - 3, y - 8, 7, 1, GR[1]); R(x - 2, y - 14, 5, 7, GR[11]); R(x - 1, y - 12, 3, 1, GR[6]); },
-    letter: function (x, y) { R(x - 5, y - 3, 10, 3, GR[11]); R(x - 3, y - 2, 6, 1, GR[7]); },
+    letter: function (x, y) { R(x - 13, y - 8, 26, 2, GR[8]); R(x - 13, y - 6, 26, 1, GR[3]); R(x - 11, y - 5, 2, 7, GR[5]); R(x + 9, y - 5, 2, 7, GR[5]); R(x - 5, y - 11, 10, 3, GR[11]); R(x - 3, y - 10, 6, 1, GR[7]); }, // on a low writing desk
     wrap: function (x, y) { R(x - 6, y - 3, 12, 3, GR[10]); R(x - 4, y - 2, 3, 1, GR[6]); R(x + 1, y - 2, 3, 1, GR[6]); },
     bolt: function (x, y) { R(x - 10, y, 20, 4, GR[2]); R(x - 9, y + 1, 18, 2, GR[9]); R(x - 5, y - 1, 2, 6, GR[6]); R(x + 4, y - 1, 2, 6, GR[6]); }, // a heavy bar across the front door
     lean: function (x, y) { R(x - 12, y - 50, 24, 50, GR[2]); R(x - 11, y - 49, 22, 48, GR[8]); R(x - 9, y - 47, 18, 44, GR[1]); R(x - 6, y - 40, 1, 5, GR[6]); R(x - 5, y - 44, 1, 5, GR[6]); R(x + 4, y - 20, 1, 6, GR[5]); if (W.state && W.state.leanKid) { R(x - 3, y - 22, 6, 6, GR[6]); R(x - 2, y - 23, 4, 1, GR[6]); R(x - 4, y - 16, 8, 6, GR[6]); R(x - 5, y - 11, 10, 3, GR[6]); R(x + 1, y - 22, 2, 14, GR[5]); R(x - 3, y - 8, 2, 4, GR[4]); R(x + 1, y - 8, 2, 4, GR[4]); } }, // a tall mirror leaning on the post

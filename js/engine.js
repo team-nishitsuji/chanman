@@ -242,13 +242,15 @@
     return Math.round(x);
   }
   // where a tap on the map stops: beside the person in that room, else in the middle
+  var mapFace = null;
   function mapStop(area) {
+    mapFace = null;
     var ar = W.AREAS[area], x = Math.round((ar.x0 + ar.x1) / 2), who = Object.keys(W.actors).map(function (id) { return W.actors[id]; }).filter(function (a) { return a !== W.actors.hero && a.visible && a.area === area; });
     who.sort(function (a, b) { return (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0); });
     if (who[0]) x = who[0].x - 19 >= ar.x0 + 4 ? who[0].x - 19 : who[0].x + 19;
     else { // nobody there: by the first thing not looked at yet
       var s = G.targets().filter(function (t) { return t.kind === 'spot' && t.area === area && t.fresh; }).sort(function (a, b) { return a.x - b.x; })[0];
-      if (s) x = s.x - 9 >= ar.x0 + 4 ? s.x - 9 : s.x + 9;
+      if (s) { x = s.x - 9 >= ar.x0 + 4 ? s.x - 9 : s.x + 9; mapFace = s; }
     }
     x = clearOf(area, x); mapWho = who[0] ? { who: who[0], area: area, x: x } : null;
     return x;
@@ -530,7 +532,7 @@
               var fn = opts.mode === 'pick' ? null : function () {
                 closeModal(null);
                 if (r.locked) { G.goTo('c' + r.f, r.doors[0], { then: function () { G.toast(r.lockMsg || '鍵がかかっている'); } }); return; }
-                var mx = mapStop(r.id), mw = mapWho; if (!G.goTo(r.id, mx, { then: function () { if (mw) W.actors.hero.facing = mw.who.x >= W.actors.hero.x ? 1 : -1; } })) G.toast(blockedMsg(r.id));
+                var mx = mapStop(r.id), mw = mapWho || (mapFace && { who: mapFace }); if (!G.goTo(r.id, mx, { then: function () { if (mw) W.actors.hero.facing = mw.who.x >= W.actors.hero.x ? 1 : -1; } })) G.toast(blockedMsg(r.id));
               };
               mk(r.name, r.fx0, r.fx1, (r.locked ? 'locked ' : '') + (here ? 'here' : '') + (r.lit ? '' : ' dark'), fn, who);
             });
