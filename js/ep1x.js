@@ -138,8 +138,8 @@
   CH.n1k = { label: '薬売りの話', walk: false, setup: function () { S.clear(1); W.place('hero', 'hiroma', 256, 1); G.objective(''); S.lag('1拍', 0.9); }, run: async function () { await tale(); return 'n1d'; } };
 
   // more to look at in the empty room
-  spot({ id: 'e1bag', area: 'hiiragi', x: 424, y: 206, h: 10, w: 16, label: '先生のかばん', when: inCh('n1f'), use: async function () { await m('（革のかばん。替えのテープと、時刻表と、のど飴。……帰りの切符も、入ったままだ）'); await m('（写真が一枚。若いころの先生と、小さなおばあさんが、縁側で笑っている）'); await n('トメさんと。\n「あの子に、あやまりたい」と、また言われる。', { label: '写真の裏' }); await m('（……あの子。テープの最後で、トメさんが、言いかけた子だろうか）'); } });
-  spot({ id: 'e1closet', area: 'hiiragi', x: 446, y: 192, h: 34, w: 16, label: '押し入れ', when: inCh('n1f'), use: async function () { await m('（押し入れを開ける。……ざぶとんと、まくら。人が、かくれられる場所はない）'); await m('（天井の板も、ほこりがつもったまま。だれも、さわっていない）'); } });
+  spot({ id: 'e1bag', art: 'bag', area: 'hiiragi', x: 441, y: 206, h: 10, w: 16, label: '先生のかばん', when: inCh('n1f'), use: async function () { await m('（革のかばん。替えのテープと、時刻表と、のど飴。……帰りの切符も、入ったままだ）'); await m('（写真が一枚。若いころの先生と、小さなおばあさんが、縁側で笑っている）'); await n('トメさんと。\n「あの子に、あやまりたい」と、また言われる。', { label: '写真の裏' }); await m('（……あの子。テープの最後で、トメさんが、言いかけた子だろうか）'); } });
+  spot({ id: 'e1closet', art: 'closet', area: 'hiiragi', x: 458, y: 192, h: 34, w: 16, label: '押し入れ', when: inCh('n1f'), use: async function () { await m('（押し入れを開ける。……ざぶとんと、まくら。人が、かくれられる場所はない）'); await m('（天井の板も、ほこりがつもったまま。だれも、さわっていない）'); } });
   E.more1f = function () {
     var a = A.okami.talk, first = true; A.okami.talk = async function () {
       if (F('om1')) { await a(); return; } if (first && !F('tk_n1fokamia')) { first = false; await a(); return; }

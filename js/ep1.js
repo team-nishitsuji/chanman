@@ -26,7 +26,7 @@
   C('c_bolt', '玄関のかんぬき', '玄関の戸は、【内側から】太いかんぬきがかかったまま。女将さんがかけてから、だれも外していない。');
   C('c_shoes', '下駄箱の革靴', '古川先生の革靴は、下駄箱にそろえて入ったまま。大雨の外へ、はだしで出ていくとは思えない。');
   C('c_window', '釘づけの雨戸', '先生の部屋の窓は、嵐にそなえて、雨戸が【外から釘で】とめてある。');
-  C('t_back', '宗一さんの話', '宗一さんは、夕食のあとずっと台所にいた。台所の【裏口】は、だれも通っていない。');
+  C('t_back', '宗一さんの話', '停電がなおってから、宗一さんは、ずっと台所にいた。台所の【裏口】は、だれも通っていない。');
   C('c_memo', '古川先生のノート', '「チャンマンは、鏡から来て、人の姿をまねる。だが【自分の言葉を持たない】。だれかが先に言った言葉を、借りて話すだけだ」');
   C('c_song', 'わらべうた', '「チャンマン　チャンマン　うしろの子／まねして　ついてこい／【さきに　うごけば　おまえが　かえれ】」');
   C('t_tape', '録音テープ', '先生の部屋に、だれかが来た。先生の声「きみ……その時計……」。そのあと、ガラスの鳴る音。');
@@ -295,16 +295,16 @@
     G.setTime('夜 十時ごろ'); return S.walkabout('自分がだれなのか、わかる物をさがす（名前・仕事・どこから来たか）');
   } };
   CH.n1e = { label: 'おふろ', setup: function () {
-    S.clear(1); MIR.hiiragi.covered = true; MIR.kikyo.covered = true; W.place('hero', 'chouba', 184, 1); if (F('kaeshite')) { S.lag('10秒', 10); ST.echo = !F('echoScene'); }
+    S.clear(1); MIR.hiiragi.covered = true; MIR.kikyo.covered = true; W.place('hero', F('kaeshite') && !F('echoScene') ? 'chubo' : 'chouba', F('kaeshite') && !F('echoScene') ? 488 : 184, 1); if (F('kaeshite')) { S.lag('10秒', 10); ST.echo = !F('echoScene'); }
     S.npc('okami', 'chouba', 196, -1, async function () { await say('okami', F('kaeshite') ? '表階段の電球が、切れてしまいまして。裏の階段を、お使いくださいまし。' : 'お風呂は、廊下の先でございます。どうぞ、ごゆっくり。'); });
-    S.npc('soichi', 'chubo', 466, -1, async function () { await say('soichi', '……俺は、ずっとここだ。朝の仕込みが、終わらねえ。'); }); W.place('furukawa', 'hiiragi', 440, 1); if (!F('kaeshite')) W.place('mina', 'kaede', 340, -1); if (F('shadow')) W.hide('furukawa');
+    S.npc('soichi', 'chubo', 466, -1, async function () { await say('soichi', F('kaeshite') ? '……停電のせいで、朝の仕込みが、終わらねえ。俺は、まだここにいる。' : '……俺は、ずっとここだ。朝の仕込みが、終わらねえ。'); }); W.place('furukawa', 'hiiragi', 440, 1); if (!F('kaeshite')) W.place('mina', 'kaede', 340, -1); if (F('shadow')) W.hide('furukawa');
   }, run: async function () { return S.walkabout(F('shadow') ? '奥の「ひいらぎの間」、古川先生の部屋を見に行く' : F('echoScene') ? '「ききょうの間」へもどる' : F('kaeshite') ? '裏階段で、二階の「ききょうの間」へもどる' : '一階のおふろで、体をあたためる', F('kaeshite') ? '夜 十一時まえ' : '夜 十時半ごろ'); } };
   CH.n1f = { label: '消えた先生', setup: function () {
     S.clear(2); MIR.kikyo.covered = true; W.place('hero', 'hiiragi', 430, 1); G.showTrust(true); S.lag('10秒', 10);
     S.npc('okami', 'hiiragi', 420, 1, S.talk('okami', [
       { id: 'a', first: 1, f: async function () { await say('okami', '玄関は、わたくしがかんぬきをかけました。それから、だれも、外しておりません。'); await say('okami', '先生は、どこから出ていかれたのでしょう……。'); await m('（出ていけそうな所を、ひとつずつ、確かめよう。玄関、裏口、窓。……それと、この部屋）'); } }
     ], async function () { await say('okami', '先生……。まだ、明日のお食事も、うかがっておりませんのに。'); }), true); E.more1f();
-    S.npc('soichi', 'chubo', 466, -1, S.talk('soichi', [{ id: 'a', first: 1, f: async function () { await say('soichi', '風呂にも、便所にも、押し入れにもいねえ。'); await say('soichi', '俺は飯のあと、ずっとここだ。裏口は、だれも通ってない。猫一匹な。'); G.clue('t_back'); ready(); } }], async function () { await say('soichi', '裏口は、だれも通ってねえ。まちがいない。'); }), true);
+    S.npc('soichi', 'chubo', 466, -1, S.talk('soichi', [{ id: 'a', first: 1, f: async function () { await say('soichi', '風呂にも、便所にも、押し入れにもいねえ。'); await say('soichi', '明かりがもどってから、あの音がするまで、俺は、ずっとここにいた。裏口は、だれも通ってない。猫一匹な。'); G.clue('t_back'); ready(); } }], async function () { await say('soichi', '裏口は、だれも通ってねえ。まちがいない。'); }), true);
     S.npc('mina', 'kaede', 340, -1, async function () { await say('hero', '先生を、見ませんでしたか。'); await S.dots(900); await say('mina', '見ませんでしたか。'); await m('（……まただ）'); });
   }, run: async function () { return S.walkabout('先生が、どこから出ていったのかを調べる', '夜 十一時すぎ'); } };
   CH.n1g = { label: 'だれの言葉', setup: function () {
