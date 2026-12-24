@@ -99,7 +99,7 @@
 
   // p: {who, bg, ...}
   S.talk = function (p) {
-    var bg = p.bg || 'room'; (BG[bg] || BG.room)(p.t); var bob = Math.round(Math.sin((p.t || 0) * 1.4) * 0.6), kid = CAST[p.who].kid;
+    var bg = p.bg || 'room'; (BG[bg] || BG.room)(p.t); if (bg === 'dark') glow(98, 44, 58, [255, 176, 96], 0.42); var bob = Math.round(Math.sin((p.t || 0) * 1.4) * 0.6), kid = CAST[p.who].kid;
     if (!p.gone) person(p.x || 98, (kid ? 54 : 46) + bob + (p.dy || 0), withCast(p.who, p));
     if (p.brush && !p.gone) { // brushing his teeth: foam, the brush going to and fro, the hand and sleeve below it
       var bx = 98 + Math.round(Math.sin((p.t || 0) * 11) * 2), my = 46 + bob + 14; rect(94, my - 1, 9, 3, [236, 240, 240]); px(95, my + 2, [220, 228, 230]); px(100, my + 2, [236, 240, 240]);
@@ -133,7 +133,8 @@
     for (y = 58; y < H; y++) for (x = 0; x < W; x++) { var pt = (x - 96) / (y - 20); px(x, y, Math.abs((pt * 6 + 60) % 1) < 0.07 ? [92, 84, 46] : mix([168, 150, 88], [84, 74, 46], clamp((y - 58) / 60 + Math.abs(x - 96) / 220, 0, 1))); }
     var SEAT = { soichi: 26, okami: 60, furukawa: 96, mina: 133, suzu: 168, boy: 151 };
     if (at.indexOf('suzu') >= 0) SEAT = { soichi: 18, okami: 46, furukawa: 75, mina: 104, boy: 134, suzu: 164 };
-    at.forEach(function (id) { small(SEAT[id] + (id === 'mina' && p.late ? 0 : 0), 62 + (lg[id] ? Math.round(Math.sin(t * 16) * 0.8) : 0), id, { laugh: lg[id], down: p.down && p.down[id], eat: p.eat && p.eat[id] }); });
+    if (p.hug) { SEAT.okami = 58; SEAT.suzu = 74; SEAT.mina = 112; SEAT.boy = 142; }
+    at.forEach(function (id) { small(SEAT[id], (p.hug && id === 'suzu' ? 65 : 62) + (lg[id] ? Math.round(Math.sin(t * 16) * 0.8) : 0), id, { laugh: lg[id], down: (p.hug && (id === 'okami' || id === 'suzu')) || (p.down && p.down[id]), eat: p.eat && p.eat[id] }); });
     if (at.indexOf('suzu') >= 0) ['soichi', 'okami', 'furukawa', 'mina', 'boy', 'suzu'].forEach(function (id) { tray(SEAT[id], 72, 0.92, id === 'boy', 0, t); });
     else { [26, 60, 96, 133].forEach(function (sx, i) { if (p.gone && i === 2) return; tray(sx, 72, 1, false, 0, t); }); if (p.gone) tray(96, 72, 1, false, 0, t); tray(168, 72, 1, false, 0, t); tray(180, 90, 1.1, true, 0, t); }
     tray(92, 104, 2.6, false, true, t); // my own
@@ -311,7 +312,7 @@
     for (y = 42; y < H; y++) for (x = 0; x < W; x++) px(x, y, mix([128, 104, 76], [72, 54, 42], clamp((y - 42) / 60 + rnd(x >> 1, y >> 1) * 0.35, 0, 1)));
     for (i = 0; i < 9; i++) { var bx = 8 + i * 21, by = 50 + (i * 7) % 12; line(bx, by, bx + 14, by - 6, [74, 50, 36], 3); line(bx, by - 1, bx + 14, by - 7, [140, 104, 72], 1); }
     if (p.mirror) { rect(128, 34, 40, 34, [122, 78, 42]); rect(131, 37, 34, 28, [160, 188, 198]); line(134, 60, 156, 38, [236, 246, 246], 2); line(142, 62, 162, 42, [210, 228, 232], 1); }
-    var n = p.n || 0; for (i = 0; i < n; i++) { var small = i === 4 || i === 5, cx = 18 + i * 30 + (i > 4 ? 0 : 0), w = small ? 9 : 12, cy = 88; poly([[cx - w, cy - 6], [cx + w, cy - 6], [cx + w + 3, cy + 9], [cx - w - 3, cy + 9]], [232, 230, 222]); line(cx - w, cy - 6, cx + w, cy - 6, [250, 250, 244], 1); line(cx - w + 4, cy - 2, cx - w + 6, cy + 8, [196, 198, 196], 1); if (p.flower) { oval(cx, cy - 1, 3.4, 3, [250, 248, 236]); oval(cx, cy - 1, 1.2, 1, [214, 190, 96]); line(cx, cy + 2, cx + 1, cy + 6, [62, 104, 56], 1); } }
+    var n = p.n || 0; for (i = 0; i < n; i++) { var cx = 18 + i * 30, w = i === 5 ? 7 : i === 4 ? 9 : 12, cy = 88; poly([[cx - w, cy - 6], [cx + w, cy - 6], [cx + w + 3, cy + 9], [cx - w - 3, cy + 9]], [232, 230, 222]); line(cx - w, cy - 6, cx + w, cy - 6, [250, 250, 244], 1); line(cx - w + 4, cy - 2, cx - w + 6, cy + 8, [196, 198, 196], 1); if (p.flower) { oval(cx, cy - 1, 3.4, 3, [250, 248, 236]); oval(cx, cy - 1, 1.2, 1, [214, 190, 96]); line(cx, cy + 2, cx + 1, cy + 6, [62, 104, 56], 1); } }
     vignette(96, 60, 130, 90, 0.55);
   };
   // the stone by the road: flowers. p.n

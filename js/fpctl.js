@@ -194,7 +194,7 @@
       var hint = miss >= 2 && N.hint ? '\n' + N.hint : '', limit = (N.sec || 14) * 1000 * (1 + miss * 0.4) * (G.pace == null ? 1 : Math.max(0.2, G.pace)), done = false, t0 = performance.now(), iv;
       var c = await Promise.race([G.choose(N.options.map(function (o) { return o.text; }), N.text + hint), new Promise(function (r) { iv = setInterval(function () { if (done) return; var k = (performance.now() - t0) / limit; if (document.hidden || paused()) { t0 += 100; return; } bar.firstChild.style.width = Math.max(0, 100 - k * 100) + '%'; if (k >= 1) r(-1); }, 100); })]);
       done = true; clearInterval(iv); bar.firstChild.style.width = '0'; spd = 1;
-      if (c >= 0 && N.options[c].ok) { if (N.options[c].after) { G.show(N.options[c].after); await G.wait(1200); } miss = 0; i++; continue; }
+      if (c >= 0 && N.options[c].ok) { if (N.options[c].after) { G.show(N.options[c].after); await G.wait(Math.max(1300, Math.min(4200, 600 + N.options[c].after.length * 105))); } miss = 0; i++; continue; }
       miss++; G.show(''); keep({ chaser: 0.9, face: 0, kid: spec.kid, stop: 1 }); SND.play('sting'); G.shake(); await G.wait(500); await to('dark', 1, 250);
       await G.m(c < 0 ? (spec.slow || '（迷っているうちに、足音が、すぐうしろに来た）') : N.options[c].bad); await G.m(spec.caught || '（つめたい手が、肩にふれた。……ふりほどいて、また走る）'); FP.o.dark = 0;
     }

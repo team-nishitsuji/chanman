@@ -162,17 +162,17 @@
     var fc = { mina: { bg: 'room' }, soichi: { bg: 'room', brow: 'none' }, furukawa: { bg: 'room' }, suzu: { bg: 'room', mouth: 'smile' }, boy: { bg: 'room' } };
     await S.colour('dinner', { at: ['soichi', 'okami', 'mina'] }, fc, async function () {
       await m('（広間には、膳が七つ、並んでいた。女将さんが、顔を上げる）'); await say('okami', '……まあ。', { stay: 1 }); await say('hero', '女将さん。もうひとつの膳の子を、つれてきました。'); await m('（黄色いかっぱの子が、僕のうしろから、そっと顔を出した）'); FP.show('dinner', { at: ['soichi', 'okami', 'mina', 'boy'] }); await S.dots(1100); await say('mina', '……ユウ？', { face: { eyes: 'wide', mouth: 'open' } }); await say('mina', 'ユウ。ユウだ。ほら、右のまゆ。わたしのうしろで、ころんだときの……！', { face: { tears: 1, mouth: 'smile' } }); await say('boy', 'ねえちゃん、おそい。', { label: 'ユウ', face: { mouth: 'flat' } });
-      SND.play('chime'); await say('suzu', 'もう、いーい？', { face: { eyes: 'smile' } }); await say('okami', '……鈴。', { stay: 1 }); await say('okami', 'みいつけた。……やっと、みつけた。', { stay: 1 }); await m('（女将さんは、鈴ちゃんを抱きしめて、長いこと、はなさなかった）');
+      SND.play('chime'); await say('suzu', 'もう、いーい？', { face: { eyes: 'smile' } }); await say('okami', '……鈴。', { stay: 1 }); await say('okami', 'みいつけた。……やっと、みつけた。', { stay: 1 }); FP.show('dinner', { at: ['soichi', 'okami', 'mina', 'boy', 'suzu'], hug: 1 }); await m('（女将さんは、鈴ちゃんを抱きしめて、長いこと、はなさなかった）');
       table({}); await say('furukawa', 'やあ、間に合いましたな。……ユウくんと、鏡の中で、たっぷり話をしましたよ。'); await say('hero', '先生！'); await say('furukawa', '二十年前、わたしは気づいていながら、この子を助けられなかった。こんどは、ひとりにしたくなかったのです。'); G.person('furukawa', '鏡の中で、ずっとユウのそばにいてくれた');
-      table({ eat: { boy: 1 } }); await say('okami', 'さ、ユウちゃん。お待たせしましたね。ずっと、ご用意してありましたのよ。', { stay: 1 }); await m('（小さな茶わんの膳に、はじめて、座る子がいた）'); await say('boy', '……おいしい。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'smile' } }); await m('（みそ汁を、ひと口飲んだ。……熱い。ちゃんと、熱かった）');
+      table({ eat: { boy: 1 } }); await say('okami', 'さ、ユウちゃん。お待たせしましたね。ずっと、ご用意してありましたのよ。', { stay: 1 }); await m('（小さな茶わんの膳に、はじめて、座る子がいた）'); await say('boy', '……おいしい。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'smile' } }); table({ eat: { boy: 1 } }); await m('（みそ汁を、ひと口飲んだ。……熱い。ちゃんと、熱かった）');
       table({ eat: { boy: 1 }, laugh: { suzu: 1, soichi: 1, furukawa: 1, mina: 1, okami: 1, boy: 1 } }); SND.play('pick'); await m('（みんなが、笑った。ひとりも、遅れずに）'); await G.wait(500);
       SND.play('rumble'); G.shake(); table({ dim: 0.35 }); await G.wait(900); await m('（明かりが、ゆれた。山が、鳴っている）'); await say('soichi', '……来たな。あんたは、行け。まだ、生きてるんだからよ。');
-      await say('hero', 'でも、僕は……。人間ですら、ない。鏡に映ってただけの……。'); await S.dots(1200); await say('mina', 'ばか。', { face: { mouth: 'flat', brow: 'stern' } }); await say('mina', '二十年、毎年、花を持ってきてくれたの、だれ？　切符をさがして、わたしに弟を思い出させてくれたの、だれ？', { face: { brow: 'sad', tears: 1 } }); await say('boy', 'きみも、ユウだよ。ぼくが「いって」って言って、いってくれた、ユウ。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'open' } }); await m('（……何も、言えなかった。涙で、膳が、にじんで見えた）'); await say('boy', 'はんぶんこ、しよ。名前。', { label: 'ユウ', face: { eyes: 'smile', mouth: 'smile' } });
+      await say('hero', 'でも、僕は……。人間ですら、ない。鏡に映ってただけの……。'); await S.dots(1200); await say('mina', 'ばか。', { face: { mouth: 'flat', brow: 'stern' } }); await say('mina', '二十年、毎年、花を持ってきてくれたの、だれ？　切符をさがして、わたしに弟を思い出させてくれたの、だれ？', { face: { brow: 'sad', tears: 1 } }); await say('boy', 'きみも、ユウだよ。ぼくが「いって」って言って、いってくれた、ユウ。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'open' } }); table({ dim: 0.35 }); FP.o.mosaic = 3; await m('（……何も、言えなかった。涙で、膳が、にじんで見えた）'); FP.o.mosaic = 0; await say('boy', 'はんぶんこ、しよ。名前。', { label: 'ユウ', face: { eyes: 'smile', mouth: 'smile' } });
       SND.play('fall'); G.shake(); table({ dim: 0.7 }); await G.wait(600); await say('soichi', '走れ！');
     });
   }
   async function escape() {
-    G.setMode(); FP.o = { hue: 1, lids: 0, mosaic: 0, white: 0, dark: 0 }; FP.show('run', { d: 0, crack: 0.2, fall: 1 }); await m('（みんなの声が聞こえる。……よく聞いて、走れ）');
+    G.place = '1F 廊下'; G.setMode(); FP.o = { hue: 1, lids: 0, mosaic: 0, white: 0, dark: 0 }; FP.show('run', { d: 0, crack: 0.2, fall: 1 }); await m('（みんなの声が聞こえる。……よく聞いて、走れ）');
     await G.chase({ echo: false, caught: '（ミナの手が、引きもどしてくれた。「こっちじゃない！」）', slow: '（天井が、落ちてくる。……立ち止まっている場合じゃない）', nodes: [
       { text: '宗一さん「柱は、俺が持ってる。……下を、くぐれ！」', p: { crack: 0.4, fall: 1, beam: 1 }, options: [{ text: '柱の下を、くぐる ▲', ok: 1, after: '「……うまかったか、山女魚」「はい」「なら、いい」' }, { text: '引き返す ▼', bad: '（うしろの廊下は、もう、土の中だった）' }] },
       { text: '（まっ暗だ。左の奥に、小さな明かり。右は、何も見えない）\n古川先生「こちらです。足もとに、気をつけて」', p: { dim: 0.45, crack: 0.6, fall: 1, lamp: -1 }, options: [{ text: '◀ 明かりのほうへ', ok: 1, after: '「言い伝えの続きは、きみが書いてください」' }, { text: '暗いほうへ ▶', bad: '（つめたい泥に、足がしずんだ）' }] },
@@ -185,13 +185,13 @@
 
   // ------------------------------------------------------------------ the morning, and after
   async function morning() {
-    FP.faces = null; FP.o = { hue: 1, lids: 1, mosaic: 0, white: 0, dark: 0 }; FP.show('dawn', {}); SND.level('wind'); G.place = ''; G.setTime('26日の朝'); await m('（……音が、しない）'); SND.play('bird'); await FP.to('lids', 0, 1800); await m('（雨が、あがっていた。白い空。草のにおい）'); await m('（振り向くと、宿は、なかった）'); await m('（草の生えた斜面と、大きな杉の木と、つぶれた僕の車。……それだけだった）'); await S.dots(1600);
+    FP.faces = null; FP.o = { hue: 1, lids: 1, mosaic: 0, white: 0, dark: 0 }; FP.show('dawn', {}); SND.level('wind'); G.place = 'きりおい峠'; G.setTime('26日の朝'); await m('（……音が、しない）'); SND.play('bird'); await FP.to('lids', 0, 1800); await m('（雨が、あがっていた。朝の空。草のにおい）'); await m('（振り向くと、宿は、なかった）'); await m('（草の生えた斜面と、大きな杉の木と、つぶれた僕の車。……それだけだった）'); await S.dots(1600);
     await m('（どれくらい、立っていたんだろう。……遠くから、サイレンが近づいてきた）'); FP.p.patrol = 0.01; await FP.move('patrol', 1, 2600); await m('（パトカーが、とまった）');
     FP.show('talk', { who: 'police', bg: 'dawn' }); FP.faces = { police: { bg: 'dawn' } }; await say('police', '大丈夫ですか！　……相沢ユウさん、ですね？'); await S.dots(900); await say('hero', '……はい。相沢、ユウです。'); await m('（はんぶんこの、名前だ）'); await say('police', '三日も、どこにいたんですか。さがしましたよ。'); await say('hero', 'この、宿に。'); await say('police', '宿？　……ここには、二十年前から、何もありませんよ。', { face: { brow: 'sad' } }); await m('（肩に、毛布がかけられた。……にぎりしめた手の中に、あの手鏡があった）');
     await say('hero', 'お願いがあります。……ここを、掘ってください。六人、いるんです。'); FP.faces = null; await FP.to('dark', 1, 900);
   }
   async function month() {
-    FP.o = { hue: 1, lids: 0, mosaic: 0, white: 0, dark: 1 }; FP.show('dig', { n: 0 }); G.setTime('11月21日'); G.place = 'きりおい峠'; await FP.to('dark', 0, 900); await m('（ひと月後。土の下から、宿の柱と、瓦と……大きな鏡が出てきた。鏡は、割れていなかった）'); for (var i = 1; i <= 6; i++) { FP.p.n = i; SND.play('tick'); await G.wait(650); } await m('（六人、見つかった。白い布が、六枚、並んだ）'); await m('（いちばん小さな骨は、鏡の前にあったという。……ずっと、動かずに、待っていたんだ）'); FP.p.mirror = 1; FP.p.flower = 1; await m('（ひとりずつに、花をおいた。六本目は、いちばん小さな布の上に）'); await say('hero', 'おまたせ、ユウ。'); await S.dots(1200); await FP.to('dark', 1, 700);
+    FP.o = { hue: 1, lids: 0, mosaic: 0, white: 0, dark: 1 }; FP.show('dig', { n: 0, mirror: 1 }); G.setTime('11月21日'); G.place = 'きりおい峠'; await FP.to('dark', 0, 900); await m('（ひと月後。土の下から、宿の柱と、瓦と……大きな鏡が出てきた。鏡は、割れていなかった）'); for (var i = 1; i <= 6; i++) { FP.p.n = i; SND.play('tick'); await G.wait(650); } await m('（六人、見つかった。白い布が、六枚、並んだ）'); await m('（いちばん小さな骨は、鏡の前にあったという。……ずっと、動かずに、待っていたんだ）'); FP.p.mirror = 1; FP.p.flower = 1; await m('（ひとりずつに、花をおいた。六本目は、いちばん小さな布の上に）'); await say('hero', 'おまたせ、ユウ。'); await S.dots(1200); await FP.to('dark', 1, 700);
     FP.show('stone', { n: 5 }); G.place = '石の前'; await FP.to('dark', 0, 900); await m('（道のそばの、古い石。五人の名前の横に、もうひとつ、新しい名前が、きざまれることになった）'); await m('（……あと、ひとつだけ。先生に、たのまれた宿題がある）'); await m('（「チャンマン」とは、何だったのか）'); await word();
   }
   async function word() {
@@ -204,7 +204,7 @@
     SND.play('chime'); await FP.to('white', 0.25, 500); await FP.to('white', 0, 900); await n('ちゃんと、まんま食べて、生きなさい。'); await S.dots(1800); await m('（ちゃんと、まんま。……ちゃん、まん）'); await m('（【チャンマン】は、鬼の名前じゃなかった）'); await m('（この谷で、残される子に、だれかが、いつも言ってきた。……いちばん最後の、「だいすき」だったんだ）'); FP.p.n = 6; SND.play('bird'); await m('（石の前に、白い菊を、六本）'); await FP.to('dark', 1, 900);
   }
   async function homeward() {
-    FP.show('home', { dist: 0, rice: 1 }); G.place = '帰り道'; G.setTime('昼'); FP.tick = function (dt) { FP.p.dist += dt * 3; }; await FP.to('dark', 0, 900); await m('（叔母さんが持たせてくれた、大きな握り飯。……助手席で、まだ、あたたかい）'); await m('（バックミラーを見る。左のまゆに、傷のある顔）'); await S.dots(900);
+    FP.show('home', { dist: 0, rice: 1 }); G.place = '帰り道'; G.setTime('朝'); FP.tick = function (dt) { FP.p.dist += dt * 3; }; await FP.to('dark', 0, 900); await m('（叔母さんが持たせてくれた、大きな握り飯。……助手席で、まだ、あたたかい）'); await m('（バックミラーを見る。左のまゆに、傷のある顔）'); await S.dots(900);
     var c = await G.choose(['まばたきを、してみる']); void c; FP.blink(); FP.p.blink = 1; await G.wait(170); FP.p.blink = 0; await G.wait(900); await m('（鏡の中の僕も、まばたきをした。……【同時に】）'); await m('（鏡は、もう、遅れない）'); SND.play('chime'); await G.wait(800); await m('（うしろの窓の、ずっと遠く。杉の木の下で、六人が、手をふっていた気がした）'); await say('hero', '……いただきます。'); await S.dots(1400); await FP.to('dark', 1, 1500); FP.tick = null;
     FP.show('black'); FP.o.dark = 0; G.show(''); await G.caption('ちゃんと、まんま食べて、\n生きなさい。', '', 4200); await G.caption('チャンマンの謎\n企画・制作　Team Nishitsuji', '', 3200);
   }
@@ -231,7 +231,7 @@
   CH.n3e = { label: '逃げる', walk: false, setup: function () { CH.n3d.setup(); }, run: async function () { G.setTime('夜 十一時すぎ'); await flight(); await giveBack(); return 'n3f'; } };
   CH.n3f = { label: '最後の夕食', walk: false, setup: function () { S.clear(1); ST.dinner = true; W.place('hero', 'hiroma', 250, 1); G.showTrust(false); G.objective(''); S.lag('なし', 0); W.state.lag = 0; }, run: async function () { G.setTime('夜 十二時まえ'); await supper(); return 'n3g'; } };
   CH.n3g = { label: '山が崩れる', walk: false, setup: function () { CH.n3f.setup(); }, run: async function () { G.setTime('夜 十二時まえ'); await escape(); return 'n3h'; } };
-  CH.n3h = { label: '朝', walk: false, setup: function () { S.clear(0); G.showTrust(false); G.setLag(null); G.objective(''); W.place('hero', 'out', 54, 1); W.fade = 1; }, run: async function () { G.setMode(); $('objective').classList.add('hidden'); await morning(); await month(); await homeward(); FP.hide(); G.place = null; return null; } };
+  CH.n3h = { label: '朝', walk: false, setup: function () { S.clear(0); G.showTrust(false); G.setLag(null); G.objective(''); W.place('hero', 'out', 54, 1); W.fade = 1; }, run: async function () { G.setMode(); $('objective').classList.add('hidden'); await morning(); await month(); await homeward(); FP.hide(); G.place = '　'; G.setTime(''); return null; } };
   function $(id) { return document.getElementById(id); }
 
   E.deduceReady = function () { return chap() === 'n3c' && okD(); };
