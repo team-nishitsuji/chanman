@@ -12,7 +12,7 @@ A pixel-art horror adventure in three nights, set in an old inn where the mirror
 
 https://team-nishitsuji.github.io/chanman/
 
-- 前の夜をクリアすると、次の夜が開きます。1夜は20〜30分ほどです。
+- 前の夜をクリアすると、次の夜が開きます。1夜は40分〜1時間ほどです。
 - スマホでは「ホーム画面に追加」すると、画面いっぱいで遊べます。
 - 記録は、遊んでいる端末の中に残ります。自動の記録のほかに、3つまで残せます。
 - タップでも、画面の矢印でも歩けます。パソコンでは ← → で歩く、↑ ↓ で階段や戸、スペースで調べる、M で見取り図、N でノート。

@@ -34,7 +34,7 @@
   }
   async function play(o) {
     G.hush(); SND.init(); SND.ambient(true); $('title').classList.add('hidden'); FP.tick = null; FP.hide(); G.place = null; W.forceView = null; W.place('hero', 'out', 54, 1); W.follow('hero'); G.hideTip();
-    var res = null, ch; if (o.st) { G.st = o.st; res = o.st.pos; ch = o.st.chapter; G.setLast(o); } else { G.st = fresh(o.ep); ch = EPS[o.ep].first; }
+    var res = null, ch; if (o.st) { G.st = o.st; res = o.st.pos; ch = o.st.chapter; G.setLast(o); } else { G.st = fresh(o.ep); ch = EPS[o.ep].first; var at = location.hash.slice(4); if (G.cleared(o.ep) && EPS[o.ep].chapters[at]) ch = at; }
     G.drawTrust(); G.setTime(G.st.time || ''); if (G.st.lag) G.setLag(G.st.lag[0], G.st.lag[1]); else G.setLag(null); G.showTrust(!!o.st && G.st.mistakes > 0); G.CHARS.hero.name = (o.ep !== 'ep1' || G.st.flags.name) ? '相沢ユウ' : 'ユウ';
     await G.run(o.ep, ch, res);
     // the night is over
