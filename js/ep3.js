@@ -164,7 +164,7 @@
     await S.colour('dinner', { at: ['soichi', 'okami', 'mina'] }, fc, async function () {
       await m('（広間には、膳が七つ、並んでいた。女将さんが、顔を上げる）'); await say('okami', '……まあ。', { stay: 1 }); await say('hero', '女将さん。もうひとつの膳の子を、つれてきました。'); await m('（黄色いかっぱの子が、僕のうしろから、そっと顔を出した）'); FP.show('dinner', { at: ['soichi', 'okami', 'mina', 'boy'] }); await S.dots(1100); await say('mina', '……ユウ？', { face: { eyes: 'wide', mouth: 'open' } }); await say('mina', 'ユウ。ユウだ。ほら、右のまゆ。わたしのうしろで、ころんだときの……！', { face: { tears: 1, mouth: 'smile' } }); await say('boy', 'ねえちゃん、おそい。', { label: 'ユウ', face: { mouth: 'flat' } });
       SND.play('chime'); await say('suzu', 'もう、いーい？', { face: { eyes: 'smile' } }); await say('okami', '……鈴。', { stay: 1 }); await say('okami', 'みいつけた。……やっと、みつけた。', { stay: 1 }); FP.show('dinner', { at: ['soichi', 'okami', 'mina', 'boy', 'suzu'], hug: 1 }); await m('（女将さんは、鈴ちゃんを抱きしめて、長いこと、はなさなかった）');
-      table({}); await say('furukawa', 'やあ、間に合いましたな。……ユウくんと、鏡の中で、たっぷり話をしましたよ。'); await say('hero', '先生！'); await say('furukawa', '二十年前、わたしは気づいていながら、この子を助けられなかった。こんどは、ひとりにしたくなかったのです。'); G.person('furukawa', '鏡の中で、ずっとユウのそばにいてくれた');
+      table({}); await say('hero', '先生！'); await say('furukawa', 'やあ。……約束どおり、迎えに来てくれましたな。おかげで、また、自分の言葉で話せます。'); await say('furukawa', '二十年前、わたしは気づいていながら、この子を助けられなかった。こんどは、ひとりにしたくなかったのです。'); G.person('furukawa', '鏡の中で、ずっとユウのそばにいてくれた');
       table({ eat: { boy: 1 } }); await say('okami', 'さ、ユウちゃん。お待たせしましたね。ずっと、ご用意してありましたのよ。', { stay: 1 }); await m('（小さな茶わんの膳に、はじめて、座る子がいた）'); await say('boy', '……おいしい。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'smile' } }); table({ eat: { boy: 1 } }); await m('（みそ汁を、ひと口飲んだ。……熱い。ちゃんと、熱かった）');
       table({ eat: { boy: 1 }, laugh: { suzu: 1, soichi: 1, furukawa: 1, mina: 1, okami: 1, boy: 1 } }); SND.play('pick'); await m('（みんなが、笑った。ひとりも、遅れずに）'); await G.wait(500);
       await E.farewell(table); SND.play('rumble'); G.shake(); table({ dim: 0.35 }); await G.wait(900); await m('（明かりが、ゆれた。山が、鳴っている）'); await say('soichi', '……来たな。あんたは、行け。まだ、生きてるんだからよ。');
@@ -215,7 +215,7 @@
   E.hooks.enter = function (area) { E.enterR(area); };
   E.hooks.blocked = function (area) { var ar = W.AREAS[area]; if (ar && ar.f === 2) return '三階への階段には、つなが張ってある'; if (area === 'out') return '戸が、開かない。外から、重いものが押しているみたいだ'; return 'いまは、行けない'; };
   function mina3() { return S.talk('mina', [
-    { id: 'a', first: 1, f: async function () { await say('mina', 'ユウさん。……ゆうべ、わたし、何か言いかけたよね。'); await say('hero', '弟の傷は……右、って。'); await say('mina', 'うん。右のまゆ。まちがえっこないよ。わたしのうしろで、ころんだんだもん。毎日、薬をぬったの、わたしだし。'); await say('mina', '……ユウさんの傷は、左だね。へんなの。鏡みたい。'); SND.play('heart'); G.clue('e_scar'); ready(); }, when: function () { return chap() === 'n3c'; } },
+    { id: 'a', first: 1, f: async function () { await say('hero', 'ミナさん。……夢の話を、聞いてもいいかな。大きくなった弟の、傷のこと。'); await say('mina', 'あ、それ！　夢の中で、何か、へんだなって思ったの。弟の傷は、右なのに、って。'); await say('mina', 'うん。右のまゆ。まちがえっこないよ。わたしのうしろで、ころんだんだもん。毎日、薬をぬったの、わたしだし。'); await say('mina', '……ユウさんの傷は、左だね。へんなの。鏡みたい。'); SND.play('heart'); G.clue('e_scar'); ready(); }, when: function () { return chap() === 'n3c'; } },
     { id: 'b', q: '弟のこと', when: function () { return chap() === 'n3c'; }, f: async function () { await say('mina', '右手でね、わたしの左手を、ぎゅーってにぎるの。いたいくらい。'); await say('mina', '好きなものは、おにぎり。……ふふ。おなかすくと、すぐ泣くんだよ。'); } }
   ], async function () { await say('mina', 'ねえ。……もし、弟に会えたら、おそくなってごめんねって、言わなきゃ。'); }); }
   function okami3() { return S.talk('okami', [
@@ -246,7 +246,7 @@
   };
   E.hint = function () {
     var c = chap(); if (c === 'n3a') return '宗一さんは、台所で待っている。'; if (c === 'n3r') return F('rprof') ? '三階の「鏡の間」の戸から、もどれそうだ。' : '先生の部屋は、二階の「ひいらぎの間」。姿見を見てみよう。右と左が、逆なのを忘れずに。'; if (c === 'n3b') return G.has('e_rice') ? '米つぶは、裏階段から、三階へ続いているようだ。' : '食いしんぼうの鈴ちゃん。台所の握り飯を見てみよう。';
-    if (c === 'n3c') { if (!G.has('e_scar')) return '「かえでの間」のミナが、ゆうべ言いかけたことを覚えている。'; if (!G.hasPaper('p1122')) return '玄関の新聞受けに、何か届いたようだ。'; if (!G.hasPaper('p_aunt2')) return '「ききょうの間」の机で、手紙を乾かしていた。'; if (!G.hasPaper('p_s53b')) return '台所の、握り飯の包み紙も見てみよう。'; if (!G.hasPaper('p_s9')) return '三階の仏間。仏壇の引き出し。'; if (!G.hasPaper('p_ato')) return '三階の仏間。額の写真のうしろに、何かはさまっている。'; if (!G.has('e_lips')) return '裏庭の、蔵の奥。なわで巻かれた、古い鏡。'; if (!G.has('e_boots')) return '玄関の下駄箱。いちばん下の段に、だれかの長ぐつがある。'; if (!okD()) return '宿帳か、三階の仏間の柱。あの子の名前のあとが、残っていないだろうか。'; return '新聞を、くらべてみよう。「推理する」。'; } return null;
+    if (c === 'n3c') { if (!G.has('e_scar')) return '「かえでの間」のミナに、弟の傷のことを聞いてみよう。'; if (!G.hasPaper('p1122')) return '玄関の新聞受けに、何か届いたようだ。'; if (!G.hasPaper('p_aunt2')) return '「ききょうの間」の机で、手紙を乾かしていた。'; if (!G.hasPaper('p_s53b')) return '台所の、握り飯の包み紙も見てみよう。'; if (!G.hasPaper('p_s9')) return '三階の仏間。仏壇の引き出し。'; if (!G.hasPaper('p_ato')) return '三階の仏間。額の写真のうしろに、何かはさまっている。'; if (!G.has('e_lips')) return '裏庭の、蔵の奥。なわで巻かれた、古い鏡。'; if (!G.has('e_boots')) return '玄関の下駄箱。いちばん下の段に、だれかの長ぐつがある。'; if (!okD()) return '宿帳か、三階の仏間の柱。あの子の名前のあとが、残っていないだろうか。'; return '新聞を、くらべてみよう。「推理する」。'; } return null;
   };
   E.must = { clues: [], papers: [] };
   E.start = function (st) { S.from(st, 'ep2', { clues: EPS.ep1.must.clues.concat(EPS.ep2.must.clues), papers: EPS.ep1.must.papers.concat(EPS.ep2.must.papers) }); return st; };

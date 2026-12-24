@@ -25,7 +25,8 @@
     await m('（……男性。行方の、わからない。僕の、ことか？）'); if (A.soichi.visible && A.soichi.area === 'chubo') { await say('soichi', 'そいつは、こわれてる。電池も入ってねえのに、夜になると、ひとりでしゃべる。'); await say('soichi', '昔の話をしたり、先の話をしたりな。……まともに聞くと、飯がまずくなる。'); }
   } });
   spot({ id: 'e2well', area: 'ura', x: 550, y: 276, h: 14, w: 26, label: '井戸', use: async function () { await m('（ふたをずらして、のぞく。……水が、ゆうべより高い。茶色くにごって、すぐそこまで来ている）'); await m('（顔は、もう映らなかった）'); } });
-  spot({ id: 'e2hokora', area: 'ura', x: 576, y: 280, h: 22, w: 16, label: '石のほこら', use: async function () { await m('（石の子どもの前に、握り飯が、ひとつ。……だれかが、おそなえしたらしい）'); await m('（雨にぬれているのに、少しも、くずれていない）'); } });
+  spot({ id: 'e2cline', art: 'crayon', area: 'c0', x: 330, y: 282, h: 4, w: 12, label: '黄色い線', when: function () { return chap() === 'n2d' && !!F('cline'); }, use: async function () { await m('（黄色いクレヨンの線。……子どもの手の高さで、ずっと、続いている）'); } });
+  spot({ id: 'e2hokora', area: 'ura', x: 576, y: 280, h: 22, w: 16, label: '石のほこら', use: async function () { await m('（石の子どもの足もとに、米つぶが、少し。……だれかが、握り飯を、おそなえしたらしい）'); await m('（いまは、もう、ない。……雨の夜に、だれが、食べたんだろう）'); } });
 
   // ------------------------------------------------------------------ the telephone
   async function call() {
@@ -55,7 +56,7 @@
   // ------------------------------------------------------------------ the storehouse and its shelf
   spot({ id: 'e2kdoor', area: 'ura', x: 600, y: 286, h: 34, w: 18, label: '蔵の戸', when: function () { return ROOM.kura.locked; }, use: async function () { await m(F('kurakey') ? '（鍵を回す。重い戸が、ゆっくり動いた）' : '（大きな錠前が下がっている。……宗一さんが、鍵を持っているはずだ）'); } });
   spot({ id: 'e2shelf', area: 'kura', x: 656, y: 262, h: 40, w: 30, stand: 14, label: '忘れ物の棚', use: async function () { if (chap() === 'n2k' && !G.has('d_tape2')) await shelf(); else await m('（忘れ物の棚。持ち主を忘れられた物が、ならんでいる。……どれも、ていねいに、ほこりをはらってある）'); } });
-  spot({ id: 'e2trunks', area: 'kura', x: 680, y: 288, h: 20, w: 20, label: '古い看板', use: async function () { await m('（古い看板が、三枚、重ねて立てかけてある。どれも「かさね屋」。……どれも、まん中から折れて、泥のあとがついていた）'); } });
+  spot({ id: 'e2trunks', area: 'kura', x: 680, y: 288, h: 20, w: 20, label: '大きな木箱', use: async function () { await m('（大きな木箱を、開けてみる。古い看板が、三枚。どれも「かさね屋」。……どれも、まん中から折れて、泥のあとがついていた）'); } });
   spot({ id: 'e2oldm', area: 'kura', x: 704, y: 272, h: 44, w: 20, label: '布のかかった物', use: async function () { await m('（すみに、人の背より高い物が立っている。布の上から、なわで、ぐるぐる巻きにしてある）'); await m('（……鏡だ。さわらなくても、わかる。布の向こうから、つめたい風が、もれている）'); } });
   async function shelf() {
     var g = { glasses: G.has('d_glasses') ? 1 : 0, tapebox: F('sh_tape') ? 1 : 0, crayon: 0, book: F('sh_book') ? 1 : 0 }, p = { gone: g, torch: [96, 60] };
@@ -115,7 +116,7 @@
   E.bathAgain = async function () {
     SND.level('in'); G.setTime('夜 十時半ごろ'); await m('（だれもいない浴場。湯気だけが、ゆうべと同じように、流れている）'); await m('（黄色いボタンを、鏡の前に置いた。……返してほしい物は、これなんじゃないか。そう思ったから）'); await m('（待つ。……鏡の中の湯気が、ゆらりと動いた）'); SND.play('mirror');
     S.cu('fog', { n: 0 }); await m('（ゆうべの、鏡だ。白く、くもっている。……線が、一本。また、一本）'); for (var i = 1; i <= 4; i++) { S.cu('fog', { n: i }); SND.play('floor'); await G.wait(520); } await m('（「かえして」。……ここまでは、ゆうべ、僕も見た）'); S.cu('fog', { n: 4, wiped: true, kid: true }); SND.play('heart'); await m('（ゆうべの僕が、くもりをぬぐう。うしろに、かっぱの子。……ゆうべの僕は、おどろいて振り返り、あわてて、出ていった）');
-    await m('（だれもいなくなった浴場に、あの子だけが、残っている）'); await S.dots(1600); await m('（……まだ、いる。小さな指が、もう一度、ガラスにのびた）'); S.cu('fog', { n: 0, list: ['な', 'ま', 'え'] }); await G.wait(700); for (i = 1; i <= 3; i++) { S.cu('fog', { n: i, list: ['な', 'ま', 'え'] }); SND.play('floor'); await G.wait(900); } await S.dots(900);
+    S.cu('fog', { n: 4, wiped: true, kid: true, alone: true }); await m('（だれもいなくなった浴場に、あの子だけが、残っている）'); await S.dots(1600); await m('（……まだ、いる。小さな指が、もう一度、ガラスにのびた）'); S.cu('fog', { n: 0, list: ['な', 'ま', 'え'] }); await G.wait(700); for (i = 1; i <= 3; i++) { S.cu('fog', { n: i, list: ['な', 'ま', 'え'] }); SND.play('floor'); await G.wait(900); } await S.dots(900);
     await m('（「な」「ま」「え」）'); SND.play('heart'); await m('（……続きが、あったんだ。僕が逃げだしたあと、あの子は、ひとりで、続きを書いていた）'); await m('（「かえして」。「なまえ」。……返してほしいのは、【名前】？）'); G.cuHide(); G.clue('d_name');
     var c = await G.choose(['消えた先生の、名前のことだろうか', '宿帳の、白い行のことだろうか']); await m(c === 0 ? '（みんなに忘れられた、先生の名前。……でも、これを書いたのは、先生が消える前だ）' : '（宿帳には、白い行が、ふたつある。……名前を、なくした人が、まだいるのか）');
     await m('（足もとを見て、息をのんだ。……置いたはずのボタンが、ない）'); await m('（かわりに、ぬれた小さな足あとが、鏡の前まで続いて。……そこで、消えていた）'); F('bath2', true); G.setTime('夜 十一時まえ'); G.objective('「ひいらぎの間」の姿見を見る');
@@ -135,13 +136,13 @@
   };
   // the professor knew that somebody would stand here one day later
   E.pages = async function () {
-    await m('（立ちあがった先生が、ふいに、こちらを向いた。……目が、合った）'); SND.play('heart'); await m('（ちがう。先生には、だれもいない部屋の、鏡が見えているだけだ。……でも、先生は、鏡に向かって、手帳を広げた）'); await m('（ゆっくり、よく見えるように。……まるで、「いつか、だれかが、ここで見る」と、知っているみたいに）'); await m('（鏡の中だから、字が、右と左、逆に並んでいる。……読むんだ。先生が、残してくれた言葉だ）');
+    FP.p.hand = 0; FP.move('low', 0, 700); await m('（立ちあがった先生が、ふいに、こちらを向いた。……目が、合った）'); SND.play('heart'); await m('（ちがう。先生には、だれもいない部屋の、鏡が見えているだけだ。……でも、先生は、鏡に向かって、手帳を広げた）'); FP.p.book = 1; SND.play('page'); await m('（ゆっくり、よく見えるように。……まるで、「いつか、だれかが、ここで見る」と、知っているみたいに）'); await m('（鏡の中だから、字が、右と左、逆に並んでいる。……読むんだ。先生が、残してくれた言葉だ）');
     await G.phase(async function () {
-      await G.ask({ kind: 'choice', q: '一枚め。\n【いなゃじにお】', options: ['おにいちゃん', 'おにじゃない', 'おにはいない'], answer: 1, hint: '右のはしから、左へ、一文字ずつ読んでみよう。', wrongFor: { 0: '（字の数が、合わない。右から、一文字ずつだ）', 2: '（「は」の字は、どこにもない）' } }); await m('（……鬼じゃ、ない）');
-      await G.ask({ kind: 'choice', q: '二枚め。\n【るいてっまてっま】', options: ['まってまっている', 'まだまっている', 'だまってみている'], answer: 0, hint: '最初は「ま」「っ」「て」。', wrongFor: { 1: '（「だ」の字は、ない）', 2: '（「み」の字は、ない）' } }); await m('（待って、待っている。……あの子は、ずっと、だれかを待っているのか）');
+      await G.ask({ kind: 'choice', q: '一枚め。\n【いなゃじにお】', options: ['おにいちゃん', 'おにじゃない', 'おにはいない'], answer: 1, hint: '右のはしから、左へ、一文字ずつ読んでみよう。', wrongFor: { 0: '（字の数が、合わない。右から、一文字ずつだ）', 2: '（「は」の字は、どこにもない）' } }); await m('（……鬼じゃ、ない）'); FP.p.book = 2; SND.play('page');
+      await G.ask({ kind: 'choice', q: '二枚め。\n【るいてっまてっま】', options: ['まってまっている', 'まだまっている', 'だまってみている'], answer: 0, hint: '最初は「ま」「っ」「て」。', wrongFor: { 1: '（「だ」の字は、ない）', 2: '（「み」の字は、ない）' } }); await m('（待って、待っている。……あの子は、ずっと、だれかを待っているのか）'); FP.p.book = 3; SND.play('page');
       await G.ask({ kind: 'choice', q: '三枚め。\n【れくでんよをえまな】', options: ['なまえをかえてくれ', 'なまえをとんでくれ', 'なまえをよんでくれ'], answer: 2, hint: '「を」の次の字は？', wrongFor: { 0: '（「か」の字は、ない）', 1: '（「と」の字は、ない）' } });
     });
-    await m('（名前を、呼んでくれ。……先生は、手帳をとじて、うなずいた。たのみましたよ、と言うように）'); G.clue('d_pages');
+    await m('（名前を、呼んでくれ。……先生は、手帳をとじて、うなずいた。たのみましたよ、と言うように）'); FP.p.book = 0; G.clue('d_pages'); FP.move('low', 1, 700); FP.p.hand = 1; await m('（それから、もう一度しゃがんで、小さな手のほうへ、向きなおった）');
   };
   // the river stops. Soichi has been listening for it all his life
   CH.n2h = { label: '沢の音', walk: false, setup: function () { S.clear(2); MIR.kikyo.covered = true; ROOM.ura.locked = false; W.place('hero', 'ura', 540, 1); W.place('soichi', 'ura', 558, -1); G.showTrust(false); G.objective(''); S.lag('1日', 86400); }, run: async function () {
@@ -175,8 +176,8 @@
   // one picture of everybody. She has an empty frame waiting for it
   E.photo = async function (table) {
     table({}); await say('mina', 'そうだ、写真！　撮ったら、すぐ出てくるカメラ、持ってきたんだ。みんな、並んで、並んで！'); await say('okami', 'まあ、うれしい。壁の写真立てが、空いたままでしたの。', { stay: 1 }); await say('soichi', '俺は、いい。……おい、引っぱるな。'); await m('（女将さん、宗一さん、ミナ。僕は、いちばんはしに立った。カメラは、柱の棚の上。……じいっと、音がして）'); FP.o.white = 1; SND.play('tick'); await FP.to('white', 0, 700); SND.play('page');
-    FP.show('photo', { dev: 0 }); await m('（ぺろりと出てきた、まっ白な写真。……少しずつ、色が、うかんでくる）'); await FP.move('dev', 0.55, 2600); await say('mina', 'あ、出てきた出てきた。女将さん、美人！　宗一さん、こわい顔ー。'); await FP.move('dev', 1, 1800); await say('mina', '……あれ？　ユウさん、動いたでしょ。写ってないよ。'); SND.play('heart'); await m('（僕の立っていた所だけ、だれもいない）'); await m('（……鏡だけじゃ、ないんだ。写真も、僕に、追いついていない）');
-    await FP.move('ghost', 0.75, 2400); await S.dots(900); await m('（そして。ミナの手の先に、もうひとつ、色がうかんできた。黄色い、小さな……）'); await say('mina', 'なんだろ、これ。光のしみ？'); await say('okami', '……まあ。ちゃんと、写っていらっしゃる。', { stay: 1, face: null }); await say('hero', 'だれが、ですか。'); await S.dots(1100); await say('okami', '……どなたでしょう。いま、わたくし、何と申しました？'); table({}); await m('（女将さんは、写真を、だいじそうに、たもとへしまった）');
+    FP.show('photo', { dev: 0 }); await m('（ぺろりと出てきた、まっ白な写真。……少しずつ、色が、うかんでくる）'); await FP.move('dev', 0.55, 2600); await say('mina', 'あ、出てきた出てきた。女将さん、美人！　宗一さん、こわい顔ー。', { stay: 1 }); await FP.move('dev', 1, 1800); await say('mina', '……あれ？　ユウさん、動いたでしょ。写ってないよ。', { stay: 1 }); SND.play('heart'); await m('（僕の立っていた所だけ、だれもいない）'); await m('（……鏡だけじゃ、ないんだ。写真も、僕に、追いついていない）');
+    await FP.move('ghost', 0.75, 2400); await S.dots(900); await m('（そして。ミナの手の先に、もうひとつ、色がうかんできた。黄色い、小さな……）'); await say('mina', 'なんだろ、これ。光のしみ？', { stay: 1 }); await say('okami', '……まあ。ちゃんと、写っていらっしゃる。', { stay: 1 }); await say('hero', 'だれが、ですか。'); await S.dots(1100); await say('okami', '……どなたでしょう。いま、わたくし、何と申しました？'); table({}); await m('（女将さんは、写真を、だいじそうに、たもとへしまった）');
   };
   C('d_pages', '先生の手帳', '一日前の先生が、鏡に向かって見せてくれた。「おにじゃない」「まって、まっている」「【なまえを　よんでくれ】」。');
 
@@ -187,7 +188,7 @@
   // a sound in the corridor on the way down
   E.patter = async function () {
     A.hero.path = []; SND.play('chime'); await G.wait(500); await m('（ちりん）'); await m('（……廊下のはしを、小さな影が、横切った気がした）'); var c = await G.choose(['追いかける', '「鈴ちゃん？」と、呼ぶ']); if (c === 0) { SND.play('step'); await S.dots(1000); await m('（角を曲がる。……だれもいない。暗い廊下に、鈴の音だけが、ゆれて、残っている）'); } else { await say('hero', '鈴ちゃん？'); await S.dots(1200); await say(null, 'くすくす……。', { label: '？' }); }
-    await m('（床に、黄色いクレヨンの線が、一本。壁にそって、子どもの手の高さで、ずっと、奥まで続いている）'); await m('（指でさわると、まだ、つやつやと新しい。……線は、三階への階段の前で、ぷつりと切れていた）');
+    F('cline', true); await m('（壁に、黄色いクレヨンの線が、一本。子どもの手の高さで、ずっと、奥まで続いている）'); await m('（指でさわると、まだ、つやつやと新しい。……線は、上への階段の前で、ぷつりと切れていた）');
   };
 
   // ------------------------------------------------------------------ the same bend in the road

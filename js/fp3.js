@@ -27,12 +27,15 @@
     if (p.me) { var mx = 96 + (p.shift || 0), my = 58; oval(mx, my, 13, 14, mix([24, 34, 48], [30, 28, 34], p.me)); oval(mx, my + 1, 9.4, 10.6, mix([24, 34, 48], [132, 116, 104], p.me)); oval(mx - 3.6, my, 1.3, 1.6, [18, 16, 22]); oval(mx + 3.6, my, 1.3, 1.6, [18, 16, 22]); line(mx - 2, my + 6, mx + 2, my + 6, [70, 50, 50], 1); }
     if (p.kid) { var kx = 124, ky = 66; oval(kx, ky, 9, 9.6, null, function (nx) { return mix([24, 34, 48], nx < 0.1 ? YEL[2] : YEL[1], p.kid); }); oval(kx, ky + 1, 6, 6.6, mix([24, 34, 48], [120, 104, 92], p.kid)); px(kx - 2, ky, [16, 14, 20]); px(kx + 2, ky, [16, 14, 20]); }
     if (p.rope !== 0) { line(96, 0, 96, 40, [150, 122, 84], 2); }
+    if (p.bucket) { oval(96, 62, 46, 38, [58, 40, 30]); oval(96, 62, 43, 35, [132, 94, 60]); oval(96, 63, 38, 30, [84, 58, 42]); oval(96, 64, 36, 28, null, function (nx, ny, x2, y2) { return mix([52, 78, 92], [24, 38, 52], clamp(Math.hypot(nx, ny) + Math.sin(Math.hypot(nx, ny) * 16 - t * 3) * 0.06, 0, 1)); }); oval(103, 70, 6.4, 5, [96, 66, 22]); oval(103, 69, 6, 4.6, YEL[2]); oval(103, 69, 4, 2.8, YEL[3]); [[-1.4, -0.8], [1.4, -0.8], [-1.4, 1], [1.4, 1]].forEach(function (q) { px(103 + q[0], 69 + q[1], [96, 62, 20]); }); line(50, 30, 96, 6, [70, 66, 62], 2); line(142, 30, 96, 6, [70, 66, 62], 2); line(96, 0, 96, 8, [150, 122, 84], 2); }
     for (i = 0; i < 26; i++) { var q = (t * 0.9 + rnd(i, 3)) % 1; if (q < 0.5) px(60 + rnd(i, 1) * 72, 34 + rnd(i, 2) * 48, [110, 130, 146], 0.5); } vignette(96, 58, 100, 74, 0.35);
   };
 
   // ------------------------------------------------------------------ a candle in my hand. p: {d, stop, at: shot behind ('run' by default), light}
-  function candle(t, k) { var f = Math.sin(t * 11) * 0.6 + Math.sin(t * 7.3) * 0.5; poly([[128, 112], [134, 92], [152, 90], [162, 112]], null, 1, function (x) { return x < 144 ? SKIN[2] : SKIN[1]; }); rect(138, 74, 7, 22, [236, 228, 200]); rect(143, 74, 2, 22, [190, 176, 144]); oval(141, 74, 4, 1.4, [250, 244, 214]); oval(141.5 + f * 0.6, 67, 2.4, 6, [245, 170, 60]); oval(141.5 + f * 0.5, 68, 1.2, 3.4, [255, 246, 200]); glow(141, 66, 70 * (k || 1), [255, 176, 80], 0.6); for (var i = 0; i < 4; i++) rect(132 + i * 0.4, 94 + i * 4, 10, 3, SKIN[3]); }
-  S.candle = function (p) { S.run({ t: p.t, d: p.d || 0, sway: p.sway, bob: p.bob, dim: p.dim == null ? 0.34 : p.dim, doorL: p.doorL, doorR: p.doorR, ahead: p.ahead, chaser: p.chaser, kid: p.kid, face: p.face, stand: 1 }); if (!p.out) candle(p.t || 0, p.light); };
+  function candle(t, k, bend) { var f = Math.sin(t * 11) * 0.7 + Math.sin(t * 7.3) * 0.6, i; poly([[128, 112], [134, 92], [152, 90], [162, 112]], null, 1, function (x) { return x < 144 ? SKIN[2] : SKIN[1]; }); rect(138, 74, 7, 22, [236, 228, 200]); rect(143, 74, 2, 22, [190, 176, 144]); oval(141, 74, 4, 1.4, [250, 244, 214]); rect(141, 71, 1, 3, [60, 44, 36]);
+    for (i = 0; i < (bend ? 7 : 9); i++) { var q = i / 8, w = Math.sin(Math.min(1, q * 1.25 + 0.18) * 3.1) * 3.4 + 0.5, fx = 141.5 + (bend ? -q * q * 6 - q * 13 : f * q), fy = 71 - (bend ? q * 6 : q * 14); oval(fx, fy, w, bend ? w * 0.8 : 2, [245, 160, 52]); } for (i = 0; i < 5; i++) { q = i / 8; oval(141.5 + (bend ? -q * q * 6 - q * 13 : f * q), 70 - (bend ? q * 6 : q * 14), 1.5, 1.5, [255, 246, 200]); }
+    glow(141, 66, 70 * (k || 1), [255, 176, 80], 0.6); for (i = 0; i < 4; i++) rect(132 + i * 0.4, 94 + i * 4, 10, 3, SKIN[3]); }
+  S.candle = function (p) { S.run({ t: p.t, d: p.d || 0, sway: p.sway, bob: p.bob, dim: p.dim == null ? 0.34 : p.dim, doorL: p.doorL, doorR: p.doorR, ahead: p.ahead, chaser: p.chaser, kid: p.kid, face: p.face, stand: 1, off: 1 }); if (!p.out) candle(p.t || 0, p.light, p.bend); };
   // everybody in the entrance hall in the dark, called one by one. p: {at: [ids], lit: id | 'glass', none}
   S.heads = function (p) {
     var t = p.t || 0, x, y; b.clear([9, 8, 13]); for (y = 0; y < H; y++) for (x = 0; x < W; x++) px(x, y, mix([30, 22, 26], [8, 7, 12], clamp(Math.hypot((x - 96) / 100, (y - 60) / 60), 0, 1))); K.shoji(138, 10, 3, 4, 16, 15, 0.12);
@@ -87,7 +90,9 @@
     var t = p.t || 0, x, y, i; BG.dark(t); rect(40, 0, 112, H, [70, 48, 36]); rect(44, 0, 104, H, [112, 76, 48]); rect(50, 0, 92, H, [30, 20, 20]);
     for (y = 0; y < H; y++) for (x = 53; x < 139; x++) px(x, y, mix([92, 80, 62], [26, 22, 24], clamp(Math.hypot((x - 96) / 52, (y - 50) / 70), 0, 1)));
     if (p.era === 9) { rect(60, 14, 30, 36, [40, 34, 34]); rect(62, 16, 26, 32, [120, 116, 104]); for (i = 0; i < 12; i++) { var q = (t * 1.7 + rnd(i, 3)) % 1; line(63 + rnd(i, 1) * 24, 17 + q * 26, 62 + rnd(i, 1) * 24, 21 + q * 26, [70, 70, 70], 1); } var lean = (p.push || 0) * 12; K.folkFig(108 - lean, 104, 1.12, { top: [[70, 58, 60], [100, 84, 82], [126, 108, 100]], low: [[52, 44, 48], [72, 62, 64]], skirt: 1, hair: [30, 26, 28], bun: 1, arms: p.push ? -1 : 0 }); if (!p.gone) K.folkFig(80 - (p.push || 0) * 10, 104 - (p.push || 0) * 26, 0.74, { top: [[60, 72, 76], [84, 98, 98], [110, 122, 118]], low: [[44, 48, 54], [60, 64, 70]], hair: [30, 26, 28] }); if (p.talk && Math.floor(t * 8) % 2) oval(108 - lean, 104 - 51 * 1.12, 2, 1.8, [84, 24, 28]); }
-    if (p.era === 35) { rect(62, 10, 68, 70, [56, 44, 38]); rect(66, 14, 60, 62, [78, 70, 60]); K.folkFig(96, 106, 0.86, { top: [[78, 62, 50], [112, 92, 70], [140, 118, 90]], low: [[56, 46, 42], [76, 64, 56]], hair: [28, 24, 26], t: t, arms: p.wave ? 'wave' : 0 }); if (p.back) { oval(96, 106 - 57 * 0.86, 7.6 * 0.86, 8.4 * 0.86, [28, 24, 26]); } }
+    if (p.era === 35) { rect(62, 10, 68, 70, [56, 44, 38]); rect(66, 14, 60, 62, [78, 70, 60]); }
+    if (p.era === 35 && p.tome) K.folkFig(114, 106, 1.02, { top: [[66, 48, 62], [98, 72, 88], [128, 98, 108]], low: [[50, 40, 52], [70, 56, 68]], skirt: 1, hair: [26, 22, 24], bun: 1, arms: -1 });
+    if (p.era === 35 && p.child !== 0) { K.folkFig(96, 106, 0.86, { top: [[78, 62, 50], [112, 92, 70], [140, 118, 90]], low: [[56, 46, 42], [76, 64, 56]], hair: [28, 24, 26], t: t, arms: p.wave ? 'wave' : 0 }); if (p.back) { oval(96, 106 - 57 * 0.86, 7.6 * 0.86, 8.4 * 0.86, [28, 24, 26]); } }
     for (y = 0; y < H; y++) for (x = 53; x < 139; x++) { var i2 = 0; if (rnd(x >> 1, y >> 1) > 0.965) add(x, y, [-30, -26, -20], 0.8); if ((x * 2 + y) % 61 < 3) add(x, y, [70, 66, 54], 0.3); void i2; } b.scale(1, 0.95, 0.84); glow(96, 40, 70, [255, 200, 120], 0.12); vignette(96, 56, 92, 78, 0.3);
   };
 
@@ -98,6 +103,9 @@
     if (p.ghost) for (y = 62; y < 84; y++) for (x = 120; x < 136; x++) { var hd = Math.hypot((x - 128) / 5, (y - 70) / 5.4), fc = Math.hypot((x - 128) / 3, (y - 71) / 3.2), bd = y > 73 && Math.abs(x - 128) < 3 + (y - 73) * 0.3; if (hd < 1 || bd) px(x, y, fc < 1 ? [150, 126, 108] : hd < 1 ? YEL[2] : YEL[1], p.ghost); }
     rect(28, 6, 136, 8, [240, 236, 224]); rect(28, by + 2, 136, 24, [240, 236, 224]); rect(28, 6, 8, 102, [240, 236, 224]); rect(156, 6, 8, 102, [226, 220, 206]); poly([[70, 112], [76, 98], [90, 98], [94, 112]], SKIN[2]); vignette(96, 56, 104, 76, 0.35);
   };
+
+  // the landlady with the comb on her lap instead of the lantern in front of him
+  var okami0 = S.okami; S.okami = function (p) { okami0(p); if (!p.comb) return; var g = p.grip ? 1 : 0; poly([[84, 112], [88, 96], [120, 94], [126, 112]], null, 1, function (x) { return x < 104 ? SKIN[3] : SKIN[2]; }); rect(84, 88 - g, 34, 6, [196, 44, 46]); rect(84, 88 - g, 34, 2, [236, 92, 80]); for (var i = 0; i < 11; i++) rect(85 + i * 3, 94 - g, 2, 6, [168, 34, 40]); for (i = 0; i < 4; i++) rect(98 + i * 5, 96 - g * 3, 4, 9, i % 2 ? SKIN[2] : SKIN[3]); };
 
   // ------------------------------------------------------------------ copying games: hands up on either side of the picture, or down on the heels. p: {who, l, r, duck, eyes, mouth, bg}
   S.mimic = function (p) {

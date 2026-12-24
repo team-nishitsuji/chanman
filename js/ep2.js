@@ -88,7 +88,7 @@
   }
   async function washScene() {
     F('washed', true); await m('（蛇口をひねって、手を洗う。……鏡には、やっぱり僕は映らない）'); await m('（……かわりに）'); SND.play('mirror');
-    await S.colour('talk', { who: 'furukawa', bg: 'mirror', brush: 1 }, null, async function () { FP.living = false; await m('（鏡の中で、古川先生が、歯をみがいていた）'); await say('hero', '先生！'); await S.dots(1100); FP.p.brush = 0; await m('（聞こえていない。……先生は、口をゆすいで、眼鏡をかけて、にっこりした）'); FP.p.gone = 1; await m('（そして、出ていった。鏡の中は、からっぽになった）'); });
+    await S.colour('talk', { who: 'furukawa', bg: 'mirror', brush: 1 }, null, async function () { FP.living = false; await m('（鏡の中で、古川先生が、歯をみがいていた）'); await say('hero', '先生！'); await S.dots(1100); FP.p.brush = 0; await m('（聞こえていない。……先生は、口をゆすいで、にっこりした）'); FP.p.gone = 1; await m('（そして、出ていった。鏡の中は、からっぽになった）'); });
     await m('（振り返っても、だれもいない。……あれは、ゆうべの先生だ。僕がこの宿に着く前、ここで歯をみがいていたんだ）'); await m('（鏡の遅れが、とうとう、一日になった。いま鏡に映るのは、【ちょうど、きのうの、同じころ】）'); G.clue('d_day'); S.lag('1日', 86400);
     await m('（それなら……見たいときと、同じころに、その場にあった鏡の前に立てばいい）'); G.objective('見たいことを、どの鏡で、いつごろ見るか考える（推理する）'); ready();
   }
@@ -184,7 +184,7 @@
   CH.n2b = { label: '車のトランク', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = true; W.place('hero', 'out', 44, -1); G.objective(''); S.lag('半日', 43200); }, run: async function () { G.setTime('夕方 六時まえ'); await trunkScene(); return 'n2p'; } };
   CH.n2c = { label: '一日遅れの鏡', setup: function () { S.clear(1); MIR.kikyo.covered = true; MIR.hiiragi.covered = false; W.place('hero', 'chouba', 160, 1); G.showTrust(true); folk(); if (F('washed')) S.lag('1日', 86400); }, run: async function () { return S.walkabout(F('bath2') ? '「ひいらぎの間」の姿見を見る' : F('rear') ? '一階の浴場の鏡を見る' : F('planned') ? '前庭の車へ行き、バックミラーを見る' : F('washed') ? '見たいことを、どの鏡で、いつごろ見るか考える（推理する）' : '二階の洗面所で、手を洗う', F('bath2') ? '夜 十一時まえ' : F('rear') ? '夜 十時すぎ' : F('planned') ? '夜 九時まえ' : '夜 七時まえ'); } };
   CH.n2d = { label: '七つの膳', setup: function () {
-    S.clear(2); MIR.kikyo.covered = true; ST.dinner = true; W.place('hero', 'c1', 440, -1); G.showTrust(true); folk(); S.lag('1日', 86400);
+    S.clear(2); MIR.kikyo.covered = true; ST.dinner = true; W.place('hero', 'chubo', 490, -1); G.showTrust(true); folk(); S.lag('1日', 86400);
     A.soichi.talk = async function () { if (!G.hasPaper('p_s53a')) { await say('soichi', 'ほらよ。のばして、乾かした。……中は、読んでねえ。なんだか、読んじゃいけねえ気がしてな。'); await G.readPaper('p_s53a'); SND.play('heart'); await m('（昭和53年……二十年前だ。かさね屋が、土砂に、埋まった？）'); await m('（じゃあ、ここは。この人たちは……）'); await say('soichi', '……悪い知らせか。顔が、まっ白だぞ。'); await say('hero', '……いえ。ありがとうございます。'); ready(); return; } await say('soichi', '夜食、作っといた。包みを開けて、食いな。'); }; A.soichi.fresh = !G.hasPaper('p_s53a');
     A.mina.talk = async function () { if (!G.hasPaper('p_s53a')) { await say('mina', 'まだ起きてるの？　わたしも、なんだか眠れなくて。'); return; } if (!F('mayI')) { await say('hero', 'ミナさん。ここへ来たときの、バスの切符って、まだある？'); await say('mina', '切符？　リュックの、横のポケットかな。見ていいよ。'); F('mayI', true); return; } if (G.has('d_ticket') && !F('halves')) { F('halves', true); await E.halves(); return; } await say('mina', '切符、あった？'); }; A.mina.fresh = true;
     var read = function () { return G.hasPaper('p_s53a'); };
@@ -192,7 +192,7 @@
       { id: 'year', q: 'ことしは、何年ですか', when: read, f: async function () { await say('okami', 'まあ、おかしなことを。昭和五十三年でございましょう？'); SND.play('heart'); await m('（平成十年、とは言わなかった。……この人の時間は、あの夜の前で、止まっている）'); } },
       { id: 'inn', q: 'この宿のこと', f: async function () { await say('okami', 'わたくしで、五代目になります。山が崩れるたびに、建て直してきたそうですよ。'); await say('okami', 'チャンマンの話も、そのたびに、増えていったとか。……不思議でございますね。鬼の話なのに、うちの祖母は、いつも、泣きながら話すんです。'); await m('（鬼の話を、泣きながら……？）'); } }
     ], async function () { await say('okami', '外は、ひどい雨ですこと。……なんでしょうねえ、胸が、ざわざわいたします。'); });
-  }, run: async function () { return S.walkabout('一階の台所で、乾いた新聞を受けとる', '真夜中'); } };
+  }, run: async function () { return S.walkabout('宗一さんから、乾いた新聞を受けとる', '真夜中'); } };
   CH.n2e = { label: '姉さん', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); W.place('mina', 'kaede', 338, -1); G.showTrust(true); G.objective(''); S.lag('1日', 86400); }, run: async function () { G.setTime('真夜中'); await G.wait(400); await say('mina', 'あれ、ユウさん。どうしたの、まじめな顔して。'); await sister(); return 'n2f'; } };
   CH.n2f = { label: 'もうひとりの僕', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); G.showTrust(false); G.objective(''); S.lag('7日', 604800); }, run: async function () { G.setTime('真夜中'); await flee(); return 'n2g'; } };
 

@@ -40,7 +40,7 @@
       SND.play('thump'); FP.p.ripple = 1; FP.p.me = 0; await m('（桶を落とす。顔が、ばらばらに、くだけた）'); await FP.move('ripple', 0.2, 1600); await FP.move('me', 1, 1200); await m('（ゆれが、おさまっていく。もう一度、顔ができあがる）');
       await FP.move('kid', 0.75, 2400); SND.play('heart'); await m('（……となりに、もうひとつ。小さな、まるい頭が、並んでいた）');
       var c = await G.choose(['ぱっと、うしろを見る', '目をはなさずに、見つめる']); if (c === 0) { FP.p.kid = 0; await m('（うしろには、だれもいない。雨と、白い蔵の壁だけだ）'); await m('（もう一度のぞく。……水に映っているのは、僕ひとりだった）'); } else { await S.dots(1500); FP.p.kid = 0.4; await m('（小さな頭が、かたむいた。首をかしげて、僕を見ている）'); FP.p.ripple = 0.8; FP.p.kid = 0; SND.play('chime'); await m('（ぽちゃん、と、しずくが落ちた。……ゆれがおさまったとき、もう、いなかった）'); }
-      SND.play('creak'); await m('（綱をたぐって、桶を引き上げる。……くんだ水の底に、何か、しずんでいる）'); await m('（小さな、黄色いボタンが、ひとつ）'); G.clue('c_button');
+      SND.play('creak'); await m('（綱をたぐって、桶を引き上げる。……くんだ水の底に、何か、しずんでいる）'); FP.show('well', { bucket: 1 }); SND.play('pick'); await m('（小さな、黄色いボタンが、ひとつ）'); G.clue('c_button');
     }); G.objective('くんだ水を、台所の宗一さんにとどける');
   } });
   spot({ id: 'e1hokora', area: 'ura', x: 576, y: 280, h: 22, w: 16, label: '石のほこら', use: async function () { await m('（小さな、石のほこら。中に、石の子どもが、ひとり立っている。……口もとが欠けて、笑っているのか、泣いているのか、わからない）'); await n('かへしたまへ', { label: '足もとに、彫ってある字' }); await m('（昔の、かなづかいだ。……「かえしたまえ」。何を、かえしてほしいんだろう）'); } });
@@ -74,7 +74,7 @@
 
   // ------------------------------------------------------------------ the lights go out
   async function blackout() {
-    W.place('hero', 'c0', 390, -1); W.snapCam(); G.setTime('夜 十時半すぎ'); await m('（浴衣を着て、廊下へ出た。……まだ、胸がどきどきしている）'); SND.play('buzz'); W.flick = W.t; await G.wait(700); SND.play('buzz'); W.forceDim = true; SND.play('tick');
+    W.place('hero', 'c0', 390, -1); W.snapCam(); G.setTime('夜 十時半すぎ'); await m('（服を着て、廊下へ出た。……まだ、胸がどきどきしている）'); SND.play('buzz'); W.flick = W.t; await G.wait(700); SND.play('buzz'); W.forceDim = true; SND.play('tick');
     await m('（ぱちん、と音がして、明かりが、ぜんぶ消えた）'); await say('okami', 'みなさま、そのまま。……暗うございますから、玄関へ、お集まりくださいまし。', { label: '女将さんの声' }); await m('（壁に手をついて、声のほうへ歩いた）');
     await S.colour('heads', {}, null, async function () {
       FP.living = false; await m('（まっ暗な玄関に、人の気配が、ひとつ、ふたつ。……顔は、よく見えない）'); FP.p.lit = 'okami'; await say('okami', 'みなさま、おそろいでしょうか。けがを、なさってはいけません。順に、番号をおねがいいたします。', { stay: 1 }); await say('okami', 'わたくしから。……いち。', { stay: 1 });
@@ -124,7 +124,7 @@
   E.hint = function () { if (chap() !== 'n1s') return h0(); return !G.has('c_kako') ? '鍵は、仏間の仏壇の引き出しにあるはずだ。' : !G.hasPaper('p_card') ? '物置の戸が、開いている。床を、よく見よう。' : '鏡の間の、戸の前へ行こう。'; };
   // the professor's tale after dinner. He stops before the end: the end belongs to the third night
   async function tale() {
-    W.place('hero', 'hiroma', 256, 1); W.place('furukawa', 'hiroma', 276, -1); W.place('mina', 'hiroma', 306, -1); W.place('okami', 'hiroma', 326, -1); W.snapCam(); G.setTime('夜 十時まえ'); await G.wait(400); await m('（膳が下げられて、お茶が出た。雨の音が、急に近くなった）');
+    W.place('hero', 'hiroma', 256, 1); W.place('furukawa', 'hiroma', 276, -1); W.place('mina', 'hiroma', 306, -1); W.place('okami', 'hiroma', 326, -1); W.snapCam(); G.setTime('夜 十時まえ'); await G.wait(400); await m('（膳が、下げられた。話し声がとぎれると、雨の音が、急に近くなった）');
     await say('furukawa', 'さて。食後に、ひとつ。……この宿に、むかしから伝わる話を、いかがです。'); await S.colour('talk', { who: 'furukawa', bg: 'dark' }, { furukawa: { bg: 'dark' }, mina: { bg: 'dark', eyes: 'open', mouth: 'flat' } }, async function () {
       await say('furukawa', 'むかし、薬売りの男が、この宿に泊まりました。冬のはじめの、寒い晩です。'); await say('furukawa', '男は、つかれておりましてね。鏡に布をかけるのを、忘れて寝てしまった。'); await say('furukawa', '真夜中に、目がさめた。……だれかに、見られている気がしたのです。');
       FP.show('tall', { gone: 1, noGlasses: 1 }); SND.play('creak'); await say('furukawa', '月あかりの中に、鏡がある。鏡の中には、自分の寝ている、ふとんが見える。', { stay: 1 }); await say('furukawa', 'ところが。……そのふとんが、もう、めくれておった。', { stay: 1 }); SND.play('heart'); await S.dots(1300);
@@ -165,7 +165,7 @@
       FP.living = false; var q = [
         { t: '大学では、何を勉強してるの', f: async function () { await say('hero', '大学では、何を勉強してるの。'); await S.dots(1300); await say('mina', '何を、勉強してるの。'); await m('（声の高さも、息つぎも、僕のとおりだ）'); } },
         { t: '夕食の魚は、おいしかったね', f: async function () { await say('hero', '夕食の魚、おいしかったね。'); await S.dots(1300); await say('mina', 'おいしかったね。'); await m('（笑った。……僕が笑ったのと、同じだけ。ひと呼吸、あとから）'); } },
-        { t: '三階で、何を見たの', f: async function () { await say('hero', '夕食の前に、三階で、何を見たの。'); await S.dots(2000); await m('（……返ってこない）'); FP.p.eyes = 'wide'; await m('（ミナの手が、上着のポケットを押さえた。かちゃり、と、金物の鳴る音がした）'); F('jingle', true); } }
+        { t: '三階で、何を見たの', f: async function () { await say('hero', '夕食の前に、三階で、何を見たの。'); await S.dots(2000); await m('（……返ってこない）'); FP.p.eyes = 'wide'; await m('（ミナの手が、ポケットを押さえた。かちゃり、と、金物の鳴る音がした）'); F('jingle', true); } }
       ];
       while (q.length) { var i = await G.choose(q.map(function (x) { return x.t; }), 'ミナに、話しかける'); await q.splice(i, 1)[0].f(); }
       if (!F('jingle')) F('jingle', true); FP.p.eyes = 'open'; await say('hero', 'きみは……だれ？'); await S.dots(2200); SND.play('mirror'); await m('（ミナは、くり返さなかった。……かわりに、少しだけ、首をかしげた）'); await m('（知らない言葉を聞いた、小さな子みたいに）');

@@ -147,8 +147,8 @@
         for (var i = 0; i < 90; i++) R(24 + (i * 29) % 48, 8 + (i * 53) % 80, 2, 1, i % 2 ? 7 : 5);
         if (p.wiped) {
           g.save(); g.beginPath(); g.rect(26, 50, 45, 38); g.clip(); R(26, 50, 45, 38, 2); R(26, 62, 45, 1, 3);
-          if (p.kid) smallHood(39, 62);
-          bust(65, 74, 'front', { hair: 'short', shirt: 9 });
+          if (p.kid) smallHood(p.alone ? 48 : 39, 62);
+          if (!p.alone) bust(65, 74, 'front', { hair: 'short', shirt: 9 });
           g.restore(); R(26, 50, 45, 1, 8);
         }
         var list = p.list || ['か', 'え', 'し', 'て'];

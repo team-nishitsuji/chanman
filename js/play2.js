@@ -28,14 +28,14 @@
   G.candleWalk = async function (rounds) {
     var walk = 0; FP.show('candle', { d: 0 }); FP.tick = function (dt) { if (walk) { FP.p.d += dt * 1.3; if (!FP.calm) FP.p.bob = Math.sin(FP.t * 4) * 1; walk -= dt; if (Math.floor(FP.t * 2.2) !== FP._cs) { FP._cs = Math.floor(FP.t * 2.2); SND.play('step'); } if (walk < 0) walk = 0; } };
     for (var i = 0; i < rounds.length; i++) {
-      var r = rounds[i]; FP.p.light = r.bend ? 0.62 : 1; FP.p.dim = r.bend ? 0.2 : 0.34; if (r.sfx) SND.play(r.sfx); FP.p.chaser = r.kid || 0; FP.p.kid = r.kid ? 1 : 0; FP.p.face = r.face ? 1 : 0;
+      var r = rounds[i]; FP.p.bend = r.bend ? 1 : 0; FP.p.light = r.bend ? 0.62 : 1; FP.p.dim = r.bend ? 0.2 : 0.34; if (r.sfx) SND.play(r.sfx); FP.p.chaser = r.kid || 0; FP.p.kid = r.kid ? 1 : 0; FP.p.face = r.face ? 1 : 0;
       for (;;) {
         var c = await G.choose(['進む ▲', '止まって、じっとする'], r.text);
         if (!!c === !!r.bend) break;
         if (r.bend) { SND.play('sting'); FP.p.light = 0.15; FP.p.dim = 0.06; await m('（一歩、出した。……その足音に、もうひとつ、足音が重なった）'); await m('（火が消えかけて、また、ついた。……火がゆれているあいだは、動いちゃだめだ）'); FP.p.light = 0.62; FP.p.dim = 0.2; }
         else await m('（火は、まっすぐ立っている。……いまのうちに、進もう）');
       }
-      if (r.bend) { await S.dots(1600); if (r.after) await m(r.after); FP.p.light = 1; FP.p.dim = 0.34; FP.p.chaser = 0; } else { walk = 1.7; G.show('……'); await G.wait(1700); if (r.after) await m(r.after); }
+      if (r.bend) { await S.dots(1600); if (r.after) await m(r.after); FP.p.bend = 0; FP.p.light = 1; FP.p.dim = 0.34; FP.p.chaser = 0; } else { walk = 1.7; G.show('……'); await G.wait(1700); if (r.after) await m(r.after); }
     }
     FP.tick = null;
   };
