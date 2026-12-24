@@ -282,7 +282,7 @@
       R(x, B - 62, 30, 1, P(7)); for (i = 0; i < 5; i++) R(x + 2 + i * 6, B - 61, 1, 7, P(9)); // knives
       x = A(r, 48) - 11; R(x, B - 66, 22, 30, P(3)); for (i = 0; i < 3; i++) R(x + 1, B - 60 + i * 9, 20, 1, P(6)); // shelf
       R(x + 2, B - 22, 14, 10, P(5)); R(x + 2, B - 22, 14, 1, P(8)); // chopping board
-      x = A(r, 74) - 4; R(x, B - 54, 8, 42, P(4)); R(x + 6, B - 34, 1, 3, P(8)); // back door
+      x = A(r, 72) - 9; R(x - 1, B - 56, 19, 44, P(8)); R(x + 1, B - 54, 15, 42, P(4)); R(x + 3, B - 51, 11, 13, P(1)); R(x + 8, B - 51, 1, 13, P(7)); R(x + 3, B - 45, 11, 1, P(7)); R(x + 13, B - 32, 2, 3, P(10)); // back door, with a small dark window
     },
     senmen: function (r, P, lit, B) {
       for (var y = B - 70; y < B - 16; y += 7) R(r.x0 + 2, y, r.x1 - r.x0 - 4, 1, P(4));
@@ -537,6 +537,7 @@
     mail: function (x, y) { R(x - 5, y - 10, 11, 9, GR[5]); R(x - 5, y - 10, 11, 1, GR[8]); R(x - 3, y - 8, 7, 1, GR[1]); R(x - 2, y - 14, 5, 7, GR[11]); R(x - 1, y - 12, 3, 1, GR[6]); },
     letter: function (x, y) { R(x - 5, y - 3, 10, 3, GR[11]); R(x - 3, y - 2, 6, 1, GR[7]); },
     wrap: function (x, y) { R(x - 6, y - 3, 12, 3, GR[10]); R(x - 4, y - 2, 3, 1, GR[6]); R(x + 1, y - 2, 3, 1, GR[6]); },
+    bolt: function (x, y) { R(x - 10, y, 20, 4, GR[2]); R(x - 9, y + 1, 18, 2, GR[9]); R(x - 5, y - 1, 2, 6, GR[6]); R(x + 4, y - 1, 2, 6, GR[6]); }, // a heavy bar across the front door
     glasses: function (x, y) { R(x - 17, y + 2, 15, 3, GR[8]); R(x - 14, y + 1, 9, 1, GR[9]); R(x - 16, y + 4, 13, 1, GR[5]); R(x + 1, y + 2, 3, 3, GR[11]); R(x + 2, y + 3, 1, 1, GR[4]); R(x + 4, y + 3, 1, 1, GR[10]); R(x + 5, y + 2, 3, 3, GR[11]); R(x + 6, y + 3, 1, 1, GR[4]); }, // the cloth off the mirror, and a pair of glasses
     memo: function (x, y) { R(x - 7, y - 2, 6, 2, GR[11]); R(x, y - 2, 6, 2, GR[11]); R(x - 1, y - 1, 1, 1, GR[6]); R(x - 5, y - 1, 3, 1, GR[7]); R(x + 2, y - 1, 3, 1, GR[7]); },
     tape: function (x, y) { R(x - 7, y - 9, 14, 9, GR[6]); R(x - 7, y - 9, 14, 1, GR[9]); R(x - 5, y - 7, 4, 4, GR[10]); R(x + 1, y - 7, 4, 4, GR[10]); R(x - 4, y - 6, 2, 2, GR[2]); R(x + 2, y - 6, 2, 2, GR[2]); R(x - 5, y - 2, 6, 1, GR[9]); R(x + 4, y - 2, 1, 1, GR[11]); },

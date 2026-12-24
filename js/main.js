@@ -23,7 +23,7 @@
       if ([1, 2, 3].some(function (i) { return G.slot(i); })) { list.push({ text: '残した場所から', cls: 'sub' }); act.push({ slots: 1 }); }
       if (!standalone && !shown) { list.push({ text: 'ホーム画面に置いて遊ぶには', cls: 'sub' }); act.push({ home: 1 }); }
       list.push({ text: 'クレジット・権利表記', cls: 'sub' }); act.push({ about: 1 });
-      var a = act[await G.choose(list)];
+      var picked = G.choose(list); setTimeout(function () { $('panel').scrollTop = 0; }, 60); var a = act[await picked]; // the title opens at its top
       if (a.load) return a.load; if (a.about) { await G.about(); continue; }
       if (a.home) { try { localStorage.setItem('chanman.homehint', '1'); } catch (e) { } shown = true; await G.say(null, 'ホーム画面に置くと、画面いっぱいで遊べて、記録も消えにくくなります。\niPhone：Safariの共有ボタン →「ホーム画面に追加」\nAndroid：Chromeのメニュー（︙）→「ホーム画面に追加」', { label: 'ホーム画面に置く' }); continue; }
       if (a.no != null) { await G.say(null, '第' + a.no + '夜を最後まで遊ぶと、開きます。'); continue; }

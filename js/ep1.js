@@ -49,7 +49,7 @@
   spot({ id: 'e1lantern', area: 'out', x: 64, w: 8, h: 14, label: '石灯籠', use: async function () { await m('（石の灯籠に、火が入っている。木の札に「かさね屋」）'); } });
 
   // ------------------------------------------------------------------ entrance
-  spot({ id: 'e1bolt', area: 'chouba', x: 141, h: 20, w: 9, label: '玄関の戸', when: inCh('n1f'), use: async function () { await m('（玄関の戸。内側から、太いかんぬきがかかっている）'); await m('（ここから出た人がいれば、かんぬきは外れているはずだ。かかったまま、ということは……）'); G.clue('c_bolt'); } });
+  spot({ id: 'e1bolt', art: 'bolt', area: 'chouba', x: 141, y: 276, h: 4, w: 9, label: '玄関の戸', when: inCh('n1f'), use: async function () { await m('（玄関の戸。内側から、太いかんぬきがかかっている）'); await m('（ここから出た人がいれば、かんぬきは外れているはずだ。かかったまま、ということは……）'); G.clue('c_bolt'); } });
   spot({ id: 'e1coat', art: 'coat', area: 'chouba', x: 162, y: 262, h: 16, w: 10, label: '上着', when: inCh('n1d'), use: async function () {
     if (G.has('c_license')) { await m('（僕の上着。だいぶ乾いてきた）'); return; }
     await m('（柱のところに、僕の上着がほしてある。女将さんが、かけてくれたらしい）'); await m('（内ポケットに、かたいものが入っている。……運転免許証だ）'); await n('氏名　相沢ユウ\n昭和46年　生まれ', { label: '運転免許証' }); await m('（{相沢|あいざわ}ユウ。……それが、僕の名前。27歳）'); G.clue('c_license'); found();

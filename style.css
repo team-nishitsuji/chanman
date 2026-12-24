@@ -196,6 +196,7 @@ ruby rt { font-size: .5em; color: var(--dim); }
 .btn:disabled { color: var(--mute); border-color: var(--line); cursor: default; }
 .btn.main { border-color: var(--ink); }
 .btn.sub { color: var(--dim); font-size: 13px; flex: .8 !important; }
+#modal-foot .btn:only-child { flex: 1 !important; }
 .btn.wide { display: block; width: 100%; margin-bottom: 8px; }
 /* newspapers: columns from right to left */
 .paper { background: #d9d5c8; color: #1a1918; padding: 10px 12px; margin-bottom: 8px; }

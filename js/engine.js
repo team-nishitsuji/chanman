@@ -462,10 +462,10 @@
       modalResolve = resolve;
       var pick = opts.mode === 'pick', tabs = opts.only ? null : ['手がかり', '聞いた言葉', '新聞', '人'];
       function clueCard(id) {
-        var cl = G.CLUES[id], c = card('<h4><span>' + esc(T(cl.name)) + (G.st.newClues[id] ? '<b class="new">NEW</b>' : '') + '</span></h4><p>' + fmt(G.clueDesc(id)) + '</p>', pick ? 'pick' : '');
+        var cl = G.CLUES[id], c = card('<h4><span>' + esc(T(cl.name)) + (G.st.newClues[id] && !pick ? '<b class="new">NEW</b>' : '') + '</span></h4><p>' + fmt(G.clueDesc(id)) + '</p>', pick ? 'pick' : '');
         if (pick) c.addEventListener('click', function () { SND.play('page'); closeModal(id); }); return c;
       }
-      openModal(opts.title || (pick ? 'どれを見せる？' : 'ノート'), tabs, function (body, tab) {
+      openModal(opts.title || (pick ? 'どの手がかりを使う？' : 'ノート'), tabs, function (body, tab) {
         var none = function (t) { body.appendChild(card('<p class="dim">' + T(t) + '</p>')); };
         if (opts.prompt) body.appendChild(card('<p>' + fmt(T(opts.prompt)) + '</p>', 'q'));
         if (tab === 0) { var list = opts.only ? opts.only.filter(G.has) : G.st.clues; if (!list.length) none('まだ何もない'); var nt = null; list = list.slice().sort(function (x, y) { return (G.CLUES[y].n || 1) - (G.CLUES[x].n || 1); }); list.forEach(function (id) { var k = G.CLUES[id].n || 1; if (k !== nt && !pick) { nt = k; var h = document.createElement('div'); h.className = 'night'; h.textContent = T('第' + k + '夜'); body.appendChild(h); } body.appendChild(clueCard(id)); }); }
