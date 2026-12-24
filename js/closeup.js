@@ -132,7 +132,7 @@
         g.save(); g.beginPath(); g.rect(10, 4, 76, 84); g.clip();
         disc(x, 30, 11, c); if (p.pony) { disc(x + 11, 24, 4, c); for (var pq = 0; pq < 26; pq++) R(x + 11 + Math.round(pq * 0.12), 25 + pq, 5, 1, c); } else [[-9, -11], [-3, -13], [4, -12], [9, -9]].forEach(function (t) { R(x + t[0], 30 + t[1], 2, 5, c); });
         R(x - 4, 40, 8, 6, c); for (var y = 0; y < 44; y++) { var w = Math.min(17, 9 + y); R(x - w, 45 + y, w * 2, 1, c); }
-        if (p.arm) { R(x + 15, 22, 5, 28, c); R(x + 14, 17, 7, 7, c); }
+        if (p.arm) { var ax = p.pony ? x - 20 : x + 15; R(ax, 22, 5, 28, c); R(ax - 1, 17, 7, 7, c); } // on the side away from the tied hair, so it reads as an arm
         g.restore();
       }
       for (var i = 0; i < 6; i++) R(10 + i * 15, 4, 1, 84, 4); for (i = 0; i < 6; i++) R(10, 4 + i * 16, 76, 1, 4);

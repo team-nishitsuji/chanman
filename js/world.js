@@ -537,6 +537,9 @@
     mail: function (x, y) { R(x - 5, y - 10, 11, 9, GR[5]); R(x - 5, y - 10, 11, 1, GR[8]); R(x - 3, y - 8, 7, 1, GR[1]); R(x - 2, y - 14, 5, 7, GR[11]); R(x - 1, y - 12, 3, 1, GR[6]); },
     letter: function (x, y) { R(x - 5, y - 3, 10, 3, GR[11]); R(x - 3, y - 2, 6, 1, GR[7]); },
     wrap: function (x, y) { R(x - 6, y - 3, 12, 3, GR[10]); R(x - 4, y - 2, 3, 1, GR[6]); R(x + 1, y - 2, 3, 1, GR[6]); },
+    glasses: function (x, y) { R(x - 17, y + 2, 15, 3, GR[8]); R(x - 14, y + 1, 9, 1, GR[9]); R(x - 16, y + 4, 13, 1, GR[5]); R(x + 1, y + 2, 3, 3, GR[11]); R(x + 2, y + 3, 1, 1, GR[4]); R(x + 4, y + 3, 1, 1, GR[10]); R(x + 5, y + 2, 3, 3, GR[11]); R(x + 6, y + 3, 1, 1, GR[4]); }, // the cloth off the mirror, and a pair of glasses
+    memo: function (x, y) { R(x - 7, y - 2, 6, 2, GR[11]); R(x, y - 2, 6, 2, GR[11]); R(x - 1, y - 1, 1, 1, GR[6]); R(x - 5, y - 1, 3, 1, GR[7]); R(x + 2, y - 1, 3, 1, GR[7]); },
+    tape: function (x, y) { R(x - 7, y - 9, 14, 9, GR[6]); R(x - 7, y - 9, 14, 1, GR[9]); R(x - 5, y - 7, 4, 4, GR[10]); R(x + 1, y - 7, 4, 4, GR[10]); R(x - 4, y - 6, 2, 2, GR[2]); R(x + 2, y - 6, 2, 2, GR[2]); R(x - 5, y - 2, 6, 1, GR[9]); R(x + 4, y - 2, 1, 1, GR[11]); },
     onigiri: function (x, y) { R(x - 7, y - 1, 14, 1, GR[9]); R(x - 5, y - 5, 4, 4, GR[11]); R(x + 1, y - 5, 4, 4, GR[11]); R(x - 4, y - 2, 2, 1, GR[2]); R(x + 2, y - 2, 2, 1, GR[2]); }
   };
   function drawProps() { (W.props || []).forEach(function (p) { if (p.area === W.viewArea && ART[p.art]) ART[p.art](Math.round(p.x), Math.round(p.y)); }); }

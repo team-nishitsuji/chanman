@@ -77,18 +77,18 @@
   // ------------------------------------------------------------------ rooms
   spot({ id: 'e1dresser', area: 'kikyo', x: 267, y: 193, h: 14, w: 12, stand: 12, label: '鏡台', use: async function () { if (chap() === 'n1b' && !F('mirror1')) { await mirrorScene(); return; } await m('（布をかけた鏡台。……見ないでおこう）'); } });
   spot({ id: 'e1yukata', area: 'kikyo', x: 206, y: 206, h: 10, w: 16, label: 'ふとんと浴衣', use: async function () { await m('（ふとんの上に、宿の浴衣。えりの札に「ききょう」。部屋の名前だ）'); } });
-  spot({ id: 'e1glasses', area: 'hiiragi', x: 480, y: 204, h: 42, w: 16, stand: 13, label: '姿見', when: inCh('n1f', 'n1g'), use: async function () {
+  spot({ id: 'e1glasses', art: 'glasses', area: 'hiiragi', x: 480, y: 204, h: 42, w: 16, stand: 13, label: '姿見', when: function () { return inCh('n1f', 'n1g')() || F('vanish') && chap() === 'n1e'; }, use: async function () {
     if (!G.has('c_glasses')) { await m('（背の高い姿見。かけてあった布が、足もとに落ちている）'); await m('（たたみの上に、先生の眼鏡。レンズが、鏡のほうを向いている）'); await m('（まるで、鏡へ向かって歩いていって……眼鏡だけ、こっちに残ったみたいに）'); G.clue('c_glasses'); return; }
     await m('（姿見に映るのは、部屋だけ。……僕は、まだ映っていない）');
   } });
   spot({ id: 'e1window', area: 'hiiragi', x: 408, y: 186, h: 24, w: 20, label: '窓', when: inCh('n1f'), use: async function () { await m('（雨戸が閉まっている。押しても、びくともしない）'); await m('（すきまから、釘の先が見える。嵐にそなえて、外から打ってあるんだ）'); G.clue('c_window'); } });
-  spot({ id: 'e1memo', area: 'hiiragi', x: 492, y: 204, h: 6, w: 10, label: '先生のノート', when: inCh('n1f', 'n1g'), use: async function () {
+  spot({ id: 'e1memo', art: 'memo', area: 'hiiragi', x: 492, y: 204, h: 6, w: 10, label: '先生のノート', when: inCh('n1f', 'n1g'), use: async function () {
     if (!G.has('c_memo')) { await m('（机の上に、先生のノート。この谷の言い伝えが、びっしり書いてある）'); }
     await n('チャンマンは、鏡から来て、人の姿をまねる。\nだが、自分の言葉を持たない。だれかが先に言った言葉を、借りて話すだけだ。', { label: '先生のノート' });
     await n('うた。\nチャンマン　チャンマン　うしろの子\nまねして　ついてこい\nさきに――', { label: '先生のノート' });
     if (!G.has('c_song')) await m('（最後の一行は、とちゅうで切れている。女将さんなら、知っているだろうか）'); G.clue('c_memo');
   } });
-  spot({ id: 'e1tape', area: 'hiiragi', x: 508, y: 204, h: 6, w: 10, label: '録音機', when: inCh('n1f', 'n1g'), use: async function () {
+  spot({ id: 'e1tape', art: 'tape', area: 'hiiragi', x: 508, y: 204, h: 11, w: 10, label: '録音機', when: inCh('n1f', 'n1g'), use: async function () {
     if (chap() === 'n1f') { if (!F('rewind')) { F('rewind', true); await m('（先生の録音機。録音のボタンが、押されたままだ）'); SND.play('hiss'); await m('（止めて、巻きもどす。……古い機械で、ずいぶん時間がかかりそうだ。あとで聞きにこよう）'); } else await m('（テープは、まだ巻きもどっているところだ）'); return; }
     if (G.has('t_tape')) { await m('（「きみ……その時計……」。そして、ガラスの鳴る音）'); return; }
     await m('（テープは、頭までもどっていた。再生ボタンを押す）'); SND.play('hiss'); await S.dots(900);
@@ -193,9 +193,9 @@
   function $(id) { return document.getElementById(id); }
 
   async function bathScene() {
-    F('kaeshite', true); A.hero.facing = 1; await m('（湯につかると、やっと、体の芯がほどけた）'); await m('（上がって、曇った鏡の前にすわる）'); S.cu('fog', { n: 0 });
+    F('kaeshite', true); A.hero.facing = 1; G.objective(''); W.fade = 1; await m('（湯につかると、やっと、体の芯がほどけた）'); await m('（上がって、曇った鏡の前にすわる）'); S.cu('fog', { n: 0 });
     await m('（……曇りの上を、見えない指がなぞるように、線が一本、引かれた）'); SND.play('mirror'); for (var i = 1; i <= 4; i++) { S.cu('fog', { n: i }); SND.play('floor'); await G.wait(560); }
-    await m('（左右が反対の、鏡文字。……「かえして」）'); await m('（しずくが、曇りの向こう側をたれていく。書いているのは、鏡の、内側からだ）');
+    await m('（左右が反対の、鏡文字。……「かえして」）'); await m('（しずくが、曇りの向こう側をたれていく。だれかが、鏡の内側から書いている）');
     var c = await G.choose(['手のひらで、曇りをぬぐう', '「何を、返すの」と聞いてみる']); if (c === 1) { await say('hero', '……何を、返すの。'); await S.dots(1300); await m('（返事はない。水のたれる音だけがする）'); }
     S.cu('fog', { n: 4, wiped: true }); await G.wait(700); S.cu('fog', { n: 4, wiped: true, kid: true }); SND.play('heart'); await m('（僕のうしろに、だれか立っている。小さい。……頭から、すっぽりと、かっぱをかぶっている）');
     G.cuHide(); A.hero.facing = -1; await G.wait(500); await m('（振り返る。……だれもいない。湯気が、流れているだけだ）'); await m('（かくれんぼをしている、鈴ちゃん……だったのか？）'); G.clue('m_kaeshite'); S.lag('10秒', 10);
@@ -203,7 +203,7 @@
   }
   async function footfall(k, gap, late) { for (var i = 0; i < k; i++) { G.cu('stairs', { n: i }); SND.play('stair'); await G.wait(late); SND.play('echo'); await G.wait(gap); } }
   async function climbScene() {
-    G.cu('stairs', { n: 0 }); await m('（裏階段は暗い。足もとだけを見て、上がっていく）'); G.show('……'); await footfall(4, 230, 200); G.cu('stairs', { n: 5, hot: 1 }); SND.play('stair'); SND.play('creak'); await G.wait(560); SND.play('echo'); SND.play('creak2'); await G.wait(700);
+    G.objective(''); G.place = '裏階段'; G.cu('stairs', { n: 0 }); await m('（裏階段は暗い。足もとだけを見て、上がっていく）'); G.show('……'); await footfall(4, 230, 200); G.cu('stairs', { n: 5, hot: 1 }); SND.play('stair'); SND.play('creak'); await G.wait(560); SND.play('echo'); SND.play('creak2'); await G.wait(700);
     await m('（五段目が、きしんだ。……二回）'); await m('（僕の足音に、もうひとつ、足音が重なっている）'); var did = {};
     for (;;) {
       var c = await G.choose([{ text: '立ち止まる', hidden: did[0] }, { text: 'もう一段だけ、上がってみる', hidden: did[1] }, { text: '振り向く' }], 'うしろに、だれかいる……？'); did[c] = true;
@@ -211,10 +211,10 @@
     }
     SND.play('heart'); await G.wait(300); G.cu('stairs', { view: 'down', swing: 6 }); await G.wait(420); G.cu('stairs', { view: 'down', swing: -5 }); await G.wait(420); G.cu('stairs', { view: 'down', swing: 2 });
     await m('（だれもいない。裸電球が、ゆれているだけだ）'); await m('（でも、手すりに置いた手に、かすかなふるえが伝わってくる。下のほうで、だれかが、同じ手すりをつかんでいるみたいに）'); G.show('……'); await footfall(5, 60, 110);
-    G.cuHide(); F('echoScene', true); W.place('hero', 'c1', 500, -1); W.snapCam(); await m('（残りの段を、夢中で駆け上がった）'); G.clue('m_echo'); G.objective('「ききょうの間」へもどる');
+    G.cuHide(); G.place = null; F('echoScene', true); W.place('hero', 'c1', 500, -1); W.snapCam(); await m('（残りの段を、夢中で駆け上がった）'); G.clue('m_echo'); G.objective('「ききょうの間」へもどる');
   }
   async function shadowScene() {
-    A.hero.facing = 1; await m('（戸を閉めて、背中で押さえた）'); G.show('……'); for (var i = 0; i < 4; i++) { SND.play('floor'); await G.wait(720); } await m('（廊下が、きしんでいる。だれかが、ゆっくり歩いてくる）');
+    A.hero.facing = 1; G.objective(''); await m('（戸を閉めて、背中で押さえた）'); G.show('……'); for (var i = 0; i < 4; i++) { SND.play('floor'); await G.wait(720); } await m('（廊下が、きしんでいる。だれかが、ゆっくり歩いてくる）');
     G.cu('shoji', {}); await S.dots(600); G.cu('shoji', { near: 0.5, x: 26, pony: 1 }); SND.play('floor'); await G.wait(800); G.cu('shoji', { near: 1, pony: 1 }); SND.play('heart'); await G.wait(700);
     await m('（障子に、影が映った。僕の部屋の前で、止まる。……うしろで結んだ、長い髪）');
     var c = await G.choose(['息を止めて、動かない', '「どなたですか」と声をかける', '左手を、そっと上げてみる'], 'どうする？');
@@ -228,9 +228,9 @@
   }
   async function vanishScene() {
     W.hide('furukawa'); A.hero.facing = 1; MIR.hiiragi.covered = false; await say('hero', '先生？　大丈夫ですか。'); heard('h_call', 'ユウ（僕）', '先生？　大丈夫ですか', '先生の部屋で');
-    await m('（部屋には、だれもいなかった）'); await m('（姿見の布が、床に落ちている。鏡の中の部屋は、こちらより、ほんの少しだけ、暗い）'); await G.wait(300);
-    W.place('okami', 'c1', 520, -1); W.place('soichi', 'c1', 540, -1); await W.walk('okami', 'hiiragi', 426); A.okami.facing = 1; await say('okami', 'いまの音は……先生？　先生！'); await W.walk('soichi', 'c1', 412); await say('soichi', '……いないのか。風呂と便所は、俺が見てくる。');
-    W.place('mina', 'c1', 360, 1); await W.walk('mina', 'hiiragi', 414); A.mina.facing = 1; await S.dots(800); await say('mina', '先生？　大丈夫ですか。'); heard('copy3', 'ミナ', '先生？　大丈夫ですか', '先生の部屋で'); await m('（ミナが、だれもいない部屋に、声をかけた。……僕が、さっき言ったとおりに）'); G.endExplore('n1f');
+    await m('（部屋には、だれもいなかった）'); await W.walk('hero', 'hiiragi', 464); await m('（姿見の布が、床に落ちている。鏡の中の部屋は、こちらより、ほんの少しだけ、暗い）'); await G.wait(300);
+    W.place('okami', 'c1', 520, -1); W.place('soichi', 'c1', 540, -1); await W.walk('okami', 'hiiragi', 448); A.hero.facing = -1; A.okami.facing = 1; await say('okami', 'いまの音は……先生？　先生！'); await W.walk('soichi', 'c1', 412); await say('soichi', '……いないのか。風呂と便所は、俺が見てくる。', { label: '宗一さんの声（廊下）' });
+    W.place('mina', 'c1', 360, 1); await W.walk('mina', 'hiiragi', 436); A.mina.facing = 1; await S.dots(800); await say('mina', '先生？　大丈夫ですか。'); heard('copy3', 'ミナ', '先生？　大丈夫ですか', '先生の部屋で'); await m('（ミナが、だれもいない部屋に、声をかけた。……僕が、さっき言ったとおりに）'); G.endExplore('n1f');
   }
 
   // ------------------------------------------------------------------ gates and events
