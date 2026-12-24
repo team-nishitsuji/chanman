@@ -99,7 +99,7 @@
   // ------------------------------------------------------------------ an instant photograph coming up out of the white. p: {dev: 0..1, me: he is in it after all, rest}
   S.photo = function (p) {
     BG.dark(p.t); var x, y, d = p.dev == null ? 1 : p.dev, by = 82; for (y = 14; y < by + 2; y++) for (x = 36; x < 156; x++) px(x, y, y > 66 ? [98, 74, 52] : mix([150, 128, 96], [96, 78, 62], (y - 14) / 52)); K.shoji(44, 18, 3, 3, 14, 12, 0.5); rect(120, 20, 26, 40, [70, 50, 38]); rect(122, 22, 22, 36, [28, 34, 46]);
-    K.small(62, by, 'okami', {}); K.small(84, by, 'soichi', {}); K.small(118, by, 'mina', {}); if (p.me) K.small(140, by, 'hero', {}); for (y = 14; y < by + 2; y++) for (x = 36; x < 156; x++) px(x, y, [236, 226, 200], (1 - d) * 0.98 + 0.1);
+    K.small(62, by, 'okami', {}); K.small(84, by, 'soichi', {}); K.small(118, by, 'mina', {}); if (p.me) { K.small(140, by, 'hero', {}); line(142, 71, 142, by, [150, 166, 178], 1); for (y = 73; y < by; y += 3) px(140, y, [70, 86, 104]); } for (y = 14; y < by + 2; y++) for (x = 36; x < 156; x++) px(x, y, [236, 226, 200], (1 - d) * 0.98 + 0.1);
     if (p.ghost) for (y = 62; y < 84; y++) for (x = 120; x < 136; x++) { var hd = Math.hypot((x - 128) / 5, (y - 70) / 5.4), fc = Math.hypot((x - 128) / 3, (y - 71) / 3.2), bd = y > 73 && Math.abs(x - 128) < 3 + (y - 73) * 0.3; if (hd < 1 || bd) px(x, y, fc < 1 ? [150, 126, 108] : hd < 1 ? YEL[2] : YEL[1], p.ghost); }
     rect(28, 6, 136, 8, [240, 236, 224]); rect(28, by + 2, 136, 24, [240, 236, 224]); rect(28, 6, 8, 102, [240, 236, 224]); rect(156, 6, 8, 102, [226, 220, 206]); poly([[70, 112], [76, 98], [90, 98], [94, 112]], SKIN[2]); vignette(96, 56, 104, 76, 0.35);
   };
