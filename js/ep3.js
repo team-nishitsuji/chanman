@@ -99,6 +99,7 @@
       await G.ask({ kind: 'choice', q: '七つくらいの、もうひとりの子どもは？', options: ['鈴ちゃんの友だちの、村の子', '助かったはずの、ミナの弟', '古川先生がつれてきた子'], answer: 1, hint: '泊まりに来た子。黄色い長ぐつ。右のまゆの傷。', wrongFor: { 0: '（村の子なら、いなくなったことが新聞にのるはずだ）', 2: '（新聞にあった大学の先生は、ひとりで泊まっていた）' } });
     });
     await m('（ミナの弟、ユウ。……宿を、出ていなかった）'); await m('（傷は、右のまゆ。右きき。長ぐつを残したまま。……それが、本物の、ユウだ）'); await S.dots(1400); SND.play('heart'); await m('（じゃあ。……はだしで、手鏡をにぎって、杉の木の下に立っていた子は。左ききで、左のまゆに傷のある、僕は）'); await m('（……僕は、だれだ）');
+    W.place('okami', A.hero.area, 0); var ar = W.AREAS[A.hero.area], lf = A.hero.x < (ar.x0 + ar.x1) / 2; A.okami.x = A.hero.x + (lf ? 20 : -20); A.okami.facing = lf ? -1 : 1; W.fade = 1; SND.play('door'); await G.wait(500); await m('（うしろで、ふすまの開く音がした）'); A.hero.facing = -A.okami.facing;
     await say('okami', 'ユウさま。鏡の間の鍵を、お持ちくださいまし。……どうしてでしょう。お渡ししなければ、と思いまして。', { label: '女将さん' }); SND.play('pick'); G.endExplore('n3d');
   }
 
@@ -171,10 +172,10 @@
   async function escape() {
     G.setMode(); FP.o = { hue: 1, lids: 0, mosaic: 0, white: 0, dark: 0 }; FP.show('run', { d: 0, crack: 0.2, fall: 1 }); await m('（みんなの声が聞こえる。……よく聞いて、走れ）');
     await G.chase({ echo: false, caught: '（ミナの手が、引きもどしてくれた。「こっちじゃない！」）', slow: '（天井が、落ちてくる。……立ち止まっている場合じゃない）', nodes: [
-      { text: '宗一さん「柱は、俺が持ってる。……下を、くぐれ！」', p: { crack: 0.4, fall: 1 }, options: [{ text: '柱の下を、くぐる ▲', ok: 1, after: '「……うまかったか、山女魚」「はい」「なら、いい」' }, { text: '引き返す ▼', bad: '（うしろの廊下は、もう、土の中だった）' }] },
-      { text: '（まっ暗だ。左の奥に、小さな明かり。右は、何も見えない）\n古川先生「こちらです。足もとに、気をつけて」', p: { dim: 0.45, crack: 0.6, fall: 1 }, options: [{ text: '◀ 明かりのほうへ', ok: 1, after: '「言い伝えの続きは、きみが書いてください」' }, { text: '暗いほうへ ▶', bad: '（つめたい泥に、足がしずんだ）' }] },
-      { text: '（ほこりで、何も見えない。……ちりん。右から、鈴の音）', sfx: 'chime', p: { crack: 0.8, fall: 1, dim: 0.7 }, options: [{ text: '◀ 左へ', bad: '（左の戸の向こうで、天井が落ちた）' }, { text: '鈴の音のほうへ ▶', ok: 1, after: '「お兄ちゃん、またね！」' }] },
-      { text: '（玄関が、見えた。戸が、開いている。……女将さんとミナが、両側から、押さえていた）', p: { crack: 1, fall: 1, ahead: { plate: 'ka' } }, options: [{ text: '戸口まで、走る ▲', ok: 1 }] }
+      { text: '宗一さん「柱は、俺が持ってる。……下を、くぐれ！」', p: { crack: 0.4, fall: 1, beam: 1 }, options: [{ text: '柱の下を、くぐる ▲', ok: 1, after: '「……うまかったか、山女魚」「はい」「なら、いい」' }, { text: '引き返す ▼', bad: '（うしろの廊下は、もう、土の中だった）' }] },
+      { text: '（まっ暗だ。左の奥に、小さな明かり。右は、何も見えない）\n古川先生「こちらです。足もとに、気をつけて」', p: { dim: 0.45, crack: 0.6, fall: 1, lamp: -1 }, options: [{ text: '◀ 明かりのほうへ', ok: 1, after: '「言い伝えの続きは、きみが書いてください」' }, { text: '暗いほうへ ▶', bad: '（つめたい泥に、足がしずんだ）' }] },
+      { text: '（ほこりで、何も見えない。……ちりん。右から、鈴の音）', sfx: 'chime', p: { crack: 0.8, fall: 1, dim: 0.5, fork: 1, bell: 1 }, options: [{ text: '◀ 左へ', bad: '（左の戸の向こうで、天井が落ちた）' }, { text: '鈴の音のほうへ ▶', ok: 1, after: '「お兄ちゃん、またね！」' }] },
+      { text: '（玄関が、見えた。戸が、開いている。……女将さんとミナが、両側から、押さえていた）', p: { crack: 1, fall: 1, genkan: 'open' }, options: [{ text: '戸口まで、走る ▲', ok: 1 }] }
     ] });
     FP.bg = 'dark'; FP.faces = { mina: { bg: 'dark' }, boy: { bg: 'dark' } }; FP.face('mina', { bg: 'dark', tears: 1, mouth: 'smile' }); SND.play('rumble'); await say('mina', '大きくなったね、ユウ。', { face: { tears: 1, mouth: 'smile' } }); await say('hero', '姉さんも、いっしょに……！'); await say('mina', 'ふりむかないで。……花、六本にしてね。', { face: { eyes: 'smile', tears: 1, mouth: 'smile' } }); await say('boy', 'さきに、いって。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'open' } }); heard('h_ike', 'ユウ', 'さきに、いって', '玄関で');
     FP.faces = null; FP.show('okami', { smile: 1 }); SND.play('fall'); G.shake(); await say('okami', 'ちゃんと、まんま――', { stay: 1 }); SND.play('rumble'); await say('okami', '――いきなさい。', { stay: 1 }); heard('h_iki', '女将さん', '……いきなさい', '玄関で'); await m('（あいだの言葉は、山の音で、聞こえなかった）'); await m('（背中を押す手は、いくつもあった。どれも、あたたかかった）'); SND.play('crash'); FP.o.white = 0; await FP.to('white', 1, 500); SND.level('none'); FP.show('black'); FP.o.white = 0; FP.o.dark = 0; await G.wait(2200);
