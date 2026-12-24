@@ -256,7 +256,7 @@
       var x;
       R(r.x0, B - 16, 30, 8, P(3)); R(r.x0, B - 16, 30, 1, P(5)); // dirt-floor step by the door
       R(r.x0 + 2, B - 70, 3, 56, P(3)); R(r.x0 + 5, B - 66, 14, 50, P(2)); for (var i = 0; i < 4; i++) R(r.x0 + 6, B - 62 + i * 12, 12, 1, P(4)); // front door, lattice
-      x = A(r, 19); R(x - 7, B - 40, 14, 28, P(4)); for (i = 0; i < 4; i++) R(x - 6, B - 38 + i * 6, 12, 1, P(6)); R(x - 1, B - 36, 2, 1, P(8)); R(x - 5, B - 17, 2, 3, P(10)); R(x - 5, B - 14, 3, 1, P(10)); R(x - 2, B - 17, 2, 3, P(10)); R(x - 2, B - 14, 3, 1, P(10)); // shoe cabinet, with a very small pair of boots at the bottom
+      x = A(r, 19); R(x - 7, B - 40, 14, 28, P(4)); for (i = 0; i < 4; i++) R(x - 6, B - 38 + i * 6, 12, 1, P(6)); R(x - 1, B - 36, 2, 1, P(8)); if (!W.state.flip) { R(x - 5, B - 17, 2, 3, P(10)); R(x - 5, B - 14, 3, 1, P(10)); R(x - 2, B - 17, 2, 3, P(10)); R(x - 2, B - 14, 3, 1, P(10)); } // shoe cabinet, with a very small pair of boots at the bottom
       x = A(r, 26); R(x - 2, B - 70, 4, 56, P(4)); R(x - 2, B - 70, 1, 56, P(6)); // the pillar where a wet coat can hang
       x = A(r, 70); R(x - 5, B - 53, 10, 15, P(9)); R(x - 5, B - 53, 10, 3, P(5)); R(x - 2, B - 48, 1, 6, P(3)); R(x + 1, B - 48, 1, 6, P(3)); // tear-off calendar
       x = A(r, 40); R(x - 22, B - 68, 44, 24, P(3)); // photo wall

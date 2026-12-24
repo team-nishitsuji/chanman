@@ -185,7 +185,7 @@
         keep[t.id] = 1;
         var n = labelNodes[t.id]; if (!n) { n = document.createElement('span'); n.className = 'lbl'; box.appendChild(n); labelNodes[t.id] = n; }
         var cls = 'lbl' + (t.kind === 'npc' ? ' npc' : '') + (t.fresh ? ' fresh' : ''); if (W.state.flip) s.x = W.VW - s.x; var key = s.x + ',' + s.y;
-        var lt = T(t.label); if (W.state.flip) lt = lt.replace(/[◀▶]/g, function (c) { return c === '◀' ? '▶' : '◀'; }); if (n.textContent !== lt) n.textContent = lt;
+        var lt = flipArrow(T(t.label)); if (n.textContent !== lt) n.textContent = lt;
         if (n.className !== cls) n.className = cls;
         if (n._k !== key) { n._k = key; n.style.left = (s.x / W.VW * 100) + '%'; n.style.top = (s.y / W.VH * 100) + '%'; }
       });
@@ -203,10 +203,11 @@
       actTarget = st[0]; act2Target = st[1] || null;
     }
     b2.classList.toggle('hidden', !act2Target);
-    if (act2Target) b2.innerHTML = '<small>' + T('階段') + '</small>' + esc(T(act2Target.label));
-    if (actTarget) { b.disabled = false; b.innerHTML = '<small>' + T(actTarget.kind === 'npc' ? '話す' : actTarget.kind === 'stair' ? '階段' : actTarget.kind === 'door' ? '入る' : actTarget.kind === 'leave' ? '出る' : '調べる') + '</small>' + esc(T(actTarget.label)); }
+    if (act2Target) b2.innerHTML = '<small>' + T('階段') + '</small>' + esc(flipArrow(T(act2Target.label)));
+    if (actTarget) { b.disabled = false; b.innerHTML = '<small>' + T(actTarget.kind === 'npc' ? '話す' : actTarget.kind === 'stair' ? '階段' : actTarget.kind === 'door' ? '入る' : actTarget.kind === 'leave' ? '出る' : '調べる') + '</small>' + esc(flipArrow(T(actTarget.label))); }
     else { b.disabled = true; b.innerHTML = '<small>' + T('移動') + '</small>' + T('行きたい所をタップ'); }
   }
+  function flipArrow(s) { return W.state.flip ? s.replace(/[◀▶]/g, function (c) { return c === '◀' ? '▶' : '◀'; }) : s; }
   $('act').addEventListener('click', function () { SND.init(); if (actTarget && !G.busy) G.interact(actTarget); });
   $('act2').addEventListener('click', function () { SND.init(); if (act2Target && !G.busy) G.interact(act2Target); });
 
