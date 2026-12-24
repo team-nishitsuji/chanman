@@ -82,13 +82,13 @@
     await m('（姿見に映るのは、部屋だけ。……僕は、まだ映っていない）');
   } });
   spot({ id: 'e1window', area: 'hiiragi', x: 408, y: 186, h: 24, w: 20, label: '窓', when: inCh('n1f'), use: async function () { await m('（雨戸が閉まっている。押しても、びくともしない）'); await m('（すきまから、釘の先が見える。嵐にそなえて、外から打ってあるんだ）'); G.clue('c_window'); } });
-  spot({ id: 'e1memo', art: 'memo', area: 'hiiragi', x: 492, y: 204, h: 6, w: 10, label: '先生のノート', when: inCh('n1f', 'n1g'), use: async function () {
+  spot({ id: 'e1memo', art: 'memo', area: 'hiiragi', x: 492, y: 198, h: 6, w: 10, label: '先生のノート', when: inCh('n1f', 'n1g'), use: async function () {
     if (!G.has('c_memo')) { await m('（机の上に、先生のノート。この谷の言い伝えが、びっしり書いてある）'); }
     await n('チャンマンは、鏡から来て、人の姿をまねる。\nだが、自分の言葉を持たない。だれかが先に言った言葉を、借りて話すだけだ。', { label: '先生のノート' });
     await n('うた。\nチャンマン　チャンマン　うしろの子\nまねして　ついてこい\nさきに――', { label: '先生のノート' });
     if (!G.has('c_song')) await m('（最後の一行は、とちゅうで切れている。女将さんなら、知っているだろうか）'); G.clue('c_memo');
   } });
-  spot({ id: 'e1tape', art: 'tape', area: 'hiiragi', x: 508, y: 204, h: 11, w: 10, label: '録音機', when: inCh('n1f', 'n1g'), use: async function () {
+  spot({ id: 'e1tape', art: 'tape', area: 'hiiragi', x: 508, y: 198, h: 11, w: 10, label: '録音機', when: inCh('n1f', 'n1g'), use: async function () {
     if (chap() === 'n1f') { if (!F('rewind')) { F('rewind', true); await m('（先生の録音機。録音のボタンが、押されたままだ）'); SND.play('hiss'); await m('（止めて、巻きもどす。……古い機械で、ずいぶん時間がかかりそうだ。あとで聞きにこよう）'); } else await m('（テープは、まだ巻きもどっているところだ）'); return; }
     if (G.has('t_tape')) { await m('（「きみ……その時計……」。そして、ガラスの鳴る音）'); return; }
     await m('（テープは、頭までもどっていた。再生ボタンを押す）'); SND.play('hiss'); await S.dots(900);

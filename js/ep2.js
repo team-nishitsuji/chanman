@@ -39,7 +39,7 @@
   spot({ id: 'e2shoes', area: 'chouba', x: 155, y: 288, h: 24, w: 12, label: '下駄箱', use: async function () { await m('（白い運動靴、僕の靴。……先生の靴は、どこにもない）'); await m('（いちばん下の段に、小さな黄色い長ぐつが一足。ずっと、ここにある）'); } });
   spot({ id: 'e2calendar', area: 'chouba', x: 206, y: 262, h: 14, w: 8, label: '日めくり', use: async function () { await n('24日\n火曜日', { label: '日めくり' }); await m('（領収書には「10月23日（金）」とあった。なのに、ここでは、きょうが火曜日だ）'); } });
   spot({ id: 'e2trays', area: 'hiroma', x: 300, y: 292, h: 10, w: 60, stand: 20, label: '膳', when: function () { return ST.dinner; }, use: async function () { await m('（夕食の膳が、もう並んでいる。……七つ）'); if (!G.has('d_trays')) { await m('（女将さん、宗一さん、ミナ、僕。食べるのは、四人なのに）'); await m('（ひとつは、鈴ちゃん。ひとつは、先生。……もうひとつは、小さな茶わんの、あの膳だ）'); await m('（先生のことを忘れているのに、膳だけは並べてしまうのか。……じゃあ、ゆうべから余っている、あの小さな膳は？）'); G.clue('d_trays'); await done2a(); } } });
-  spot({ id: 'e2room', area: 'hiiragi', x: 504, y: 204, h: 8, w: 20, label: '机', when: inCh('n2a'), use: async function () { if (G.has('d_room')) { await m('（ほこりが、うっすら積もっている）'); return; } await m('（机の上には、何もない。ノートも、録音機も。……ほこりが、うっすら積もっている）'); await m('（ふとんも、しいていない。何日も、だれも泊まっていない部屋だ）'); await m('（でも、僕は覚えている。ゆうべ、十一時の鐘が鳴ったすぐあと、ここで、ガラスが鳴った）'); G.clue('d_room'); await done2a(); } });
+  spot({ id: 'e2room', area: 'hiiragi', x: 504, y: 198, h: 8, w: 20, label: '机', when: inCh('n2a'), use: async function () { if (G.has('d_room')) { await m('（ほこりが、うっすら積もっている）'); return; } await m('（机の上には、何もない。ノートも、録音機も。……ほこりが、うっすら積もっている）'); await m('（ふとんも、しいていない。何日も、だれも泊まっていない部屋だ）'); await m('（でも、僕は覚えている。ゆうべ、十一時の鐘が鳴ったすぐあと、ここで、ガラスが鳴った）'); G.clue('d_room'); await done2a(); } });
   spot({ id: 'e2tall', area: 'hiiragi', x: 480, y: 204, h: 42, w: 16, stand: 13, label: '姿見', use: async function () {
     if (chap() === 'n2c' && F('planned') && F('rear') && !F('tall')) { await tallScene(); return; }
     await m(chap() === 'n2c' && F('washed') ? '（姿見に、机に向かう先生の背中が映っている。……まだ、「そのとき」じゃない）' : '（姿見には、だれも映っていない。僕も、映っていない）');
@@ -78,7 +78,7 @@
     await S.colour('trunk', { open: o }, { soichi: { bg: 'rain' } }, async function () {
       await m('（つぶれたトランクが、開いた。荷物は、三つ）');
       await G.look({ shot: 'trunk', p: { open: o }, need: ['box', 'paper', 'letter'], leave: 'もう、いいだろうか', enough: '宿へもどる', q: '気になる物を【タップ】。', spots: [
-        { id: 'box', x: 98, y: 56, w: 46, h: 32, use: async function () { if (o.box) { await m('（古い手鏡。ふちに、かわいた泥がついている）'); return; } o.box = 1; SND.play('door'); await m('（木の小箱。中には、赤いふちの、小さな手鏡がひとつ）'); await m('（……にぎると、手が覚えている。ずっと昔に、これを、強くにぎっていた）'); G.clue('d_handmirror'); } },
+        { id: 'box', x: 98, y: 56, w: 46, h: 32, use: async function () { if (o.box) { await m('（箱は、もう空だ。手鏡は、上着のポケットに入れた）'); return; } o.box = 1; SND.play('door'); await m('（木の小箱。中には、赤いふちの、小さな手鏡がひとつ）'); await m('（……にぎると、手が覚えている。ずっと昔に、これを、強くにぎっていた）'); o.box = 2; FP.show('trunk', { open: o }); G.clue('d_handmirror'); } },
         { id: 'paper', x: 146, y: 56, w: 30, h: 24, use: async function () { await m('（古い新聞の切りぬき。ぬれて、まっ黒だ。日付だけ、かすかに読める。……昭和、五十三年）'); if (!F('dry')) { F('dry', true); o.paper = 1; await say('soichi', '貸しな。かまどのそばで、乾かしといてやる。'); FP.show('trunk', { open: o }); } } },
         { id: 'letter', x: 42, y: 64, w: 38, h: 24, use: async function () { if (!G.hasPaper('p_aunt1')) { await m('（封筒。「ユウへ」と書いてある。……叔母さんの字だ）'); await G.readPaper('p_aunt1'); await m('（僕は、花を供えに来たんだ。毎年、二十年も。……「お名前のぶん」。だれの、名前？）'); G.clue('d_letter'); o.letter = 1; } else await m('（二枚目は、まだ、はがせそうにない）'); } }
       ] });
@@ -88,7 +88,7 @@
   }
   async function washScene() {
     F('washed', true); await m('（蛇口をひねって、手を洗う。……鏡には、やっぱり僕は映らない）'); await m('（……かわりに）'); SND.play('mirror');
-    await S.colour('talk', { who: 'furukawa', bg: 'mirror' }, null, async function () { FP.living = false; await m('（鏡の中で、古川先生が、歯をみがいていた）'); await say('hero', '先生！'); await S.dots(1100); await m('（聞こえていない。……先生は、口をゆすいで、にっこりして、出ていった）'); });
+    await S.colour('talk', { who: 'furukawa', bg: 'mirror', brush: 1 }, null, async function () { FP.living = false; await m('（鏡の中で、古川先生が、歯をみがいていた）'); await say('hero', '先生！'); await S.dots(1100); FP.p.brush = 0; await m('（聞こえていない。……先生は、口をゆすいで、にっこりした）'); FP.p.gone = 1; await m('（そして、出ていった。鏡の中は、からっぽになった）'); });
     await m('（振り返っても、だれもいない。……あれは、ゆうべの先生だ。夕方、ここで歯をみがいていたんだ）'); await m('（鏡の遅れが、とうとう、一日になった。いま鏡に映るのは、【ちょうど、きのうの、同じころ】）'); G.clue('d_day'); S.lag('1日', 86400);
     await m('（それなら……見たいときと、同じころに、その場にあった鏡の前に立てばいい）'); G.objective('見たいことを、どの鏡で、いつごろ見るか考える（推理する）'); ready();
   }
@@ -106,21 +106,21 @@
       await m('（二日めの夕食。先生の座っていた所が、ぽっかり空いている。……膳だけが、きちんと置いてある）'); await say('mina', 'ユウさん、お魚、貸して。骨、取ってあげる。'); await S.dots(700); await m('（ミナは、なれた手つきで、骨をよりわけて、小さくほぐしてくれた。……小さい子に、するみたいに）'); await say('mina', '……あれ？　わたし、なんで、こんなことしてるんだろ。', { face: { brow: 'sad', mouth: 'flat' } });
       var c = await G.choose(['ありがとう、と言う', 'だれかに、よくしてあげてた？']); if (c === 0) await say('mina', 'ううん。なんか、こうしないと、落ちつかなくて。'); else { await say('mina', 'だれかに……。うん。たぶん、毎日。', { face: { brow: 'sad', mouth: 'flat' } }); await m('（ミナの目が、いちばん小さな膳のほうへ、動いた）'); }
       await say('soichi', '山女魚だ。……きのうも、これだったか？　沢は、使えねえはずなんだがな。'); table({}); await say('okami', 'のこさずにね。ちゃんと、まんま食べてくださいましね。', { stay: 1 }); heard('h_manma2', '女将さん', 'ちゃんと、まんま食べてくださいましね', '二日めの夕食で'); await m('（みそ汁は、今夜も、湯気が立っているのに、熱くない）');
-    }); ['okami', 'soichi', 'mina'].forEach(function (k) { W.hide(k); }); folk(); W.place('hero', 'chouba', 184, -1); void back; W.snapCam(); W.fade = 1; ST.dinner = false; G.setTime('夜 九時まえ'); await m('（柱時計をにらんで、待った。……もうすぐ、九時だ）');
+    }); ['okami', 'soichi', 'mina'].forEach(function (k) { W.hide(k); }); folk(); W.place('hero', 'chouba', 184, 1); void back; W.snapCam(); W.fade = 1; ST.dinner = false; G.setTime('夜 九時まえ'); await m('（柱時計をにらんで、待った。……もうすぐ、九時だ）');
   }
   async function rearScene() {
     G.setTime('夜 九時ごろ'); await m('（運転席にすわる。バックミラーを、そっと、こちらへ向けた）');
     await S.colour('rear', { kid: 0 }, null, async function () {
       SND.level('car'); await m('（きのうの夜の、僕が映っている。前を見て、ハンドルをにぎっている）'); FP.p.blink = 1; await G.wait(180); FP.p.blink = 0; FP.p.talk = 1; await m('（口が、動いている。……だれかに話しかけるみたいに。「もうすぐ、着くよ」）'); FP.p.talk = 0; await S.dots(1200); SND.play('chime'); await G.wait(500); await FP.move('kid', 1, 2200); SND.play('heart'); await m('（……うしろの席に、だれか、いる）');
-      await m('（黄色いかっぱの、小さな子。両手を前に出して、そうっと、左へ回した。……ハンドルを、回すみたいに）'); FP.p.look = -1; FP.p.talk = 1; SND.play('skid'); await G.wait(900); await m('（鏡の中の僕が、さけぶ。……そこで、鏡は、暗くなった）'); await FP.to('dark', 1, 400); FP.o.dark = 0; FP.show('rear', { kid: 0, look: 0 }); FP.o.dark = 1; await FP.to('dark', 0, 300);
+      FP.p.hands = 1; FP.move('turnw', 1, 1800); await m('（黄色いかっぱの、小さな子。両手を前に出して、そうっと、左へ回した。……ハンドルを、回すみたいに）'); FP.p.look = -1; FP.p.talk = 1; SND.play('skid'); await G.wait(900); await m('（鏡の中の僕が、さけぶ。……そこで、鏡は、暗くなった）'); await FP.to('dark', 1, 400); FP.o.dark = 0; FP.show('rear', { kid: 0, look: 0 }); FP.o.dark = 1; await FP.to('dark', 0, 300);
       await m('（事故を起こしたのは、あの子だ。……でも、どうして。僕を、止めたかったのか？）'); G.clue('d_rear');
     }); SND.level('out'); F('rear', true); G.setTime('夜 十一時まえ'); await m('（体が、冷えきってしまった。……次は、十一時ごろ。ひいらぎの間の、姿見だ）'); G.objective('「ひいらぎの間」の姿見を見る');
   }
   async function tallScene() {
     SND.play('clock'); G.setTime('夜 十一時ごろ'); await S.dots(2300); await m('（十一時の鐘。……鏡の中の部屋に、明かりがともった）');
     await S.colour('tall', { k: 0, noGlasses: 1, turn: 1 }, { furukawa: { bg: 'dark' } }, async function () {
-      await m('（ゆうべの先生が、立っている。戸口のほうを見て、おどろいた顔をした。……ミナの姿をした、あれが入ってきたんだ）'); await m('（でも、先生は、逃げなかった。そのうしろの、低いところを見て……しゃがみこんだ）'); FP.p.hand = 1; SND.play('chime'); await m('（小さな手が、のびてきた。黄色い、そで）');
-      await m('（先生は、眼鏡を外して、たたみに置いた。レンズを、鏡へ向けて。……それから、その手を、とった）'); FP.p.noGlasses = 0; FP.p.turn = 0; await FP.move('k', 0.9, 3200); await m('（つれていかれたんじゃない。……先生は、自分から、行ったんだ）'); FP.p.gone = 1; await m('（最後に見えた横顔は、わらっていた。だれかに、会えたみたいに）'); G.clue('d_tall');
+      await m('（ゆうべの先生が、立っている。戸口のほうを見て、おどろいた顔をした。……ミナの姿をした、あれが入ってきたんだ）'); FP.move('low', 1, 900); await m('（でも、先生は、逃げなかった。そのうしろの、低いところを見て……しゃがみこんだ）'); FP.p.hand = 1; SND.play('chime'); await m('（小さな手が、のびてきた。黄色い、そで）');
+      await m('（先生は、眼鏡を外して、たたみに置いた。レンズを、鏡へ向けて。……それから、その手を、とった）'); FP.p.noGlasses = 0; await FP.move('low', 0, 700); FP.p.turn = 0; await FP.move('k', 0.9, 3200); await m('（つれていかれたんじゃない。……先生は、自分から、行ったんだ）'); FP.p.gone = 1; await m('（最後に見えた横顔は、わらっていた。だれかに、会えたみたいに）'); G.clue('d_tall');
     }); F('tall', true); await m('（あの小さな手は、だれだ。鈴の音がした。……鈴ちゃん、なのか？　それとも……）'); await say('soichi', 'お客さん。新聞、乾いたぞ。', { label: '宗一さんの声' }); G.endExplore('n2d');
   }
 
