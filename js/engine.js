@@ -156,9 +156,11 @@
     if (G.dest && performance.now() - G.dest.t < 600 && p.path.length) list.push({ x: G.dest.x, y: G.dest.y - 2, c: '#82828c' });
     return list;
   }
+  var mapWho = null; // the person a tap on the map walked up to
   function nearest() {
     var p = W.actors.hero; if (p.path.length) return null;
     var best = null, bd = 1e9;
+    if (mapWho && mapWho.area === p.area && Math.abs(mapWho.x - p.x) < 2) { best = G.targets().filter(function (t) { return t.actor === mapWho.who && t.area === p.area; })[0]; if (best) return best; best = null; }
     G.targets().forEach(function (t) {
       if (t.area !== p.area) return;
       var d = Math.abs(t.x - p.x); if (d > (t.reach || 22)) return;
@@ -215,7 +217,7 @@
     return true;
   };
   G.interact = function (t) {
-    var p = W.actors.hero;
+    var p = W.actors.hero; mapWho = null;
     if (t.kind === 'stair' || t.kind === 'leave') { if (!G.goTo(t.to, t.toX)) G.toast(blockedMsg(t.to)); return; }
     if (t.kind === 'door') {
       if (t.room.locked) { G.goTo(t.area, t.x, { then: function () { G.toast(t.room.lockMsg || '鍵がかかっている'); } }); return; }
@@ -244,7 +246,8 @@
     var ar = W.AREAS[area], x = Math.round((ar.x0 + ar.x1) / 2), who = Object.keys(W.actors).map(function (id) { return W.actors[id]; }).filter(function (a) { return a !== W.actors.hero && a.visible && a.area === area; });
     who.sort(function (a, b) { return (b.fresh ? 1 : 0) - (a.fresh ? 1 : 0); });
     if (who[0]) x = who[0].x - 19 >= ar.x0 + 4 ? who[0].x - 19 : who[0].x + 19;
-    return clearOf(area, x);
+    x = clearOf(area, x); mapWho = who[0] ? { who: who[0], area: area, x: x } : null;
+    return x;
   }
   function blockedMsg(area) { return (W.hooks.blocked && W.hooks.blocked(area)) || 'そこへは行けない'; }
   G.blockedMsg = blockedMsg;
