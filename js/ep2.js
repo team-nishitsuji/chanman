@@ -160,9 +160,10 @@
     ] });
     await FP.to('dark', 1, 300); FP.hide(); await m('（玄関のかんぬきを外して、雨の中へ飛び出した。車も、杉の木も通りすぎて、まっ暗な道を走る）');
   }
+  spot({ id: 'e2lean', art: 'lean', area: 'chouba', x: 162, y: 290, h: 50, w: 22, label: '鏡', when: function () { return !!ST.lean && chap() === 'n2f'; }, use: async function () { await m('（……大きな、鏡だ）'); } });
   async function loopHome() {
     W.place('hero', 'out', 14, 1); W.snapCam(); W.fade = 1; SND.level('out'); G.setMode(); await G.wait(900); await m('（……明かりが見えた。人の家だ。助かった……）'); await W.walk('hero', 'out', 56); await m('（石の灯籠。木の札。……「かさね屋」）'); SND.play('heart'); await m('（まっすぐ逃げたはずなのに。ここへ、もどってきてしまった）');
-    W.fade = 1; W.place('hero', 'chouba', 150, 1); W.snapCam(); SND.level('in'); await G.wait(800); await m('（宿の中は、しんとしている。玄関の柱に、いつのまにか、大きな鏡が立てかけてあった）'); await m('（鏡の中に、小さな背中が見える。……僕が、息をのむ）');
+    W.fade = 1; ST.lean = true; W.place('hero', 'chouba', 150, 1); W.snapCam(); SND.level('in'); await G.wait(800); await m('（宿の中は、しんとしている。玄関の柱に、いつのまにか、大きな鏡が立てかけてあった）'); await m('（鏡の中に、小さな背中が見える。……僕が、息をのむ）');
     await S.colour('glassboy', { turn: 0 }, null, async function () { await m('（黄色いかっぱの、小さな子。……ゆっくり、振り向いた）'); SND.play('mirror'); FP.p.turn = 1; await G.wait(900); await m('（七つくらいの、男の子。まゆの傷が、僕と、同じ側にある）'); await say('hero', '……僕、か。七つの、ころの。'); var c = await G.choose(['左手を、上げてみる', 'じっと、見つめる']); if (c === 0) { await S.dots(1000); FP.p.hand = 1; SND.play('mirror'); await m('（鏡の子も、手を上げた。……鏡に映したみたいに、同じ側の手を）'); await G.wait(500); } else { await S.dots(1500); await m('（鏡の子も、じっと見ている。何か、言いたそうに）'); } FP.p.talk = 1; await G.wait(900); FP.p.talk = 0; await m('（口が、動いた。声は、聞こえない。……「か、え、し、て」）'); G.clue('d_boy'); await G.wait(500); });
   }
 

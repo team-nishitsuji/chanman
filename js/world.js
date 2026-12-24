@@ -302,7 +302,7 @@
     hiiragi: function (r, P, lit, B) {
       win(A(r, 8), B - 64, 24, 26, P, lit); tokonoma(A(r, 44) - 14, B, P);
       var x = A(r, 104) - 22; R(x, B - 16, 44, 4, P(4)); R(x, B - 16, 44, 1, P(7)); R(x + 2, B - 12, 2, 4, P(3)); R(x + 40, B - 12, 2, 4, P(3)); // desk
-      for (var i = 0; i < 5; i++) R(x + 14 + i * 4, B - 20 - (i % 2) * 2, 3, 4 + (i % 2) * 2, P(i % 2 ? 9 : 7)); // books
+      if (!window.G || G.ep === 'ep1') for (var i = 0; i < 5; i++) R(x + 14 + i * 4, B - 20 - (i % 2) * 2, 3, 4 + (i % 2) * 2, P(i % 2 ? 9 : 7)); // books
     },
     monooki: function (r, P, lit, B) {
       for (var i = 0; i < 2; i++) R(A(r, 6 + i * 12), B - 22 - (i % 2) * 8, 14, 10 + (i % 2) * 8, P(3 + (i % 2)));
@@ -538,6 +538,7 @@
     letter: function (x, y) { R(x - 5, y - 3, 10, 3, GR[11]); R(x - 3, y - 2, 6, 1, GR[7]); },
     wrap: function (x, y) { R(x - 6, y - 3, 12, 3, GR[10]); R(x - 4, y - 2, 3, 1, GR[6]); R(x + 1, y - 2, 3, 1, GR[6]); },
     bolt: function (x, y) { R(x - 10, y, 20, 4, GR[2]); R(x - 9, y + 1, 18, 2, GR[9]); R(x - 5, y - 1, 2, 6, GR[6]); R(x + 4, y - 1, 2, 6, GR[6]); }, // a heavy bar across the front door
+    lean: function (x, y) { R(x - 12, y - 50, 24, 50, GR[2]); R(x - 11, y - 49, 22, 48, GR[8]); R(x - 9, y - 47, 18, 44, GR[1]); R(x - 6, y - 40, 1, 5, GR[6]); R(x - 5, y - 44, 1, 5, GR[6]); R(x + 4, y - 20, 1, 6, GR[5]); }, // a tall mirror leaning on the post
     glasses: function (x, y) { R(x - 17, y + 2, 15, 3, GR[8]); R(x - 14, y + 1, 9, 1, GR[9]); R(x - 16, y + 4, 13, 1, GR[5]); R(x + 1, y + 2, 3, 3, GR[11]); R(x + 2, y + 3, 1, 1, GR[4]); R(x + 4, y + 3, 1, 1, GR[10]); R(x + 5, y + 2, 3, 3, GR[11]); R(x + 6, y + 3, 1, 1, GR[4]); }, // the cloth off the mirror, and a pair of glasses
     memo: function (x, y) { R(x - 7, y - 2, 6, 2, GR[11]); R(x, y - 2, 6, 2, GR[11]); R(x - 1, y - 1, 1, 1, GR[6]); R(x - 5, y - 1, 3, 1, GR[7]); R(x + 2, y - 1, 3, 1, GR[7]); },
     tape: function (x, y) { R(x - 7, y - 9, 14, 9, GR[6]); R(x - 7, y - 9, 14, 1, GR[9]); R(x - 5, y - 7, 4, 4, GR[10]); R(x + 1, y - 7, 4, 4, GR[10]); R(x - 4, y - 6, 2, 2, GR[2]); R(x + 2, y - 6, 2, 2, GR[2]); R(x - 5, y - 2, 6, 1, GR[9]); R(x + 4, y - 2, 1, 1, GR[11]); },
