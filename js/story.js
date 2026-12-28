@@ -64,6 +64,16 @@
       }
     };
   };
+  // someone comes to where he is: in at the door of the room, and up to him. Someone already in the room only turns round. Says whether they had to come
+  S.comes = async function (id) {
+    var h = A.hero, ar = W.AREAS[h.area], r = ar.room, a = A[id];
+    if (a.visible && a.area === h.area) { a.facing = h.x >= a.x ? 1 : -1; h.facing = -a.facing; return false; }
+    var free = function (x) { return x > ar.x0 + 4 && x < ar.x1 - 4 && !Object.keys(A).some(function (k) { return k !== id && k !== 'hero' && A[k].visible && A[k].area === h.area && Math.abs(A[k].x - x) < 13; }); };
+    var d = r ? r.inDoors[0] : h.x + 60, s = d >= h.x ? 1 : -1, x = [s * 20, -s * 20, s * 34, -s * 34, s * 48].map(function (q) { return h.x + q; }).filter(free)[0]; if (x == null) x = h.x + s * 20;
+    W.place(id, r ? 'c' + r.f : h.area, r ? r.doors[0] : h.x + s * 60, 1); SND.play('slide'); await G.wait(250); h.facing = s;
+    await new Promise(function (ok) { var p = W.route(a, h.area, x); if (!p) { a.area = h.area; a.x = x; a.y = ar.y; ok(); return; } a.path = p; a.moving = true; a.onArrive = ok; });
+    a.facing = h.x >= a.x ? 1 : -1; h.facing = -a.facing; return true;
+  };
   S.rain = function () { W.overlay = function () {
     if (W.viewArea !== 'out' && W.viewArea !== 'ura') return; var ox = W.viewArea === 'ura' ? Math.round(W.cam.x) : 0; for (var i = 0; i < 74; i++) { var k = (W.t * (2.1 + (i % 5) * 0.23) + i * 0.377) % 1, x = ox + ((i * 37) % 168) - Math.round(k * 12), y = 222 + Math.round(k * 88) - 6; W.R(x, y, 1, 4, i % 3 ? 'rgba(163,163,167,0.34)' : 'rgba(232,232,234,0.42)'); }
     for (i = 0; i < 12; i++) if ((Math.floor(W.t * 9) + i * 5) % 7 < 2) W.R(ox + (i * 31 + Math.floor(W.t * 9) * 17) % 144, 301 + i % 5, 2, 1, 'rgba(198,198,201,0.5)');

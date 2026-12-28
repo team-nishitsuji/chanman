@@ -123,8 +123,8 @@
           var nf = hf + dir; if (nf < 0 || nf > 2) return;
           var portal = W.PORTALS.filter(function (pp) { return pp.id === stp[0] + Math.min(hf, nf); })[0];
           if (!portal || !W.portalOpen(portal)) return;
-          var sx = stp[0] === 'W' ? (dir > 0 ? 104 : 114) : (dir > 0 ? 548 : 538);
-          out.push({ id: 'stair:' + stp[0] + dir, kind: 'stair', area: har.id, x: sx, bottom: dir > 0 ? HB - 20 : HB + 9, w: 14, h: 13, reach: 30, dir: dir,
+          var topF = hf === 2, sx = stp[0] === 'W' ? (dir > 0 || topF ? 104 : 114) : (dir > 0 || topF ? 548 : 538); // on the top floor the down arrow hangs over the stairwell
+          out.push({ id: 'stair:' + stp[0] + dir, kind: 'stair', area: har.id, x: sx, bottom: dir > 0 ? HB - 20 : topF ? HB - 34 : HB - 3, w: 14, h: 13, reach: 30, dir: dir,
             label: G.trf(dir > 0 ? '▲ {0}階へ' : '▼ {0}階へ', nf + 1), to: 'c' + nf, toX: stp[1] });
         });
       });

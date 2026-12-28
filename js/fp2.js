@@ -79,17 +79,16 @@
     // nose, mouth
     if (kid) { px(cx + 1, hy + 11, sk(1)); px(cx, hy + 11, sk(2)); } else { line(cx + sd, hy + 3, cx + 2 * sd, hy + 8, sk(2 - tone), 1); px(cx - 1, hy + 9, sk(1)); px(cx + 2, hy + 9, sk(1)); }
     if (o.blush) { oval(cx - 10, hy + 10, 3.4, 2, [236, 160, 130]); oval(cx + 10, hy + 10, 3.4, 2, [220, 140, 112]); }
-    var my = hy + (kid ? 15 : 14), mc = o.lip || [150, 74, 62], mo = o.talk ? Math.floor(t * 9) % 3 : 0, mt = o.mouth || 'flat';
-    if (mt === 'smile') { line(cx - 4, my, cx + 4, my, mc, 1); px(cx - 5, my - 1, mc); px(cx + 5, my - 1, mc); } else if (mt === 'sad') { line(cx - 3, my, cx + 3, my, mc, 1); px(cx - 4, my + 1, mc); px(cx + 4, my + 1, mc); } else if (mt === 'grin') { for (i = -7; i <= 7; i++) { px(cx + i, my - Math.round(Math.abs(i) * 0.45), [70, 20, 26]); if (Math.abs(i) < 6) px(cx + i, my + 1 - Math.round(Math.abs(i) * 0.45), i % 2 ? [240, 236, 226] : [200, 196, 188]); px(cx + i, my + 2 - Math.round(Math.abs(i) * 0.45), [70, 20, 26]); } } else if (mt === 'open') { oval(cx, my + 1, 3.4, 2.6, [84, 24, 28]); } else line(cx - 3, my, cx + 3, my, mc, 1);
-    if (mo) rect(cx - 2, my, 5, 1 + mo, [84, 24, 28]);
+    var my = hy + (kid ? 15 : 14), mc = o.lip || [150, 74, 62], mo = o.talk ? b.talkOf(t) : 0, mt = o.mouth || 'flat';
+    if (mt === 'grin') { for (i = -7; i <= 7; i++) { px(cx + i, my - Math.round(Math.abs(i) * 0.45), [70, 20, 26]); if (Math.abs(i) < 6) px(cx + i, my + 1 - Math.round(Math.abs(i) * 0.45), i % 2 ? [240, 236, 226] : [200, 196, 188]); px(cx + i, my + 2 - Math.round(Math.abs(i) * 0.45), [70, 20, 26]); } } else b.mouthAt(cx, my, mt, mo, mc, sk(1));
     if (o.beard) for (i = 0; i < 26; i++) px(cx - 9 + rnd(i, 91) * 19, my + 2 + rnd(i, 92) * 6, sk(1), 0.7);
   }
   // the cast, in one place
   var CAST = {
-    mina: { hair: 'pony', wear: 'blouse', wearC: [[110, 48, 50], [168, 74, 66], [206, 110, 88]], blush: 1, lip: [196, 78, 72], mouth: 'smile' },
+    mina: { hair: 'pony', wear: 'blouse', wearC: [[110, 48, 50], [168, 74, 66], [206, 110, 88]], blush: 1, lip: [182, 84, 72], mouth: 'smile' },
     soichi: { hair: 'cap', wear: 'chef', wearC: [[140, 146, 150], [190, 192, 188], [228, 226, 214]], brow: 'stern', beard: 1, tone: 1 },
     furukawa: { hair: 'slick', hairC: [104, 98, 98], hairS: [160, 154, 150], wear: 'suit', wearC: [[56, 46, 40], [92, 76, 60], [126, 106, 82]], glasses: 1, old: 1, mouth: 'smile' },
-    suzu: { hair: 'twin', kid: 1, wear: 'dress', wearC: [[120, 34, 40], [176, 52, 50], [214, 84, 66]], blush: 1, lip: [196, 78, 72] },
+    suzu: { hair: 'twin', kid: 1, wear: 'dress', wearC: [[120, 34, 40], [176, 52, 50], [214, 84, 66]], blush: 1, lip: [182, 84, 72] },
     boy: { hair: 'hood', kid: 1, wear: 'raincoat', scarR: 1, lost: 1 },
     police: { hair: 'police', wear: 'police', wearC: [[24, 30, 54], [40, 50, 84], [66, 80, 122]], brow: 'up', tone: 0 }
   };
@@ -123,7 +122,7 @@
     var l = o.laugh, d = o.down, E = [40, 26, 28];
     [[-3], [3]].forEach(function (e) { var ex = cx + e[0]; if (l) { px(ex - 1, hy + 1, E); px(ex, hy, E); px(ex + 1, hy + 1, E); } else if (d) { px(ex - 1, hy + 1, E); px(ex, hy + 1, E); px(ex + 1, hy + 1, E); } else { px(ex, hy, E); px(ex, hy + 1, E); } });
     if (id === 'furukawa') { [[-3], [3]].forEach(function (e) { px(cx + e[0] - 2, hy, [80, 70, 66]); px(cx + e[0] + 2, hy, [80, 70, 66]); px(cx + e[0], hy + 3, [80, 70, 66]); }); }
-    if (l) { rect(cx - 2, hy + 4, 5, 2, [96, 28, 30]); } else rect(cx - 1, hy + 5, 3, 1, [150, 74, 62]);
+    if (l) { rect(cx - 2, hy + 4, 5, 1, [236, 226, 208]); rect(cx - 1, hy + 5, 3, 1, [38, 18, 22]); px(cx - 3, hy + 3, [150, 74, 62]); px(cx + 3, hy + 3, [150, 74, 62]); } else rect(cx - 1, hy + 5, 3, 1, [150, 74, 62]);
     if (o.eat) { line(cx + 3, hy + 6, cx + 10, hy + 9, [150, 90, 50], 1); oval(cx - 4, hy + 11, 4, 2.4, [236, 232, 220]); }
   }
   function tray(cx, y, k, kidBowl, st, t) { var w = 13 * k; poly([[cx - w, y - 4 * k], [cx + w, y - 4 * k], [cx + w + 2 * k, y + 3 * k], [cx - w - 2 * k, y + 3 * k]], [96, 32, 28]); line(cx - w, y - 4 * k, cx + w, y - 4 * k, [150, 58, 44], 1); rect(cx - w, y + 3 * k, 2 * k, 3 * k, [48, 18, 18]); rect(cx + w - 2 * k, y + 3 * k, 2 * k, 3 * k, [48, 18, 18]); oval(cx - 6 * k, y - 3 * k, (kidBowl ? 2.6 : 3.8) * k, 2.6 * k, kidBowl ? [120, 170, 190] : [70, 90, 130]); oval(cx - 6 * k, y - 4.6 * k, (kidBowl ? 2.2 : 3.2) * k, 1.6 * k, [244, 242, 230]); oval(cx + 5 * k, y - 2.6 * k, 3.4 * k, 2.2 * k, [60, 26, 22]); oval(cx + 5 * k, y - 3.4 * k, 2.6 * k, 1.2 * k, [150, 98, 52]); if (st && k > 1) for (var i = 0; i < 10; i++) { var q = (t * 0.35 + rnd(i + cx, 7)) % 1; add(cx + 5 * k + Math.sin(q * 7 + i) * 3, y - 5 * k - q * 18, [120, 122, 120], 0.5 * (1 - q)); } }
@@ -259,7 +258,7 @@
     poly([[cx - 8 * s, by - 44 * s], [cx + 8 * s, by - 44 * s], [cx + 15 * s, by - 9 * s], [cx - 15 * s, by - 9 * s]], null, 1, function (x) { return x < cx - 3 ? C[2] : x < cx + 5 ? C[1] : C[0]; }); if (p.turn !== 0) line(cx, by - 40 * s, cx, by - 9 * s, YEL[0], 1);
     [[-1], [1]].forEach(function (e) { var q = e[0]; if (p.hand && q < 0) { line(cx - 9 * s, by - 38 * s, cx - 17 * s, by - 54 * s, C[2], Math.round(5 * s)); oval(cx - 18 * s, by - 58 * s, 3 * s, 3.4 * s, SKIN[3]); } else { line(cx + q * 9 * s, by - 38 * s, cx + q * 15 * s, by - 18 * s, q < 0 ? C[2] : C[0], Math.round(5 * s)); oval(cx + q * 15.5 * s, by - 15 * s, 2.6 * s, 2.8 * s, SKIN[2]); } });
     oval(cx, by - 54 * s, 13 * s, 14 * s, null, function (nx) { return nx < -0.2 ? C[2] : nx < 0.5 ? C[1] : C[0]; });
-    if (p.turn !== 0) { oval(cx, by - 52 * s, 9.4 * s, 10 * s, null, function (nx) { return nx > 0.3 ? SKIN[2] : SKIN[3]; }); for (var x = -9; x <= 9; x++) rect(cx + x * s, by - 62 * s, s + 0.6, (3 + (x + 20) % 3) * s, [40, 30, 32]); var E = [28, 18, 22]; [[-1], [1]].forEach(function (e) { if (p.eyes === 'shut') line(cx + e[0] * 4 * s - 1.6 * s, by - 51 * s, cx + e[0] * 4 * s + 1.6 * s, by - 51 * s, E, 1); else { oval(cx + e[0] * 4 * s, by - 51 * s, 1.5 * s, 2 * s, E); px(cx + e[0] * 4 * s - 1, by - 52 * s, [255, 255, 250]); } }); line(cx - 6 * s, by - 58 * s, cx - 4 * s, by - 53 * s, [255, 236, 214], 1); if (p.mouth === 'smile') { line(cx - 2 * s, by - 46 * s, cx + 2 * s, by - 46 * s, [150, 74, 62], 1); px(cx - 3 * s, by - 47 * s, [150, 74, 62]); px(cx + 3 * s, by - 47 * s, [150, 74, 62]); } else if (p.talk && Math.floor((p.t || 0) * 8) % 2) oval(cx, by - 46 * s, 1.6 * s, 1.4 * s, [84, 24, 28]); else line(cx - 1.5 * s, by - 46 * s, cx + 1.5 * s, by - 46 * s, [150, 74, 62], 1); }
+    if (p.turn !== 0) { oval(cx, by - 52 * s, 9.4 * s, 10 * s, null, function (nx) { return nx > 0.3 ? SKIN[2] : SKIN[3]; }); for (var x = -9; x <= 9; x++) rect(cx + x * s, by - 62 * s, s + 0.6, (3 + (x + 20) % 3) * s, [40, 30, 32]); var E = [28, 18, 22]; [[-1], [1]].forEach(function (e) { if (p.eyes === 'shut') line(cx + e[0] * 4 * s - 1.6 * s, by - 51 * s, cx + e[0] * 4 * s + 1.6 * s, by - 51 * s, E, 1); else { oval(cx + e[0] * 4 * s, by - 51 * s, 1.5 * s, 2 * s, E); px(cx + e[0] * 4 * s - 1, by - 52 * s, [255, 255, 250]); } }); line(cx - 6 * s, by - 58 * s, cx - 4 * s, by - 53 * s, [255, 236, 214], 1); if (p.mouth === 'smile') { line(cx - 2 * s, by - 46 * s, cx + 2 * s, by - 46 * s, [150, 74, 62], 1); px(cx - 3 * s, by - 47 * s, [150, 74, 62]); px(cx + 3 * s, by - 47 * s, [150, 74, 62]); } else if (p.talk && Math.floor((p.t || 0) * 8) % 2) oval(cx, by - 46 * s, 1.6 * s, 1.4 * s, [38, 18, 22]); else line(cx - 1.5 * s, by - 46 * s, cx + 1.5 * s, by - 46 * s, [150, 74, 62], 1); }
   }
   // one of the household, seen whole from the front. s: height scale. o: {top, low, hair, skirt, cap, bun, pony, arms: 'up' | -1 | 1}
   function folkFig(cx, by, s, o) {

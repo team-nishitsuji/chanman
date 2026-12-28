@@ -348,7 +348,7 @@
       done = !!r;
     }); if (!done) return;
     await m('（相沢ユウ、27歳。仕事は、テープ起こし。東京から、この峠へ来た）'); await m('（……でも、「なぜ」だけが、わからない。白い花を、だれに持ってきたんだろう）'); await m('（それに、あの新聞。二日先の世界で、僕は、まだ見つかっていない）');
-    F('name', true); G.CHARS.hero.name = '相沢ユウ'; G.endExplore('n1t');
+    F('name', true); G.CHARS.hero.name = '相沢ユウ'; await m(A.hero.area === 'hiiragi' ? '（わかったことを、だれかに聞いてほしくなった。……ちょうど、先生がいる）' : '（わかったことを、だれかに聞いてほしくなった。……二階の「ひいらぎの間」に、まだ明かりがついている。古川先生の部屋だ）'); G.endExplore('n1t');
   }
   async function wayOut() {
     var ok = false, spec = { title: '先生は、どこから出ていったのか', q: '出口は四つ。通っていない所を、手がかりで消していく。', hint: '「内側から」「だれも通っていない」「外から釘」。どの出口の話か、くらべてみよう。', pool: ['c_bolt', 'c_shoes', 't_back', 'c_window', 'c_glasses', 'm_echo', 'm_shadow'], wrong: '（それでは、そこを消せない）',
@@ -359,7 +359,7 @@
           { id: 'mirror', name: '部屋の姿見', answer: true, by: {} }
         ] };
     await G.phase(async function () { ok = await G.eliminate(spec); }); if (!ok) return;
-    await m('（玄関でも、裏口でも、窓でもない。残ったのは……）'); await m('（姿見の、真ん前。レンズを鏡へ向けて落ちていた、眼鏡）'); SND.play('mirror'); await m('（先生は……【鏡の中】へ、行ったんだ）'); await m('（ありえない。……でも、ほかの道は、全部消えた）'); await m('（部屋に来たのは、だれだ。先生のテープに、残っているかもしれない）'); G.endExplore('n1g');
+    await m('（玄関でも、裏口でも、窓でもない。残ったのは……）'); await m('（姿見の、真ん前。レンズを鏡へ向けて落ちていた、眼鏡）'); SND.play('mirror'); await m('（先生は……【鏡の中】へ、行ったんだ）'); await m('（ありえない。……でも、ほかの道は、全部消えた）'); await m('（部屋に来たのは、だれだ。先生のテープに、残っているかもしれない）'); if (A.hero.area !== 'hiiragi') await m('（二階の、先生の部屋へもどった）'); G.endExplore('n1g');
   }
   async function whose() {
     var spec = { title: 'だれの言葉か', who: 'ミナの言葉', q: '同じ言葉を、先に言っていたのは、だれ？', lines: [
@@ -397,7 +397,7 @@
     SND.tension(false);
   }
   async function ending() {
-    G.setTime('日づけが変わるころ'); A.hero.facing = -1; await say('mina', 'もう、こわかったあ！　ずっと、ガラスの向こうでさけんでたんだよ。だれも気づいてくれないし！'); await m('（本物のミナは、よくしゃべった。……そして、ちゃんと、みんなといっしょに笑った）'); await E.afterTalk(); A.hero.facing = 1; await say('okami', 'ご無事で、なによりでした。……あら、もう、日が変わりますね。');
+    G.setTime('日づけが変わるころ'); W.fade = 1; await m('（ふらつくミナをささえて、一階の玄関まで下りた。女将さんが、起きて待っていてくれた）'); A.hero.facing = -1; await say('mina', 'もう、こわかったあ！　ずっと、ガラスの向こうでさけんでたんだよ。だれも気づいてくれないし！'); await m('（本物のミナは、よくしゃべった。……そして、ちゃんと、みんなといっしょに笑った）'); await E.afterTalk(); A.hero.facing = 1; await say('okami', 'ご無事で、なによりでした。……あら、もう、日が変わりますね。');
     SND.play('page'); await m('（女将さんが、日めくりを一枚、やぶった）'); await n('24日\n火曜日', { label: '日めくり' }); await m('（……火曜日？　きょうは、金曜日だったはずだ。あしたは、土曜日のはずなのに）'); G.clue('c_tuesday'); await say('okami', 'あしたも、雨でしょうねえ。道があくまで、どうぞ、いらしてくださいまし。');
     A.hero.facing = -1; await say('hero', 'ミナさん。おふろの鏡に「かえして」って書いたのは、きみ？'); await S.dots(800); await say('mina', 'え？　「かえして」なんて、書いてないよ。'); SND.play('heart'); await say('mina', 'わたし、「出して」って、たたいてただけだもん。'); await m('（じゃあ、あれを書いたのは、だれだ。何を、返してほしいんだ）');
     await G.wait(300); W.fade = 1; W.hide('mina'); W.hide('okami'); W.place('hero', 'kikyo', 252, 1); W.snapCam(); await G.wait(900); await m('（部屋にもどると、鏡台の布が、落ちていた）'); await m('（鏡に、いまの僕は、映っていない。……鏡の遅れが、長くなっている）'); SND.play('mirror');

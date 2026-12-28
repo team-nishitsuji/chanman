@@ -334,8 +334,8 @@
       });
       line(cx + 1, hy + 3, cx + 2, hy + 8, SKIN[2], 1); px(cx - 1, hy + 9, SKIN[1]); px(cx + 2, hy + 9, SKIN[1]);
       oval(cx - 10, hy + 9, 3.4, 2, null, function () { return [236, 176, 142]; });
-      var mo = p.talk ? (Math.floor(t * 9) % 3) : 0, mc = [158, 52, 50]; line(cx - 4, hy + 14, cx + 4, hy + 14, mc, 1); if (sm > 0.4) { px(cx - 5, hy + 13, mc); px(cx + 5, hy + 13, mc); } if (mo) rect(cx - 2, hy + 14, 5, 1 + mo, [84, 24, 28]); line(cx - 2, hy + 15 + mo, cx + 2, hy + 15 + mo, [204, 96, 84], 1);
-      line(cx - 3, hy + 18 + mo * 0.4, cx + 3, hy + 18 + mo * 0.4, SKIN[2], 1);
+      var mo = p.talk ? talkOf(t) : 0; mouthAt(cx, hy + 14, sm > 0.4 ? 'smile' : 'flat', mo, [150, 74, 62], SKIN[1]); if (!mo) line(cx - 2, hy + 15, cx + 2, hy + 15, [206, 134, 104], 1);
+      line(cx - 3, hy + 18, cx + 3, hy + 18, SKIN[2], 1);
       // lantern on top of everything, and its light
       rect(lx + 1, ly - 24, 1, 10, [60, 38, 26]); line(lx + 1, ly - 24, lx + 14, ly - 20, [96, 62, 34], 2); line(lx + 14, ly - 20, lx + 14, ly + 6, [96, 62, 34], 2);
       oval(lx + 1, ly, 13, 15, null, function (nx, ny, xx, yy) { var rib = (yy - ly + 60) % 4 < 1, k = clamp(1.12 - Math.hypot(nx, ny * 0.8), 0, 1); return rib ? mix([176, 96, 28], [246, 190, 90], k) : mix([222, 140, 44], [255, 246, 206], k * 1.2); });
@@ -365,6 +365,26 @@
       out[oi + 3] = 255;
     }
   }
+  // ------------------------------------------------------------------ mouths, for everyone. The opening always stays inside the lips, lip corner to lip corner, and is
+  // nearly black with a row of teeth above it: a narrow dark red block that comes and goes under the lips reads as a tongue.
+  // mt: flat|smile|sad|open. mo: 0 closed, 1 half open, 2 open
+  var TALK = [1, 2, 1, 0, 1, 2, 0, 1, 1, 0, 2, 1, 0];
+  function talkOf(t) { return TALK[Math.floor((t || 0) * 6.5) % TALK.length]; }
+  function mouthAt(cx, my, mt, mo, lip, shade) {
+    var IN = [38, 18, 22], TE = [236, 226, 208], i; cx = Math.round(cx); my = Math.round(my);
+    function row(y, w, c) { for (i = -w; i <= w; i++) px(cx + i, y, c); }
+    if (mt === 'open') { var h = mo === 1 ? 2 : 3; row(my - 1, 2, lip); row(my, 3, IN); for (var k = 1; k < h; k++) row(my + k, k === h - 1 ? 2 : 3, IN); px(cx - 4, my, lip); px(cx + 4, my, lip); row(my + h, 2, shade); return; }
+    if (mt === 'smile') {
+      px(cx - 5, my - 1, lip); px(cx + 5, my - 1, lip);
+      if (!mo) { row(my, 4, lip); return; }
+      row(my, 4, IN); row(my, 3, TE); if (mo === 1) { row(my + 1, 3, lip); return; }
+      px(cx - 4, my, lip); px(cx + 4, my, lip); row(my + 1, 3, IN); row(my + 2, 2, lip); return;
+    }
+    if (mt === 'sad') { px(cx - 4, my + 1, lip); px(cx + 4, my + 1, lip); }
+    row(my, 3, lip); if (!mo) return;
+    if (mo === 1) { row(my, 3, IN); row(my + 1, 2, shade); return; }
+    row(my - 1, 2, lip); row(my, 3, IN); row(my + 1, 2, IN); row(my + 2, 2, shade);
+  }
   root.FPX = { W: W, H: H, draw: function (name, p, out, o) { SHOT[name](p || {}); finish(out, o); }, wiperPeriod: WP, SHOT: SHOT,
-    b: { px: px, add: add, mul: mul, rect: rect, line: line, oval: oval, poly: poly, sprite: sprite, clear: clear, glow: glow, mix: mix, clamp: clamp, rnd: rnd, SKIN: SKIN, bark: bark, digits: digits, mirrorEyes: mirrorEyes, bouquet: bouquet, dash: dash, wheelAndHands: wheelAndHands, pillars: pillars, scale: function (kr, kg, kb) { for (var i = 0; i < N; i++) { R[i] *= kr; G[i] *= kg; B[i] *= kb; } } } };
+    b: { px: px, add: add, mul: mul, rect: rect, line: line, oval: oval, poly: poly, sprite: sprite, clear: clear, glow: glow, mix: mix, clamp: clamp, rnd: rnd, SKIN: SKIN, mouthAt: mouthAt, talkOf: talkOf, bark: bark, digits: digits, mirrorEyes: mirrorEyes, bouquet: bouquet, dash: dash, wheelAndHands: wheelAndHands, pillars: pillars, scale: function (kr, kg, kb) { for (var i = 0; i < N; i++) { R[i] *= kr; G[i] *= kg; B[i] *= kb; } } } };
 })(typeof window !== 'undefined' ? window : globalThis);

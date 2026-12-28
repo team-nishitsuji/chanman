@@ -357,6 +357,18 @@
     if (dir < 0) R(556, B - 74, 6, 4, W.dimV ? GR[3] : GR[8]); // bare bulb on the back stairs
   }
 
+  // the top floor: nothing goes up from here. The wall runs on to the end of the corridor, and at its foot is a well with the steps going down into the dark
+  function stairwell(dir) {
+    var B = base(2), i; function Q(x, y, w, h, c) { R(dir > 0 ? x : 652 - x - w, y, w, h, c); }
+    Q(80, B - 72, 56, 64, GR[5]); Q(80, B - 72, 56, 2, GR[3]); Q(80, B - 38, 56, 30, GR[4]); Q(80, B - 38, 56, 1, GR[6]);
+    Q(100, B - 63, 16, 13, GR[2]); Q(101, B - 62, 14, 11, GR[1]); Q(107, B - 62, 1, 11, GR[3]); Q(101, B - 57, 14, 1, GR[3]); Q(99, B - 50, 18, 1, GR[7]); // a window on the night
+    Q(86, B - 23, 41, 1, GR[7]); Q(86, B - 22, 41, 14, GR[0]);
+    for (i = 0; i < 6; i++) { var x = 120 - i * 6, y = B - 21 + i * 2; Q(x, y, 6, 1, GR[Math.max(3, 9 - i)]); Q(x, y + 1, 6, 2, GR[Math.max(1, 5 - i)]); if (i < 5) Q(x, y + 3, 6, Math.max(1, 11 - i * 2), GR[Math.max(1, 3 - i)]); }
+    for (i = 0; i < 34; i++) { Q(125 - i, B - 37 + Math.round(i * 0.36), 1, 2, GR[8]); if (i % 7 === 5) Q(125 - i, B - 35 + Math.round(i * 0.36), 1, 14, GR[6]); }
+    Q(126, B - 41, 3, 33, GR[7]); Q(125, B - 43, 5, 2, GR[9]); Q(126, B - 41, 1, 33, GR[8]);
+    if (dir < 0) R(556, B - 74, 6, 4, W.dimV ? GR[3] : GR[8]); // bare bulb on the back stairs
+  }
+
   function drawOutside() {
     cx.fillStyle = GR[1]; cx.fillRect(0, 0, VW, VH);
     for (var i = 0; i < 14; i++) { var sx = (i * 47) % WW, sy = 196 + (i * 29) % 30; R(sx, sy, 1, 1, (Math.floor(W.t * 0.7 + i) % 5) ? GR[4] : GR[6]); }
@@ -420,8 +432,7 @@
     cx.fillStyle = GR[0]; cx.fillRect(0, 0, VW, VH);
     R(80, B - 80, 492, 72, GR[4]);
     R(82, B - 80, 488, 4, GR[2]);
-    drawStairs(80, 1, f); drawStairs(572, -1, f);
-    if (f === 2) { R(84, B - 70, 48, 4, GR[2]); R(526, B - 70, 42, 4, GR[2]); }
+    if (f === 2) { stairwell(1); stairwell(-1); } else { drawStairs(80, 1, f); drawStairs(572, -1, f); }
     R(136, B - 72, 380, 64, GR[5]); R(136, B - 72, 380, 2, GR[3]); R(136, B - 38, 380, 30, GR[4]); R(136, B - 38, 380, 1, GR[6]);
     ROOMS.forEach(function (r) {
       if (r.f !== f || r.annex) return;

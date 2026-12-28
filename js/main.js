@@ -34,7 +34,7 @@
   }
   async function play(o) {
     G.hush(); SND.init(); SND.ambient(true); $('title').classList.add('hidden'); FP.tick = null; FP.hide(); G.place = null; W.forceView = null; W.place('hero', 'out', 54, 1); W.follow('hero'); G.hideTip();
-    var res = null, ch; if (o.st) { G.st = o.st; res = o.st.pos; ch = o.st.chapter; G.setLast(o); } else { G.st = fresh(o.ep); ch = EPS[o.ep].first; }
+    var res = null, ch; if (o.st) { G.st = o.st; res = o.st.pos; ch = o.st.chapter; G.setLast(o); } else { G.st = fresh(o.ep); ch = EPS[o.ep].first; var at = location.hash.slice(4, 7); if (G.cleared(o.ep) && EPS[o.ep].chapters[at] && at !== ch) { ch = at; ['clues', 'papers'].forEach(function (k) { (EPS[o.ep].must[k] || []).forEach(function (c) { if (G.st[k].indexOf(c) < 0) G.st[k].push(c); }); }); if (/all/.test(location.hash)) { G.st.papers.push('p1122', 'p_s53b', 'p_aunt2', 'p_s9', 'p_ato'); G.st.clues.push('e_scar', 'e_boots', 'e_lips', 'e_post', 'e_suzu', 'e_rice', 'e_comb', 'e_soichi'); } } }
     G.drawTrust(); G.setTime(G.st.time || ''); if (G.st.lag) G.setLag(G.st.lag[0], G.st.lag[1]); else G.setLag(null); G.showTrust(!!o.st && G.st.mistakes > 0); G.CHARS.hero.name = (o.ep !== 'ep1' || G.st.flags.name) ? '相沢ユウ' : 'ユウ';
     await G.run(o.ep, ch, res);
     // the night is over
@@ -45,4 +45,10 @@
   }
   G.boot = async function () { G.st = G.newState(); G.drawTrust(); var next = null; for (;;) { G.exploring = false; G.busy = 0; G.setMode(); if (!next) { G.ep = null; G.st = G.newState(); next = await title(); } next = await play(next); } };
   G.boot();
+  if (/auto/.test(location.hash)) { var box = document.createElement('div'), last = '', t0 = 0; box.id = 'chk'; box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;font-size:9px;opacity:.5;max-height:90px;overflow:hidden;pointer-events:none'; document.body.appendChild(box);
+    var cur = '', seen = 0, t1 = 0;
+    setInterval(function () { var l = $('line').textContent, ch = document.querySelectorAll('#choices button').length && !$('choices').classList.contains('hidden'), n = $('next').classList.contains('show');
+      if (l.indexOf(cur) !== 0 || !cur) { if (cur && !seen && cur.replace(/[…（）]/g, '')) add(cur, '*' + (Date.now() - t1)); cur = ''; seen = 0; } if (l !== cur) { cur = l; t1 = Date.now(); } if (ch || n) seen = 1;
+      if (ch) return; if (!n || !$('modal').classList.contains('hidden')) { t0 = 0; return; } if (!t0) t0 = Date.now(); if (Date.now() - t0 > 200 + l.length * 8) { t0 = 0; document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); } }, 60);
+    function add(l, k) { var d = document.createElement('p'); d.style.margin = 0; d.textContent = k + ($('speaker').textContent ? $('speaker').textContent + '：' : '') + l + ' [' + (FP.on ? FP.shot : G.place || '') + ']'; box.insertBefore(d, box.firstChild); while (box.children.length > 6) box.removeChild(box.lastChild); } }
 })();

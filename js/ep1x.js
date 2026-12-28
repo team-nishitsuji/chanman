@@ -68,7 +68,7 @@
       await say('furukawa', 'ユウくん。言い伝えというものはね、たいてい、聞きまちがいで、できているんですよ。'); await say('furukawa', 'だれかが言って、となりの人が、聞く。少しだけ、ちがう字を、あてる。……百年もたてば、まるで別の話だ。'); await say('furukawa', 'だから、わたしは、もとの音をさがしているんです。いちばん、はじめに。だれが、だれに、何と言ったのか。'); heard('h_oto', '古川先生', 'いちばん、はじめに。だれが、だれに、何と言ったのか', '先生の部屋で');
       await m('（もとの、音。……その言葉が、なぜか、胸に残った）');
     });
-    SND.play('bell'); await say('okami', 'ユウさま。お風呂が、わきましたよ。', { label: '女将さんの声' }); await say('furukawa', 'さあ、行ってらっしゃい。……ありがとう。いい耳を、していますね。');
+    SND.play('bell'); await say('okami', 'ユウさま。お風呂が、わきましたよ。', { label: '女将さんの声' }); await say('furukawa', 'さあ、行ってらっしゃい。……ありがとう。いい耳を、していますね。'); await m('（先生に頭を下げて、一階へ下りた）');
   }
   CH.n1t = { label: '先生のテープ', walk: false, setup: function () { S.clear(1); MIR.hiiragi.covered = true; MIR.kikyo.covered = true; W.place('hero', 'hiiragi', 470, 1); W.place('furukawa', 'hiiragi', 490, -1); G.objective(''); S.lag('1拍', 0.9); }, run: async function () { await tapeWork(); return 'n1e'; } };
 
