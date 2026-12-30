@@ -96,7 +96,7 @@
       var C = E.chapters[ch], fresh = G.st.chapter !== ch; if (fresh && G.st.chapter) { G.exploring = false; }
       G.st.chapter = ch; C.setup(!!resume); S.rain();
       if (resume && resume.area && W.AREAS[resume.area] && C.walk !== false) { var ar = W.AREAS[resume.area], r = ar.room; if (!(r && r.locked)) { W.place('hero', resume.area, 0, 1); A.hero.x = Math.max(ar.x0, Math.min(ar.x1, resume.x)); } }
-      S.level(A.hero.area); W.snapCam(); W.fade = 1; if (!resume) G.save(); resume = null;
+      S.level(A.hero.area); W.snapCam(); W.fade = 1; if (!resume) { HIST.head(G.tr(C.label)); G.save(); } if (C.fork) HIST.keep(C.fork, G.lastRec()); resume = null;
       ch = await C.run();
       G.exploring = false; G.setMode();
     }
@@ -109,6 +109,8 @@
   // keep what tonight leaves for the nights after
   S.keep = function (ep) { try { localStorage.setItem('chanman.carry.' + ep + '.v2', JSON.stringify({ clues: G.st.clues, clueText: G.st.clueText, papers: G.st.papers, heard: G.st.heard, people: G.st.people, flags: G.st.flags })); } catch (e) { } S.carry[ep] = JSON.parse(JSON.stringify(G.st)); };
   S.carry = {};
+  // which way was taken at a fork, tonight or on a night before: 1, 2, or 0 when it is not known
+  S.way = function (id) { for (var f = G.st.flags; f; f = f.old) if (f[id]) return f[id]; return 0; };
   S.kept = function (ep) { if (S.carry[ep]) return S.carry[ep]; try { return JSON.parse(localStorage.getItem('chanman.carry.' + ep + '.v2')) || null; } catch (e) { return null; } };
   S.from = function (st, ep, must) { // begin a night with the notebook of the last one. `must` is what every way through that night leaves behind
     var k = S.kept(ep) || {}; st.clues = (k.clues || []).slice(); st.papers = (k.papers || []).slice(); st.heard = (k.heard || []).slice(); st.people = k.people || {}; st.clueText = k.clueText || {}; st.flags = { old: k.flags || {} };

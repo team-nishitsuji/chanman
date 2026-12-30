@@ -15,7 +15,7 @@
     if (FP.living) { alive -= dt; if (alive < 0) { FP.p.blink = FP.p.still ? 0 : 1; if (alive < -0.15) { FP.p.blink = 0; alive = 2.6 + Math.random() * 2.4; } } }
     draw();
   }
-  function paused() { return !$('modal').classList.contains('hidden'); } // the menu is open: the road and the corridor wait
+  function paused() { return HIST.isOpen() || !$('modal').classList.contains('hidden'); } // the menu is open: the road and the corridor wait
   function draw() { FP.p.t = FP.t; if (FP.living) FP.p.talk = !!G.typing && FP.voice; FPX.draw(FP.shot, FP.p, img.data, FP.o); cx.putImageData(img, 0, 0); }
   requestAnimationFrame(loop);
   FP.show = function (name, p) { FP.shot = name; FP.p = p || {}; FP.on = true; FP.living = name === 'talk' || name === 'okami'; cv.classList.remove('hidden'); draw(); };
@@ -61,7 +61,7 @@
   cv.addEventListener('pointercancel', function () { press = null; });
   // the same with the arrow keys: a small frame moves over the picture, and Space or Enter picks what is under it
   var ARROW = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }, down = {};
-  function open() { return FP.looking && $('modal').classList.contains('hidden'); }
+  function open() { return FP.looking && !HIST.isOpen() && $('modal').classList.contains('hidden'); }
   document.addEventListener('keydown', function (e) {
     if (!open()) return; if (ARROW[e.key]) { e.preventDefault(); e.stopPropagation(); down[e.key] = true; aim(3); return; }
     if ((e.key === ' ' || e.key === 'Enter') && !(document.activeElement && document.activeElement.tagName === 'BUTTON' && !FP.cursor)) { e.preventDefault(); e.stopPropagation(); if (e.repeat) return; if (!FP.cursor) aim(0); else FP.looking({ x: FP.cursor.x, y: FP.cursor.y }, true); }
@@ -194,7 +194,7 @@
       var hint = miss >= 2 && N.hint ? '\n' + N.hint : '', limit = (N.sec || 14) * 1000 * (1 + miss * 0.4) * (G.pace == null ? 1 : Math.max(0.2, G.pace)), done = false, t0 = performance.now(), iv;
       var c = await Promise.race([G.choose(N.options.map(function (o) { return o.text; }), N.text + hint), new Promise(function (r) { iv = setInterval(function () { if (done) return; var k = (performance.now() - t0) / limit; if (document.hidden || paused()) { t0 += 100; return; } bar.firstChild.style.width = Math.max(0, 100 - k * 100) + '%'; if (k >= 1) r(-1); }, 100); })]);
       done = true; clearInterval(iv); bar.firstChild.style.width = '0'; spd = 1;
-      if (c >= 0 && N.options[c].ok) { if (N.options[c].after) { G.show(N.options[c].after); await G.wait(Math.max(1300, Math.min(4200, 600 + N.options[c].after.length * 105))); } miss = 0; i++; continue; }
+      if (c >= 0 && N.options[c].ok) { if (N.options[c].after) { G.show(N.options[c].after); HIST.inner(N.options[c].after); await G.wait(Math.max(1300, Math.min(4200, 600 + N.options[c].after.length * 105))); } miss = 0; i++; continue; }
       miss++; G.show(''); keep({ chaser: 0.9, face: 0, kid: spec.kid, stop: 1 }); SND.play('sting'); G.shake(); await G.wait(500); await to('dark', 1, 250);
       await G.m(c < 0 ? (spec.slow || '（迷っているうちに、足音が、すぐうしろに来た）') : N.options[c].bad); await G.m(spec.caught || '（つめたい手が、肩にふれた。……ふりほどいて、また走る）'); FP.o.dark = 0;
     }

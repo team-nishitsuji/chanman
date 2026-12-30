@@ -153,9 +153,22 @@
       await say('hero', 'ミナさん。きみは、ひとりで来たんじゃない。'); await say('mina', 'え？　ひとりだよ。……たぶん。', { face: { mouth: 'smile', brow: 'none' } });
       await G.phase(async function () { await G.ask({ kind: 'clue', q: 'ひとりじゃなかったと、わかる物は？', answer: 'd_ticket', pool: ['d_ticket', 'd_handmirror', 'd_trays', 'c_license', 'd_letter'], hint: 'ミナのリュックに、入っていた物。', who: 'mina', wrong: 'うーん……それが、わたしと、どう関係あるの？' }); });
       await say('mina', 'あ、バスの切符。大人と……小人。……だれの、だっけ。'); await say('mina', '手を、つないでた。黄色い、かっぱで……。', { face: { mouth: 'open', eyes: 'wide', brow: 'sad' } }); SND.play('heart'); await say('mina', '弟。……弟が、いる。わたしの弟、ユウっていうの。'); G.clue('d_brother'); heard('h_brother', 'ミナ', '弟が、いる。わたしの弟、ユウっていうの', 'かえでの間で'); await say('mina', 'どうしよう、わたし、忘れてた。……ねえ、ユウは、どこ？　ぶじなの？');
-      await G.phase(async function () { await G.ask({ kind: 'choice', q: '弟のことを、どう伝える？', options: ['新聞の「弟だけが、見つかった」を見せる', '「きみの弟は、かくれんぼをしている」と言う', '何も言わない'], answer: 0, hint: '本当に、読んだことだけを。', who: 'mina', wrongFor: { 1: 'かくれんぼは、鈴ちゃんでしょ。……ねえ、ごまかさないで。', 2: 'だまらないで。……おねがい。' } }); });
+    }, [96, 60]);
+  }
+  // a fork: showing her the paper, or only listening
+  async function sister2() {
+    await S.colour('talk', { who: 'mina', bg: 'room', brow: 'sad', mouth: 'open' }, { mina: { bg: 'room', brow: 'sad', mouth: 'flat' } }, async function () {
+      var c = await G.fork('cm2', '「ねえ、ユウは、どこ？　ぶじなの？」\nミナに、どう答えよう。', ['新聞の「弟だけが、見つかった」を見せて、ぜんぶ話す', '自分のことは言わずに、弟の話を聞く']); F('cm2', c + 1);
+      if (c) {
+        await say('hero', '……どんな、弟さんだったの。'); await say('mina', 'ユウ？　……なまいき！　すぐ泣くくせに、自分のほうが、おにいちゃんだって言うの。', { face: { eyes: 'smile', mouth: 'smile' } }); await say('mina', '七つになったから、切符は自分で買うって、きかなくて。「しょうにん、いちまい！」って、ものすごい声で。', { face: { eyes: 'smile', mouth: 'open' } }); await m('（覚えていない。……七つの僕がしたことなのに。ひとつも、思い出せない）');
+        await say('mina', 'わたしね。……三階は、ひとりで行くから、ついてくるなって、言っちゃった。', { face: { eyes: 'down', brow: 'sad', mouth: 'flat' } }); await say('mina', 'あの子、ついてきちゃったかな。', { face: { eyes: 'open', brow: 'sad' } }); await m('（のどまで、出かかった。「助かったよ」。「僕だよ」。……でも、そのわけも、言わなければいけなくなる）'); await say('hero', 'もし、弟さんに会えたら。……何て、言う？'); await say('mina', '「おそくなって、ごめんね」。それから……「ちゃんと、ごはん、食べてた？」', { face: { eyes: 'smile', brow: 'sad' } });
+        await S.dots(1200); await say('hero', '……食べてたよ。ちゃんと。カレーに、ちくわが入ってるけど。'); await say('mina', '……え。', { face: { eyes: 'wide', brow: 'up', mouth: 'open' } }); await say('mina', 'どうして、知ってるの。……叔母さんの、カレー。', { face: { eyes: 'wide', brow: 'up' } }); await m('（言って、しまった）'); await say('mina', 'ユウさん。……ユウ、なの？', { face: { brow: 'sad', mouth: 'open', eyes: 'wide' } }); await m('（うなずくと、ミナは笑って、それから、ぼろぼろ泣いた）'); await say('mina', 'ばか。……先に、言ってよ。', { face: { tears: 1, mouth: 'smile', eyes: 'smile' } });
+        await say('hero', '毎年、花を持って、ここへ来てるんだ。五本。……二十年。'); await say('mina', '二十年……。そっか。わたしは、帰れなかったんだね。', { face: { tears: 1, eyes: 'down', mouth: 'flat' } }); await m('（何も、言えなかった。ミナも、それ以上は、聞かなかった）'); await say('mina', 'こんなに、大きくなって。……五本、だね。うん。五本で、いいんだよね。', { face: { tears: 1, eyes: 'open', mouth: 'smile' } });
+      } else {
       await say('mina', '……よかった。ユウは、助かったんだ。', { face: { tears: 1, mouth: 'smile', eyes: 'open' } }); await say('hero', 'うん。……大きくなって、毎年、花を持って、ここへ来てる。'); await say('mina', 'え……？'); await say('hero', '僕だよ。……姉さん。');
-      await S.dots(1400); await say('mina', '……ユウ、なの？　こんなに、大きくなって。'); await E.twenty(); await m('（ミナの手が、僕の顔にのびてくる。左のまゆの、傷のところに）'); await say('mina', 'この傷……。あれ？　……でも、弟の傷はね、右の……', { face: { brow: 'sad', mouth: 'open', eyes: 'wide', tears: 0 } }); heard('h_scar', 'ミナ', '弟の傷はね、右の……', 'かえでの間で');
+      await S.dots(1400); await say('mina', '……ユウ、なの？　こんなに、大きくなって。'); await E.twenty();
+      }
+      await m('（ミナの手が、僕の顔にのびてくる。左のまゆの、傷のところに）'); await say('mina', 'この傷……。あれ？　……でも、弟の傷はね、右の……', { face: { brow: 'sad', mouth: 'open', eyes: 'wide', tears: 0 } }); heard('h_scar', 'ミナ', '弟の傷はね、右の……', 'かえでの間で');
       SND.play('tick'); await S.dots(1600); FP.p.still = true; FP.p.eyes = 'blank'; FP.p.mouth = 'flat'; await m('（柱時計の音が、止まった）'); await say('mina', 'ここは、かさね屋でございます。'); SND.play('heart'); await say(null, 'ここは、かさね屋でございます。', { label: '廊下の声' }); await say(null, 'ここは、かさね屋でございます。', { label: '下の階の声' }); await m('（宿じゅうの声が、同じ言葉を、くり返している）'); await say('hero', '姉さん！'); await m('（……廊下で、足音がした。僕の足音に、そっくりな）');
     });
   }
@@ -205,7 +218,9 @@
       { id: 'inn', q: 'この宿のこと', f: async function () { await say('okami', 'わたくしで、五代目になります。山が崩れるたびに、建て直してきたそうですよ。'); await say('okami', 'チャンマンの話も、そのたびに、増えていったとか。……不思議でございますね。鬼の話なのに、うちの祖母は、いつも、泣きながら話すんです。'); await m('（鬼の話を、泣きながら……？）'); } }
     ], async function () { await say('okami', '外は、ひどい雨ですこと。……なんでしょうねえ、胸が、ざわざわいたします。'); });
   }, run: async function () { return S.walkabout('宗一さんから、乾いた新聞を受けとる', '真夜中'); } };
-  CH.n2e = { label: '姉さん', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); W.place('mina', 'kaede', 338, -1); G.showTrust(true); G.objective(''); S.lag('1日', 86400); }, run: async function () { G.setTime('真夜中'); await G.wait(400); await say('mina', 'あれ、ユウさん。どうしたの、まじめな顔して。'); await sister(); return 'n2f'; } };
+  CH.n2e = { label: '姉さん', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); W.place('mina', 'kaede', 338, -1); G.showTrust(true); G.objective(''); S.lag('1日', 86400); }, run: async function () { G.setTime('真夜中'); await G.wait(400); await say('mina', 'あれ、ユウさん。どうしたの、まじめな顔して。'); await sister(); return 'n2x'; } };
+  E.forks = [{ id: 'cm2', ch: 'n2x', name: 'ミナの部屋で、弟を思い出したとき', ways: 2 }];
+  CH.n2x = { label: '弟のこと', fork: 'cm2', walk: false, setup: function () { CH.n2e.setup(); }, run: async function () { G.setTime('真夜中'); await sister2(); return 'n2f'; } };
   CH.n2f = { label: 'もうひとりの僕', walk: false, setup: function () { S.clear(2); W.place('hero', 'kaede', 326, 1); G.showTrust(false); G.objective(''); S.lag('7日', 604800); }, run: async function () { G.setTime('真夜中'); await flee(); return 'n2g'; } };
 
   E.deduceReady = function () { var c = chap(); if (c === 'n2c') return F('washed') && !F('planned'); if (c === 'n2d') return G.hasPaper('p_s53a') && G.hasPaper('p1027') && G.has('d_ticket'); return false; };

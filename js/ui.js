@@ -156,6 +156,20 @@
       });
     });
   };
+  // the page of one cleared story: from the first line, from a fork, or only to read. Resolves a record, 'new' or null
+  G.again = async function (ep) {
+    for (;;) {
+      var got = G.load(ep), F = EPS[ep].forks || [], list = [], act = [];
+      if (got) { list.push('つづきから'); act.push('go'); }
+      list.push('はじめから'); act.push('new');
+      F.forEach(function (f) { if (!G.forkRec(f.id)) return; var n = HIST.seen(f.id).length; list.push({ text: '分かれ道から　' + f.name, cls: 'fork', tag: n >= f.ways ? 'どちらの道も見た' : 'まだ見ていない道があります' }); act.push(f); });
+      if (HIST.has(ep)) { list.push({ text: '前に読んだ文章を読み返す', cls: 'sub' }); act.push('read'); }
+      list.push({ text: 'もどる', cls: 'sub' }); act.push(null);
+      var a = act[await G.choose(list, EPN[ep] + '「' + EPS[ep].title + '」' + (got ? '\nとちゅうの記録があります。はじめから、または分かれ道から遊ぶと、書きかわります。' : ''))];
+      if (a === 'read') { await new Promise(function (r) { HIST.onclose = r; if (!HIST.open(ep)) r(); }); continue; }
+      if (a === 'go') return got; if (a && a.id) return G.forkRec(a.id); return a;
+    }
+  };
   G.menu = function (idle) {
     return new Promise(function (resolve) {
       function done() { resolve(); }
@@ -163,7 +177,7 @@
       U.openModal('メニュー', null, function (body) {
         if (G.st && G.st.chapter) body.appendChild(btn('ここまでを、残す', 'btn wide', function () { G.closeModal('save'); }));
         if (G.st && G.st.chapter && !idle) body.appendChild(el('p', 'dim small', '話や推理のとちゅうで残すと、その場面の少し前から始まります。'));
-        body.appendChild(btn('これまでの会話', 'btn wide', function () { G.closeModal('log'); }));
+        body.appendChild(btn('これまでの文章を読み返す', 'btn wide', function () { G.closeModal('log'); }));
         var s = btn('', 'btn wide', function () { SND.setOn(!SND.isOn()); lab(); }); function lab() { s.textContent = T('音：') + T(SND.isOn() ? 'あり' : 'なし'); } lab(); body.appendChild(s);
         var sp = [['ゆっくり', 40], ['ふつう', 26], ['はやい', 12]], t = btn('', 'btn wide', function () { var i = sp.map(function (x) { return x[1]; }).indexOf(G.speed); G.speed = sp[(i + 1) % 3][1]; try { localStorage.setItem('chanman.speed', G.speed); } catch (e) { } lab2(); }); function lab2() { t.textContent = T('文字の速さ：') + T((sp.filter(function (x) { return x[1] === G.speed; })[0] || sp[1])[0]); } lab2(); body.appendChild(t);
         body.appendChild(btn('クレジット・権利表記', 'btn wide', function () { G.closeModal('about'); }));

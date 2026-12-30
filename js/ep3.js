@@ -169,6 +169,22 @@
       table({ eat: { boy: 1 }, laugh: { suzu: 1, soichi: 1, furukawa: 1, mina: 1, okami: 1, boy: 1 } }); SND.play('pick'); await m('（みんなが、笑った。ひとりも、遅れずに）'); await G.wait(500);
       await E.farewell(table); SND.play('rumble'); G.shake(); table({ dim: 0.35 }); await G.wait(900); await m('（明かりが、ゆれた。山が、鳴っている）'); await say('soichi', '……来たな。あんたは、行け。まだ、生きてるんだからよ。');
       await say('hero', 'でも、僕は……。人間ですら、ない。鏡に映ってただけの……。'); await S.dots(1200); await say('mina', 'ばか。', { face: { mouth: 'flat', brow: 'stern' } }); await say('mina', '二十年、毎年、花を持ってきてくれたの、だれ？　切符をさがして、わたしに弟を思い出させてくれたの、だれ？', { face: { brow: 'sad', tears: 1 } }); await say('boy', 'きみも、ユウだよ。ぼくが「いって」って言って、いってくれた、ユウ。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'open' } }); table({ dim: 0.35 }); FP.o.mosaic = 3; await m('（……何も、言えなかった。涙で、膳が、にじんで見えた）'); FP.o.mosaic = 0; await say('boy', 'はんぶんこ、しよ。名前。', { label: 'ユウ', face: { eyes: 'smile', mouth: 'smile' } });
+    });
+  }
+  // a fork: the last thing asked of him before he goes
+  async function beforeRun() {
+    var ALL = ['soichi', 'okami', 'furukawa', 'mina', 'boy', 'suzu']; function table(p) { var q = { at: ALL }; for (var k in p) q[k] = p[k]; FP.show('dinner', q); FP.living = false; }
+    var U = function (f) { return { label: 'ユウ', face: f }; };
+    await S.colour('dinner', { at: ALL, dim: 0.35 }, { mina: { bg: 'room' }, soichi: { bg: 'room', brow: 'none' }, furukawa: { bg: 'room' }, suzu: { bg: 'room', mouth: 'smile' }, boy: { bg: 'room' } }, async function () {
+      await m('（はんぶんこの、名前。……それをもらったら、僕は、行かなければならない）'); SND.play('rumble'); G.shake(); var c = await G.fork('cm3', 'また、山が鳴った。', ['「行かない。……ここに、いる」', '「行くよ。……でも、忘れないように、何かひとつ」']); F('cm3', c + 1);
+      if (c === 0) {
+        await say('hero', '行かない。……ここに、いる。ここが、僕の家だ。'); await say('soichi', 'ばか言え。', { face: { brow: 'stern' } }); table({ dim: 0.4 }); await S.dots(1400); await m('（だれも、動かない。山だけが、鳴っている）'); await say('boy', '……じゃあさ。チャンマン、しよ。', U({ eyes: 'open', mouth: 'smile' })); await say('boy', 'いっかいだけ。きみが、まえの子。ぼくが、まねっこ。', U({ eyes: 'smile', mouth: 'smile' }));
+        await m('（膳のあいだの、せまい所で、向かいあって立つ。……左手を上げようとして、やめた。わかっている。先に動いた子は、帰らなければならない）'); await S.dots(1500); await m('（ユウは、じっと立っている。……あの夜と、同じだ）'); await say('boy', 'うごかないよ。ぼく、じょうずだもん。二十年、まってたんだから。', U({ eyes: 'open', mouth: 'flat' })); await m('（すまして言うものだから、笑ってしまった。……笑ったら、肩が、動いた）'); SND.play('chime'); await say('suzu', 'あ！　お兄ちゃん、うごいた！', { face: { eyes: 'smile', mouth: 'open' } });
+        await say('boy', 'さきに　うごいた　おまえが　かえれ。', U({ eyes: 'smile', mouth: 'smile' })); SND.play('pick'); await m('（ぱちん。……小さな手が、僕の手に、合わさった）'); await m('（負けたんじゃ、ない。帰っていいと、言ってもらったんだ）');
+      } else {
+        await say('hero', '行くよ。……でも、忘れないように、何かひとつ、持っていって、いいかな。'); await say('boy', 'んー……。', U({ eyes: 'down', mouth: 'flat' })); await m('（ユウは、ポケットをさぐって、黄色いボタンをひとつ、つまみ出した）'); await say('boy', 'これ、あげる。', U({ eyes: 'open', mouth: 'smile' })); await say('hero', 'いいの？　やっと、もどってきたのに。'); await say('boy', 'いいの。ぼくは、もう、みつけてもらったもん。', U({ eyes: 'smile', mouth: 'smile' })); SND.play('pick'); await m('（てのひらの上で、ボタンは、あたたかかった。井戸の底にあった物なのに）');
+        await say('suzu', 'じゃあ、あたしの鈴も、あげる！', { face: { eyes: 'smile', mouth: 'open' } }); await say('boy', 'それは、ぼくが、かりたやつ！', U({ eyes: 'open', mouth: 'open' })); table({ dim: 0.35, laugh: { suzu: 1, soichi: 1, furukawa: 1, mina: 1, okami: 1, boy: 1 } }); await m('（山が、鳴っているのに。……みんなが、笑った）');
+      }
       SND.play('fall'); G.shake(); table({ dim: 0.7 }); await G.wait(600); await say('soichi', '走れ！');
     });
   }
@@ -180,6 +196,7 @@
       { text: '（ほこりで、何も見えない。……ちりん。右から、鈴の音）', sfx: 'chime', p: { crack: 0.8, fall: 1, dim: 0.5, fork: 1, bell: 1 }, options: [{ text: '◀ 左へ', bad: '（左の戸の向こうで、天井が落ちた）' }, { text: '鈴の音のほうへ ▶', ok: 1, after: '「お兄ちゃん、またね！」' }] },
       { text: '（玄関が、見えた。戸が、開いている。……女将さんとミナが、両側から、押さえていた）', p: { crack: 1, fall: 1, genkan: 'open' }, options: [{ text: '戸口まで、走る ▲', ok: 1 }] }
     ] });
+    if (S.way('cm1') === 2) await m('（戸には、かんぬきも、鍵も、かかっていない。……「全部閉めちまったら、入れねえだろう」。出ていく者のためにも、開けておいてくれたんだ）');
     FP.bg = 'dark'; FP.faces = { mina: { bg: 'dark' }, boy: { bg: 'dark' } }; FP.face('mina', { bg: 'dark', tears: 1, mouth: 'smile' }); SND.play('rumble'); await say('mina', '大きくなったね、ユウ。', { face: { tears: 1, mouth: 'smile' } }); await say('hero', '姉さんも、いっしょに……！'); await say('mina', 'ふりむかないで。……花、六本にしてね。', { face: { eyes: 'smile', tears: 1, mouth: 'smile' } }); await say('boy', 'さきに、いって。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'open' } }); heard('h_ike', 'ユウ', 'さきに、いって', '玄関で');
     FP.faces = null; FP.show('okami', { smile: 1 }); SND.play('fall'); G.shake(); await say('okami', 'ちゃんと、まんま――', { stay: 1 }); SND.play('rumble'); await say('okami', '――いきなさい。', { stay: 1 }); heard('h_iki', '女将さん', '……いきなさい', '玄関で'); await m('（あいだの言葉は、山の音で、聞こえなかった）'); await m('（背中を押す手は、いくつもあった。どれも、あたたかかった）'); SND.play('crash'); FP.o.white = 0; await FP.to('white', 1, 500); SND.level('none'); FP.show('black'); FP.o.white = 0; FP.o.dark = 0; await G.wait(2200);
   }
@@ -202,10 +219,10 @@
       var v = await G.compose({ q: '残された子に、最後に、伝えたかった言葉は？' + (miss >= 2 ? '\nひらめき：女将さんが、毎晩言っていたこと。その先に、つづく言葉。' : ''), sep: '', ok: 'これだ', cols: [{ list: a }, { list: b }, { list: c }] });
       if (v[0] === 1 && v[1] === 2 && v[2] === 2) break; miss++; if (v[0] === 1 && v[1] === 2 && v[2] === 1) await m('（「行きなさい」。……僕も、そう聞こえた。でも、もう二度と会えない子に、いちばん言いたいのは。「行く」より、もっと……）'); else await m('（……かけらと、合わない。もう一度、声を思い出そう）');
     }
-    SND.play('chime'); await FP.to('white', 0.25, 500); await FP.to('white', 0, 900); await n('ちゃんと、まんま食べて、生きなさい。'); await S.dots(1800); await m('（ちゃんと、まんま。……ちゃん、まん）'); await m('（【チャンマン】は、鬼の名前じゃなかった）'); await m('（この谷で、残される子に、だれかが、いつも言ってきた。……いちばん最後の、「だいすき」だったんだ）'); FP.p.n = 6; SND.play('bird'); await m('（石の前に、白い菊を、六本）'); await FP.to('dark', 1, 900);
+    SND.play('chime'); await FP.to('white', 0.25, 500); await FP.to('white', 0, 900); await n('ちゃんと、まんま食べて、生きなさい。'); await S.dots(1800); await m('（ちゃんと、まんま。……ちゃん、まん）'); await m('（【チャンマン】は、鬼の名前じゃなかった）'); await m('（この谷で、残される子に、だれかが、いつも言ってきた。……いちばん最後の、「だいすき」だったんだ）'); FP.p.n = 6; SND.play('bird'); await m('（石の前に、白い菊を、六本）'); if (S.way('cm3') === 1) await m('（しばらく、じっと立ってみた。……先に動いたのは、今度も、僕だった。だから、帰れる）'); await FP.to('dark', 1, 900);
   }
   async function homeward() {
-    FP.show('home', { dist: 0, rice: 1 }); G.place = '帰り道'; G.setTime('朝'); FP.tick = function (dt) { FP.p.dist += dt * 3; }; await FP.to('dark', 0, 900); await m('（叔母さんが持たせてくれた、大きな握り飯。……助手席で、まだ、あたたかい）'); await m('（バックミラーを見る。左のまゆに、傷のある顔）'); await S.dots(900);
+    FP.show('home', { dist: 0, rice: 1 }); G.place = '帰り道'; G.setTime('朝'); FP.tick = function (dt) { FP.p.dist += dt * 3; }; await FP.to('dark', 0, 900); await m('（叔母さんが持たせてくれた、大きな握り飯。……助手席で、まだ、あたたかい）'); if (S.way('cm1') === 1) await m('（はんぶんに割って、大きいほうを、となりの席に、もどしておいた。……こまったときも、そうでないときも、はんぶんこだ）'); if (S.way('cm3') === 2) await m('（上着の内側に、黄色いボタンがひとつ。叔母さんが、黄色い糸をさがして、ぬいつけてくれた）'); await m('（バックミラーを見る。左のまゆに、傷のある顔）'); await S.dots(900);
     var c = await G.choose(['まばたきを、してみる']); void c; FP.blink(); FP.p.blink = 1; await G.wait(170); FP.p.blink = 0; await G.wait(900); await m('（鏡の中の僕も、まばたきをした。……【同時に】）'); await m('（鏡は、もう、遅れない）'); SND.play('chime'); await G.wait(800); await m('（うしろの窓の、ずっと遠く。杉の木の下で、六人が、手をふっていた気がした）'); await say('hero', '……いただきます。'); await S.dots(1400); await FP.to('dark', 1, 1500); FP.tick = null;
     FP.show('black'); FP.o.dark = 0; G.show(''); await G.caption('ちゃんと、まんま食べて、\n生きなさい。', '', 4200); await G.caption('チャンマンの謎\n企画・制作　Team Nishitsuji', '', 3200);
   }
@@ -231,7 +248,9 @@
   CH.n3c = { label: '忘れられた子', setup: function () { S.clear(2); W.place('hero', 'monooki', 196, 1); G.showTrust(true); S.lag('10年', 3.15e8); folk(); ROOM.ura.locked = ROOM.kura.locked = false; ST.oldMirror = !!F('oldm'); }, run: async function () { return S.walkabout('忘れられた子の、手がかりと新聞をさがす', '夜 十時ごろ'); } };
   CH.n3d = { label: '鏡の間', walk: false, setup: function () { S.clear(2); ROOM.kagami.locked = false; ROOM.kagami.lit = true; MIR.kagami1.covered = true; MIR.kagami3.covered = true; W.place('hero', 'kagami', 262, 1); G.showTrust(true); G.objective(''); S.lag('20年', 6.3e8); }, run: async function () { await mirrorRoom(); return 'n3e'; } };
   CH.n3e = { label: '逃げる', walk: false, setup: function () { CH.n3d.setup(); }, run: async function () { G.setTime('夜 十一時すぎ'); await flight(); await giveBack(); return 'n3f'; } };
-  CH.n3f = { label: '最後の夕食', walk: false, setup: function () { S.clear(1); ST.dinner = true; W.place('hero', 'hiroma', 250, 1); G.showTrust(false); G.objective(''); S.lag('なし', 0); W.state.lag = 0; }, run: async function () { G.setTime('夜 十二時まえ'); await supper(); return 'n3g'; } };
+  CH.n3f = { label: '最後の夕食', walk: false, setup: function () { S.clear(1); ST.dinner = true; W.place('hero', 'hiroma', 250, 1); G.showTrust(false); G.objective(''); S.lag('なし', 0); W.state.lag = 0; }, run: async function () { G.setTime('夜 十二時まえ'); await supper(); return 'n3x'; } };
+  E.forks = [{ id: 'cm3', ch: 'n3x', name: '最後の夕食、山が鳴ったとき', ways: 2 }];
+  CH.n3x = { label: '山が鳴る', fork: 'cm3', walk: false, setup: function () { CH.n3f.setup(); }, run: async function () { G.setTime('夜 十二時まえ'); await beforeRun(); return 'n3g'; } };
   CH.n3g = { label: '山が崩れる', walk: false, setup: function () { CH.n3f.setup(); }, run: async function () { G.setTime('夜 十二時まえ'); await escape(); return 'n3h'; } };
   CH.n3h = { label: '朝', walk: false, setup: function () { S.clear(0); G.showTrust(false); G.setLag(null); G.objective(''); W.place('hero', 'out', 54, 1); W.fade = 1; }, run: async function () { G.setMode(); $('objective').classList.add('hidden'); await morning(); await month(); await homeward(); FP.hide(); G.place = '　'; G.setTime(''); return null; } };
   function $(id) { return document.getElementById(id); }

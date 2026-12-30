@@ -248,7 +248,7 @@
     var ar = W.AREAS[area], c = chap(); if (ar && ar.f === 2) return '三階には上がらない。女将さんとの約束だ'; if (area === 'out') return '外は大雨だ。いまは、出ないでおこう'; if (area === 'furo') return '風呂は、まだわいていない'; if (area === 'hiiragi') return c === 'n1e' && F('kaeshite') ? 'まず、自分の部屋へもどろう' : '先生は、お休みかもしれない';
     if (area === 'kaede') return '人の部屋だ。用もないのに、入れない'; if (c === 'n1e') return '表階段は、電球が切れて真っ暗だ。裏階段を使おう'; return 'いまは、行けない';
   };
-  E.hooks.reflect = function (a, mr) { return a.id === 'mina' && chap() !== 'n1i' ? { state: { x: mr.mc - 2, facing: 1, moving: false, dist: 0 } } : null; };
+  E.hooks.reflect = function (a, mr) { return a.id === 'mina' && chap() !== 'n1i' && chap() !== 'n1x' ? { state: { x: mr.mc - 2, facing: 1, moving: false, dist: 0 } } : null; };
   E.hooks.stairStep = function (s) { if (!ST.echo || s !== 'E' || G.busy) return; ST.echo = false; A.hero.path = []; A.hero.onArrive = null; G.runAction(climbScene); };
   E.hooks.enter = function (area) {
     var c = chap();
@@ -319,7 +319,23 @@
     }, true);
   }, run: async function () { return S.walkabout('先生のテープを聞く。ミナの、変な話し方を確かめる', '真夜中'); } };
   CH.n1h = { label: '鏡の間', walk: false, setup: function () { S.clear(2); MIR.kagami1.covered = true; MIR.kagami3.covered = true; ROOM.kagami.locked = false; ROOM.kagami.lit = true; W.place('hero', 'kagami', 262, 1); W.place('mina', 'kagami', 290, -1); W.place('soichi', 'kagami', 244, 1); G.showTrust(true); S.lag('1分', 60); G.objective(''); }, run: async function () { G.setTime('真夜中'); await confront(); return 'n1i'; } };
-  CH.n1i = { label: '日めくり', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = false; W.place('hero', 'chouba', 176, 1); W.place('okami', 'chouba', 200, -1); W.place('mina', 'chouba', 158, 1); G.objective(''); S.lag('1時間', 3600); }, run: async function () { await ending(); return null; } };
+  CH.n1i = { label: '日めくり', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = false; W.place('hero', 'chouba', 176, 1); W.place('okami', 'chouba', 200, -1); W.place('mina', 'chouba', 158, 1); G.objective(''); S.lag('1時間', 3600); }, run: async function () { await ending(); return 'n1x'; } };
+  // ------------------------------------------------------------------ a fork: who to stay up with
+  E.forks = [{ id: 'cm1', ch: 'n1x', name: '日づけが変わった、玄関', ways: 2 }];
+  CH.n1x = { label: '眠れない夜', fork: 'cm1', walk: false, setup: function () { S.clear(1); W.place('hero', 'chouba', 176, 1); W.place('okami', 'chouba', 200, -1); W.place('mina', 'chouba', 158, 1); W.place('soichi', 'chouba', 214, -1); G.objective(''); S.lag('1時間', 3600); }, run: async function () {
+    G.setTime('日づけが変わるころ'); W.fade = 1; await say('okami', 'さぞ、お疲れでございましょう。……でも、すぐには、お休みになれませんね。'); await m('（そのとおりだ。目をとじたら、あの鏡の部屋へ、もどってしまいそうだった）'); A.hero.facing = -1; await say('mina', 'ねえ、おなかすいちゃった！　なにか、食べない？'); A.hero.facing = 1; await say('soichi', '俺は、戸じまりに回る。……あんたも、来るか。');
+    var c = await G.fork('cm1', 'だれと、もう少し起きていようか。', ['ミナと、握り飯を食べる', '宗一さんの、戸じまりについていく']); F('cm1', c + 1);
+    if (c === 0) await S.colour('talk', { who: 'mina', bg: 'room', eyes: 'smile', mouth: 'smile' }, { mina: { bg: 'room', mouth: 'smile' } }, async function () {
+      await m('（女将さんが、台所で、大きな握り飯をひとつ、にぎってくれた）'); await say('mina', 'ひとつしか、ないね。……はい、はんぶんこ。', { face: { eyes: 'smile', mouth: 'smile' } }); await m('（ミナは、割った握り飯を見くらべて、大きいほうを、僕の手にのせた）'); await say('hero', 'こっちのほうが、大きいよ。'); await say('mina', 'いいの。大きいほうは、いつも……', { face: { eyes: 'open', mouth: 'open' } }); await S.dots(1300); await say('mina', '……いつも、なんだっけ。だれかに、あげてた気がするの。', { face: { eyes: 'down', mouth: 'flat', brow: 'sad' } });
+      await m('（握り飯は、つめたかった。でも、はんぶんにすると、夕食のときより、ずっと、食べ物らしい味がした）'); await say('mina', 'ね。ひとりで食べるより、おいしいでしょ。', { face: { eyes: 'smile', mouth: 'smile' } }); await say('hero', '……うん。'); await say('mina', 'じゃあ、約束。こまったときは、はんぶんこ！', { face: { eyes: 'smile', mouth: 'smile' } }); SND.play('heart'); await m('（指についた米つぶを、なめる。……廊下の暗がりで、だれかのおなかが、小さく鳴った気がした）');
+    }, [96, 60]);
+    else await S.colour('talk', { who: 'soichi', bg: 'dark' }, { soichi: { bg: 'dark' } }, async function () {
+      await m('（玄関。裏口。浴場の窓。宗一さんは、ひとつずつ、手でさわって確かめていく）'); await say('soichi', 'かんぬき、よし。……窓、よし。'); await m('（迷いのない順番だ。きっと、毎晩、同じように回っている）'); await m('（台所の横の、小さなくぐり戸。……宗一さんは、そこだけ、鍵をかけずに、通りすぎた）'); await say('hero', 'ここは、閉めないんですか。'); await say('soichi', '閉めねえ。', { face: { brow: 'none' } }); await say('soichi', '全部閉めちまったら、あとから来たやつが、入れねえだろう。');
+      await say('hero', 'こんな夜に、だれか、来るんですか。'); await say('soichi', '来るさ。……あんたも、来た。', { face: { brow: 'none', eyes: 'open' } }); await m('（返事が、できなかった。本当に、そのとおりだった）'); await say('soichi', '親父は、戸じまりに、うるさいやつでな。なのに、ここだけは、いつも開いてた。……わけは、聞きそびれた。', { face: { eyes: 'down' } }); SND.play('creak'); await m('（ふり返ると、くぐり戸が、風もないのに、少しだけ開いていた。……子どもなら、通れるくらいに）'); await m('（僕は、だまって、もとのとおりに閉めておいた。鍵は、かけないで）');
+    }, [96, 60]);
+    await say('okami', 'さ、お部屋へ。……おやすみなさいまし。'); return 'n1j';
+  } };
+  CH.n1j = { label: '映っていない鏡', walk: false, setup: function () { S.clear(1); MIR.kikyo.covered = false; W.place('hero', 'chouba', 176, 1); G.objective(''); S.lag('1時間', 3600); }, run: async function () { await lateMirror(); return null; } };
 
   // ------------------------------------------------------------------ thinking
   function okForm() { return F('wellBack') && G.has('c_license') && G.has('c_card') && G.has('c_receipt') && G.hasPaper('p1025'); }
@@ -400,7 +416,9 @@
     G.setTime('日づけが変わるころ'); W.fade = 1; await m('（ふらつくミナをささえて、一階の玄関まで下りた。女将さんが、起きて待っていてくれた）'); A.hero.facing = -1; await say('mina', 'もう、こわかったあ！　ずっと、ガラスの向こうでさけんでたんだよ。だれも気づいてくれないし！'); await m('（本物のミナは、よくしゃべった。……そして、ちゃんと、みんなといっしょに笑った）'); await E.afterTalk(); A.hero.facing = 1; await say('okami', 'ご無事で、なによりでした。……あら、もう、日が変わりますね。');
     SND.play('page'); await m('（女将さんが、日めくりを一枚、やぶった）'); await n('24日\n火曜日', { label: '日めくり' }); await m('（……火曜日？　きょうは、金曜日だったはずだ。あしたは、土曜日のはずなのに）'); G.clue('c_tuesday'); await say('okami', 'あしたも、雨でしょうねえ。道があくまで、どうぞ、いらしてくださいまし。');
     A.hero.facing = -1; await say('hero', 'ミナさん。おふろの鏡に「かえして」って書いたのは、きみ？'); await S.dots(800); await say('mina', 'え？　「かえして」なんて、書いてないよ。'); SND.play('heart'); await say('mina', 'わたし、「出して」って、たたいてただけだもん。'); await m('（じゃあ、あれを書いたのは、だれだ。何を、返してほしいんだ）');
-    await G.wait(300); W.fade = 1; W.hide('mina'); W.hide('okami'); W.place('hero', 'kikyo', 252, 1); W.snapCam(); await G.wait(900); await m('（部屋にもどると、鏡台の布が、落ちていた）'); await m('（鏡に、いまの僕は、映っていない。……鏡の遅れが、長くなっている）'); SND.play('mirror');
+  }
+  async function lateMirror() {
+    G.setTime('日づけが変わったあと'); await G.wait(300); W.fade = 1; W.hide('mina'); W.hide('okami'); W.place('hero', 'kikyo', 252, 1); W.snapCam(); await G.wait(900); await m('（部屋にもどると、鏡台の布が、落ちていた）'); await m('（鏡に、いまの僕は、映っていない。……鏡の遅れが、長くなっている）'); SND.play('mirror');
     S.cu('behind', {}); await m('（一時間前の、僕の背中が、映っている）'); await G.wait(900); S.cu('behind', { kid: 1 }); SND.play('heart'); await m('（そのうしろに、黄色いかっぱの、小さな子が立っていた）'); await G.wait(600); G.cuHide(); W.fade = 1; await G.wait(500); G.clue('m_kid1');
   }
   C('m_kid1', '黄色いかっぱの子', '部屋の鏡に、一時間前の僕が映った。そのうしろに、【黄色いかっぱの小さな子】が立っていた。');

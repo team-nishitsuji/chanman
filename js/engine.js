@@ -4,7 +4,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var cv = $('screen'); W.mount(cv);
   var G = window.G = { st: null, busy: 0, CHARS: {}, CLUES: {}, PEOPLE: {}, EP: null, spots: [] };
-  function put(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function put(k, v) { return HIST.put(k, v); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   // text goes through G.tr so an English table (window.I18N_EN) can be dropped in later
   G.lang = 'ja';
@@ -22,17 +22,22 @@
     if (!G.ep || !G.st || !G.st.chapter) return;
     var p = W.actors.hero, l = p.path.length ? p.path[p.path.length - 1] : null;
     G.st.pos = l && l.area ? { area: l.area, x: Math.round(l.x) } : { area: p.area, x: Math.round(p.x) };
+    G.st.hn = HIST.mark(); HIST.flush();
     last0 = JSON.stringify({ v: 2, ep: G.ep, at: Date.now(), st: G.st }); put('chanman.' + G.ep + '.auto.v2', last0);
   };
   function parse(t) { try { var o = JSON.parse(t || 'null'); return o && o.v === 2 && o.st && o.st.chapter ? o : null; } catch (e) { return null; } }
   G.load = function (ep) { return parse(get('chanman.' + ep + '.auto.v2')); };
-  G.slot = function (i) { return parse(get('chanman.slot' + i + '.v2')); };
-  G.writeSlot = function (i) { if (G.exploring && !G.busy) G.save(); return !!last0 && put('chanman.slot' + i + '.v2', last0) && !!G.slot(i); };
+  G.slot = function (i) { var o = parse(get('chanman.slot' + i + '.v2')); if (o) o.slot = i; return o; };
+  G.writeSlot = function (i) { if (G.exploring && !G.busy) G.save(); if (!last0 || !put('chanman.slot' + i + '.v2', last0)) return false; HIST.toSlot(i, JSON.parse(last0).st.hn); return !!G.slot(i); };
   G.setLast = function (o) { last0 = JSON.stringify(o); };
+  G.lastRec = function () { return last0; };
+  // the record at a fork: the player's own, else the one that comes with the game (for a story cleared before the forks were made)
+  G.forkRec = function (id) { var o = parse(HIST.kept(id)) || parse(JSON.stringify((window.FORKREC || {})[id] || null)); if (o) o.at = Date.now(); return o; };
   G.clearSave = function (ep) { try { localStorage.removeItem('chanman.' + ep + '.auto.v2'); } catch (e) { } };
   var won = {}; // also kept here, for a browser that refuses to store anything
   G.cleared = function (ep) { return !!won[ep] || (get('chanman.cleared.v2') || '').split(' ').indexOf(ep) >= 0; };
   G.markCleared = function (ep) { if (!G.cleared(ep)) { won[ep] = 1; put('chanman.cleared.v2', ((get('chanman.cleared.v2') || '') + ' ' + ep).trim()); } };
+  HIST.setup({ key: 'chanman', T: G.tr, fmt: function (t) { return fmt(t); }, color: function (n) { for (var c in G.CHARS) if (T(G.CHARS[c].name) === n) return G.CHARS[c].c ? 'rgb(' + G.CHARS[c].c + ')' : null; return null; }, blocked: function () { return G.stilling || G.holding || !$('modal').classList.contains('hidden'); }, sound: function () { SND.init(); SND.play('page'); }, right: 46, top: 4, h: 28 });
   document.addEventListener('visibilitychange', function () { if (document.hidden && G.exploring && !G.busy) G.save(); });
 
   // ------------------------------------------------------------------ loop
@@ -67,7 +72,7 @@
   G.flash = function (purple) { var f = $('flash'); f.className = ''; void f.offsetWidth; f.className = 'go' + (purple ? ' purple' : ''); };
   G.shake = function () { var s = $('stage'); s.classList.remove('shake'); void s.offsetWidth; s.classList.add('shake'); };
   G.toast = function (msg) { var t = $('toast'); t.textContent = T(msg); t.classList.remove('hidden'); t.style.animation = 'none'; void t.offsetWidth; t.style.animation = ''; clearTimeout(G._tt); G._tt = setTimeout(function () { t.classList.add('hidden'); }, 2400); };
-  G.caption = async function (main, sub, ms) {
+  G.caption = async function (main, sub, ms) { if (G.ep) HIST.head((sub ? T(sub) + '　' : '') + T(main).replace(/\n/g, '　'));
     var c = $('caption'); c.innerHTML = (sub ? '<small>' + esc(T(sub)) + '</small>' : '') + esc(T(main)).replace(/\n/g, '<br>'); c.classList.remove('hidden');
     await G.wait(ms || 2200); c.classList.add('hidden');
   };
@@ -380,9 +385,6 @@
   // a line that has never been read stays for about half its reading time, however fast the taps come
   var READ = {}; try { READ = JSON.parse(localStorage.getItem('chanman.read.v2') || '{}'); } catch (e) { }
   function markRead(t) { READ[t] = 1; try { localStorage.setItem('chanman.read.v2', JSON.stringify(READ)); } catch (e) { } }
-  // the last lines, so a tap too many never loses anything
-  var LOG = [];
-  function remember(name, text) { LOG.push([name, text]); if (LOG.length > 80) LOG.shift(); }
   G.say = function (who, text, opt) {
     opt = opt || {}; if (G.FP && G.FP.on) G.FP.onSay(who, opt);
     hideChoices(); $('dialog').classList.remove('hidden'); $('actbar').classList.add('hidden'); $('panel').scrollTop = 0;
@@ -392,7 +394,7 @@
     text = T(text);
     W.talker = (who && W.actors[who] && who !== 'hero') ? who : null;
     if (W.talker) W.focus = who;
-    remember(ch && who !== 'm' ? T(opt.label || ch.name) : opt.label ? T(opt.label) : '', text);
+    if (!opt.nolog) { var hw = opt.label || (ch && who !== 'm' ? ch.name : ''); if (hw) HIST.line(T(hw), text); else if (who === 'm') HIST.inner(text); else HIST.narr(text); }
     if (opt.sfx) SND.play(opt.sfx);
     if (opt.shake) G.shake();
     if (opt.flash) G.flash(opt.flash === 'purple');
@@ -431,7 +433,13 @@
     go(); setTimeout(go, 60);
   }
   G.revealChoices = revealChoices;
-  G.choose = function (opts, q) {
+  // a fork of the story: the ways part here, and the one not taken is remembered as not seen
+  G.fork = async function (id, q, opts) {
+    var s = HIST.seen(id), t = document.createElement('span'); t.className = 'forktag'; t.textContent = T('分かれ道'); SND.play('listen');
+    var p = G.choose(opts.map(function (w, i) { return { text: w, cls: 'fork', tag: !s.length ? '' : s.indexOf(i) >= 0 ? '見た道' : 'まだ見ていない道' }; }), q, true);
+    $('dialog').classList.remove('hidden'); $('speaker').textContent = ''; $('speaker').appendChild(t); var i = await p; HIST.fork(id, T(q || ''), i, opts.map(T)); return i;
+  };
+  G.choose = function (opts, q, quiet) {
     var box = $('choices'); box.innerHTML = ''; box.classList.remove('hidden');
     $('dialog').classList.toggle('hidden', !q && !$('line').textContent);
     if (q) { $('dialog').className = 'narr'; $('speaker').textContent = ''; $('line').innerHTML = fmt(T(q)); $('next').classList.remove('show'); $('dialog').classList.remove('hidden'); }
@@ -441,7 +449,7 @@
         if (o.hidden) return;
         var b = document.createElement('button'); b.innerHTML = esc(T(o.text)) + (o.tag ? '<span class="tag">' + esc(T(o.tag)) + '</span>' : '');
         if (o.cls) b.className = o.cls;
-        b.addEventListener('click', function () { SND.init(); SND.play('page'); hideChoices(); resolve(i); });
+        b.addEventListener('click', function () { SND.init(); SND.play('page'); hideChoices(); if (G.ep && !quiet && !/\bsub\b/.test(o.cls || '')) { if (q) HIST.narr(T(q)); if (!/^(ノートから選ぶ|手帳から選ぶ|見取り図で示す)$/.test(o.text)) HIST.chose(T(o.text)); } resolve(i); });
         box.appendChild(b);
       });
       $('app').classList.add('choosing');
@@ -504,6 +512,8 @@
       if (!pick) setTimeout(function () { G.st.newClues = {}; setMode(); }, 60);
     });
   };
+  // the clue picked in the notebook goes into the kept text
+  var nb0 = G.notebook; G.notebook = function (opts) { return Promise.resolve(nb0(opts)).then(function (id) { if (opts && opts.mode === 'pick' && id && G.CLUES[id]) HIST.chose('手がかり「' + G.CLUES[id].name + '」'); return id; }); };
 
   // big map: tap a room to walk there. mode 'pick' returns a choice id
   G.mapModal = function (opts) {
@@ -553,16 +563,7 @@
     });
   };
   G._ui = { openModal: openModal, card: card, fmt: fmt, wait: function (r) { modalResolve = r; } };
-  G.log = function () {
-    return new Promise(function (resolve) {
-      modalResolve = resolve;
-      openModal('これまでの会話', null, function (body) {
-        if (!LOG.length) body.appendChild(card('<p class="dim">' + T('まだ何もない') + '</p>'));
-        LOG.forEach(function (l) { body.appendChild(card((l[0] ? '<h4><span>' + esc(l[0]) + '</span></h4>' : '') + '<p>' + fmt(l[1]) + '</p>', 'log')); });
-      });
-      $('modal-body').scrollTop = $('modal-body').scrollHeight;
-    });
-  };
+  G.log = function () { return new Promise(function (r) { HIST.onclose = r; if (!HIST.open()) r(); }); };
   // put words in the box without waiting for a tap
   // empty the box before a change of picture, so the last line does not stay under the next one
   G.hush = function () { $('speaker').textContent = ''; $('line').innerHTML = ''; $('next').classList.remove('show'); };
