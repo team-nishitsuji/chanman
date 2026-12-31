@@ -330,7 +330,7 @@
     if (/^[1-9]$/.test(k) && !$('choices').classList.contains('hidden')) { var cb = $('choices').querySelectorAll('button')[+k - 1]; if (cb) cb.click(); return; }
     if (k === ' ' || k === 'Enter') {
       e.preventDefault(); SND.init(); SND.ambient(true);
-      if (G.busy || !G.exploring) { if (!$('choices').classList.contains('hidden')) { var bs = $('choices').querySelectorAll('button'), b = document.activeElement; if (bs.length === 1) bs[0].click(); else if (b && b.tagName === 'BUTTON' && $('choices').contains(b)) b.click(); else if ($('choices').querySelector('div button') && !bs[bs.length - 1].disabled) bs[bs.length - 1].click(); return; } advance(); return; }
+      if (G.busy || !G.exploring) { if (!$('choices').classList.contains('hidden')) { var bs = $('choices').querySelectorAll('button'), b = document.activeElement; if (bs.length === 1) bs[0].click(); else if (b && b.tagName === 'BUTTON' && $('choices').contains(b)) b.click(); else if (document.querySelector('#choices div button') && !bs[bs.length - 1].disabled) bs[bs.length - 1].click(); return; } advance(); return; }
       var n = nearest(); if (n) G.interact(n);
       return;
     }
