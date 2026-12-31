@@ -164,7 +164,7 @@
     await S.colour('dinner', { at: ['soichi', 'okami', 'mina'] }, fc, async function () {
       await m('（広間には、膳が七つ、並んでいた。女将さんが、顔を上げる）'); await say('okami', '……まあ。', { stay: 1 }); await say('hero', '女将さん。もうひとつの膳の子を、つれてきました。'); await m('（黄色いかっぱの子が、僕のうしろから、そっと顔を出した）'); FP.show('dinner', { at: ['soichi', 'okami', 'mina', 'boy'] }); await S.dots(1100); await say('mina', '……ユウ？', { face: { eyes: 'wide', mouth: 'open' } }); await say('mina', 'ユウ。ユウだ。ほら、右のまゆ。わたしのうしろで、ころんだときの……！', { face: { tears: 1, mouth: 'smile' } }); await say('boy', 'ねえちゃん、おそい。', { label: 'ユウ', face: { mouth: 'flat' } });
       SND.play('chime'); await say('suzu', 'もう、いーい？', { face: { eyes: 'smile' } }); await say('okami', '……鈴。', { stay: 1 }); await say('okami', 'みいつけた。……やっと、みつけた。', { stay: 1 }); FP.show('dinner', { at: ['soichi', 'okami', 'mina', 'boy', 'suzu'], hug: 1 }); await m('（女将さんは、鈴ちゃんを抱きしめて、長いこと、はなさなかった）');
-      table({}); await say('hero', '先生！'); await say('furukawa', 'やあ。……約束どおり、迎えに来てくれましたな。おかげで、また、自分の言葉で話せます。'); await say('furukawa', '二十年前、わたしは気づいていながら、この子を助けられなかった。こんどは、ひとりにしたくなかったのです。'); G.person('furukawa', '鏡の中で、ずっとユウのそばにいてくれた');
+      table({}); await say('hero', '古川先生！'); await say('furukawa', 'やあ。……約束どおり、迎えに来てくれましたな。おかげで、また、自分の言葉で話せます。'); await say('furukawa', '二十年前、わたしは気づいていながら、この子を助けられなかった。こんどは、ひとりにしたくなかったのです。'); G.person('furukawa', '鏡の中で、ずっとユウのそばにいてくれた');
       table({ eat: { boy: 1 } }); await say('okami', 'さ、ユウちゃん。お待たせしましたね。ずっと、ご用意してありましたのよ。', { stay: 1 }); await m('（小さな茶わんの膳に、はじめて、座る子がいた）'); await say('hero', 'いただきます。'); await S.dots(900); await say('boy', '……いただきます！', { label: 'ユウ', face: { mouth: 'open', eyes: 'smile' } }); await say('boy', '……おいしい。', { label: 'ユウ', face: { mouth: 'smile', eyes: 'smile' } }); table({ eat: { boy: 1 } }); await m('（みそ汁を、ひと口飲んだ。……熱い。ちゃんと、熱かった）');
       table({ eat: { boy: 1 }, laugh: { suzu: 1, soichi: 1, furukawa: 1, mina: 1, okami: 1, boy: 1 } }); SND.play('pick'); await m('（みんなが、笑った。ひとりも、遅れずに）'); await G.wait(500);
       await E.farewell(table); SND.play('rumble'); G.shake(); table({ dim: 0.35 }); await G.wait(900); await m('（明かりが、ゆれた。山が、鳴っている）'); await say('soichi', '……来たな。あんたは、行け。まだ、生きてるんだからよ。');
@@ -227,6 +227,7 @@
     FP.show('black'); FP.o.dark = 0; G.show(''); await G.caption('ちゃんと、まんま食べて、\n生きなさい。', '', 4200); await G.caption('チャンマンの謎\n企画・制作　Team Nishitsuji', '', 3200);
   }
 
+  E.flight = flight; E.giveBack = giveBack; E.supper = supper;
   // ------------------------------------------------------------------ gates and chapters
   E.hooks.portal = function (p) { var c = chap(); if (p.kind === 'exit' || p.kind === 'inner') return false; if (p.stair && p.f === 1) return c === 'n3b' || c === 'n3c' || c === 'n3r'; return true; };
   E.hooks.enter = function (area) { E.enterR(area); };

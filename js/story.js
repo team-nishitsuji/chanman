@@ -98,9 +98,13 @@
       if (resume && resume.area && W.AREAS[resume.area] && C.walk !== false) { var ar = W.AREAS[resume.area], r = ar.room; if (!(r && r.locked)) { W.place('hero', resume.area, 0, 1); A.hero.x = Math.max(ar.x0, Math.min(ar.x1, resume.x)); } }
       S.level(A.hero.area); W.snapCam(); W.fade = 1; if (!resume) { HIST.head(G.tr(C.label)); G.save(); } if (C.fork) HIST.keep(C.fork, G.lastRec()); resume = null;
       ch = await C.run();
-      G.exploring = false; G.setMode();
+      G.exploring = false; G.setMode(); if (ch && ch.end) return ch;
     }
     return true;
+  };
+  // another ending than the last one. fork: where the way parted; miss: what was passed by without a choice [question, seen, not seen]. The record goes back to the fork, so going on begins there
+  S.badEnd = async function (id, fork, why, miss) {
+    G.show(''); if (miss) HIST.fork(fork, miss[0], 1, miss.slice(1)); var a = await HIST.ended(id, why), r = G.forkRec(fork); if (r) G.putAuto(r); return { end: id, next: a === 'again' ? r : null };
   };
   // how many of these are still to find, for the objective line
   S.left = function (text, list) { var n = list.filter(function (x) { return !x; }).length; return n ? text + '（あと' + n + 'つ）' : null; };

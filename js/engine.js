@@ -29,6 +29,7 @@
   G.load = function (ep) { return parse(get('chanman.' + ep + '.auto.v2')); };
   G.slot = function (i) { var o = parse(get('chanman.slot' + i + '.v2')); if (o) o.slot = i; return o; };
   G.writeSlot = function (i) { if (G.exploring && !G.busy) G.save(); if (!last0 || !put('chanman.slot' + i + '.v2', last0)) return false; HIST.toSlot(i, JSON.parse(last0).st.hn); return !!G.slot(i); };
+  G.putAuto = function (o) { put('chanman.' + o.ep + '.auto.v2', JSON.stringify(o)); };
   G.setLast = function (o) { last0 = JSON.stringify(o); };
   G.lastRec = function () { return last0; };
   // the record at a fork: the player's own, else the one that comes with the game (for a story cleared before the forks were made)
@@ -37,7 +38,7 @@
   var won = {}; // also kept here, for a browser that refuses to store anything
   G.cleared = function (ep) { return !!won[ep] || (get('chanman.cleared.v2') || '').split(' ').indexOf(ep) >= 0; };
   G.markCleared = function (ep) { if (!G.cleared(ep)) { won[ep] = 1; put('chanman.cleared.v2', ((get('chanman.cleared.v2') || '') + ' ' + ep).trim()); } };
-  HIST.setup({ key: 'chanman', T: G.tr, fmt: function (t) { return fmt(t); }, color: function (n) { for (var c in G.CHARS) if (T(G.CHARS[c].name) === n) return G.CHARS[c].c ? 'rgb(' + G.CHARS[c].c + ')' : null; return null; }, blocked: function () { return G.stilling || G.holding || !$('modal').classList.contains('hidden'); }, sound: function () { SND.init(); SND.play('page'); }, right: 46, top: 4, h: 28 });
+  HIST.setup({ key: 'chanman', ends: [{ id: 'good', name: 'グッドエンド', title: '「ちゃんと、まんま食べて」' }, { id: 'bad1', name: 'バッドエンド1', title: '「山びこ」' }, { id: 'bad2', name: 'バッドエンド2', title: '「ひとつ余る膳」' }], done: function () { return G.cleared('ep3'); }, T: G.tr, fmt: function (t) { return fmt(t); }, color: function (n) { for (var c in G.CHARS) if (T(G.CHARS[c].name) === n) return G.CHARS[c].c ? 'rgb(' + G.CHARS[c].c + ')' : null; return null; }, blocked: function () { return G.stilling || G.holding || !$('modal').classList.contains('hidden'); }, sound: function () { SND.init(); SND.play('page'); }, right: 46, top: 4, h: 28 });
   document.addEventListener('visibilitychange', function () { if (document.hidden && G.exploring && !G.busy) G.save(); });
 
   // ------------------------------------------------------------------ loop
